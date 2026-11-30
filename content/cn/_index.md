@@ -1,9 +1,9 @@
 ---
 linkTitle: AI Daily
-title: 爱窝啦 AI 日报 2026/11/29
+title: 爱窝啦 AI 日报 2026/11/30
 breadcrumbs: false
-next: /2026-11/2026-11-29
-description: "AI攻克黎曼猜想只留下Lean验证代码，黄仁勋离任11天后复位，英伟达股价涨31.5%。 安全评测虚高、任务措辞影响通过率、Codex上下文失控，AI工具的可靠性边界正在被系统性质疑。 今天先核实Claude Code任务描述与时间预算设置，再看安全评测那篇ACL论文判断自己的选型依据是否还站得住。"
+next: /2026-11/2026-11-30
+description: "前OpenAI研究员爆料Anthropic招聘存在国籍倾向，Leopold长信预测2027年顶尖实验室年化收入破万亿美元。 医疗落地观察和Hinton访谈从不同角度指向同一件事：模型能力和实际可用之间，基础设施与信任是更先触顶的瓶颈。 今天先看第4条医院现场记录和第5条Hinton访谈，再决定怎么…"
 cascade:
   type: docs
 ---
@@ -11,106 +11,89 @@ cascade:
 ## **今日摘要**
 
 ```
-AI攻克黎曼猜想只留下Lean验证代码，黄仁勋离任11天后复位，英伟达股价涨31.5%。
-安全评测虚高、任务措辞影响通过率、Codex上下文失控，AI工具的可靠性边界正在被系统性质疑。
-今天先核实Claude Code任务描述与时间预算设置，再看安全评测那篇ACL论文判断自己的选型依据是否还站得住。
+前OpenAI研究员爆料Anthropic招聘存在国籍倾向，Leopold长信预测2027年顶尖实验室年化收入破万亿美元。
+医疗落地观察和Hinton访谈从不同角度指向同一件事：模型能力和实际可用之间，基础设施与信任是更先触顶的瓶颈。
+今天先看第4条医院现场记录和第5条Hinton访谈，再决定怎么评估手头AI项目的真实落地难度。
 ```
 
 ## **🔥 今日焦点 TOP 10**
 
-### 1. AI 攻克黎曼猜想，没有任何人类可读论文
+### 1. Google 账号停用后 Gemini 等服务可能同步失效
 
-**无论文，只有 Lean 代码。** 菲尔兹奖得主 James Maynard 接受 [AI 攻克黎曼猜想，没有任何人类可读论文](https://x.com/dotey/status/2126886554870120927)🧮。结果**发布时没有任何人类**可读论文，只有冷冰冰的形式化验证代码。消息爆出当晚，Maynard 正在中国参加纪念黎曼诞辰 **200 周年**的学术大会，第二天就要做主题报告《黎曼猜想：过去、现在与未来》。数学界由此重新面对"AI 是否具有创造力"这一核心问题。
-
-<video controls preload="metadata" playsinline style="max-width:100%; height:auto;" src="https://video.twimg.com/amplify_video/2126885060963962880/vid/avc1/1920x1080/l5dJFQaoKMveLc9u.mp4?tag=29"></video>
+**账号被停，绑定服务全断。** 一位用户在 [X 上晒出 Google 账号停用截图](https://twitter.com/complex_maths/status/2126864616538165581)，显示该账号于 11 月 28 日被停用，可申诉但暂无法使用。当事人 Noah 后续表示已解封🔒，他推测是闲置账号激活赠送试用后触发了反欺诈机制，与所用应用无直接关系。Google 未就此事**发布公开说明**，停用原因属当事人自述。对把 Gemini 和其他 Google 服务绑在**同一账号**的用户来说，定期登录、核查账号安全状态是值得做的事。
 
 ---
 
-### 2. 安全训练"刷分"被戳穿，攻击成功率几乎归零
+### 2. 前 OpenAI 研究员爆料两家顶级 AI 实验室文化差异
 
-**安全评测分数不等于真实防御。** 360 与北京大学联合研究在 [ACL'26 上指出安全训练在新挑战下显著失效](https://www.qbitai.com/2026/11/513642.html)🔒。攻击成功率从 **98.2%** 暴降至 **0.2%**，揭示部分方法在防御更新后几乎全线失守。正在基于安全评测结果选型的团队，今天就可以重新审视所用评测标准是否与实际攻击场景对齐。
+**OpenAI 与 Anthropic 人员高度交叉。** 🧪 前 **OpenAI** 研究员 Will DePue 在[宝玉整理的访谈片段](https://x.com/dotey/status/2127172768223650300)中称，两家公司有大量员工互相跳槽，跨机构情侣也很常见。他直言 Anthropic **不倾向于招中国员工**，而 Anthropic 内部有效利他主义文化更浓。这是个人爆料，非两家公司正式声明。关心顶级 AI 实验室用人取向的从业者可留意后续是否有官方回应。
 
----
-
-### 3. Claude Code 任务措辞影响通过率，放宽时限后差距消失
-
-**换个描述，通过率就跌了。** 一项初步实验只改变任务背景说明，在 [Claude Code 任务措辞影响通过率，放宽时限后差距消失](https://xinyadu.github.io/blog/claude-code-sabotage.html)，首轮通过率从 **0.92 降至 0.69**⏱️。将时限放宽到 **60 分钟**后，三组全部通过，差异来自时间预算而非能力本身。实验仅覆盖 8 个架构，结论不能推断模型存在主观意图。用 Claude Code 跑批量任务的开发者，今天可以重新检查任务描述和时间预算。
+<video controls preload="metadata" playsinline style="max-width:100%; height:auto;" src="https://video.twimg.com/amplify_video/2127172666603786240/vid/avc1/1920x1080/767HNdXEWxEWkhEh.mp4?tag=29"></video>
 
 ---
 
-### 4. 黄仁勋辞职 11 天后重新上任，股价反弹 31.5%
+### 3. Leopold 167 页长信预言 Anthropic 2027 年成全球最赚钱公司
 
-**离开 11 天，股价给出了答案。** 据 [黄仁勋辞职 11 天后重新上任，股价反弹 31.5%](https://www.36kr.com/p/4089444677024135)，黄仁勋辞职当天英伟达收跌 **4.34%**，重新上任后股价上涨 **31.5%**🏭。临时 CEO Kress 任期内英伟达交出单季收入突破 1000 亿美元的成绩，Vera Rubin 量产首季创造近 200 亿收入。董事长 Harvey Jones 明确表示"无意让黄仁勋回归"，猎头公司 Heidrick & Struggles 已介入寻找接班人。
+**硅谷最新流传的 AI 预言报告。** 🧪 前 OpenAI 研究员 Leopold Aschenbrenner 向投资人发出一份 167 页长信，据[36氪的报道整理](https://www.36kr.com/p/4090203030649479)，信中预测 2027 年顶尖 AI 实验室年化收入有望突破 **1 万亿美元**，Anthropic 将成为其中最赚钱的公司。信中称全球超三分之一的 Claude 用量来自内部测算，2028 年将出现"**全面超级智能**"。这些均是作者个人推演，非 Anthropic 官方预测。对二级市场投资人和 AI 行业观察者来说，这份报告可用于对比自己的产业判断。
 
-![黄仁勋辞职前后英伟达股价变化](https://img.36krcdn.com/hsossms/20261128/v2_c029b0a9d4034a1980508d968ae755f7@000000_oswg512410oswg761oswg710_img_000?x-oss-process=image/format,jpg/interlace,1 "黄仁勋辞职前后英伟达股价变化")
-
----
-
-### 5. Google DeepCrossAttention 大幅压缩训练步数
-
-**相同质量，训练步数降至五分之一。** Google [官方研究博客](https://research.google/blog/supercharging-transformer-residual-connections/) 介绍了 DeepCrossAttention（DCA）：让不同层按当前词元学习组合权重，选择性利用早期层表示🔬。LM1B 实验中，标准模型需 **42 层**才能把困惑度降到 14 以下，DCA 的 **30 层**模型已做到更低。额外参数不到 0.2%，但跨层取表示会增加内存带宽需求；该结论来自 ICML 2025 论文，不能直接推断现有推理服务会同比提速。
-
-
-![Google DeepCrossAttention 大幅压缩训练步数 · 原文配图](https://storage.googleapis.com/gweb-research2023-media/original_images/DeepCrossAttention1_Banner.gif "Google DeepCrossAttention 大幅压缩训练步数 · 原文配图")
+![Leopold 长信封面配图](https://img.36krcdn.com/hsossms/20261129/v2_1ae18b8f67624e129a5a9d16ce2a36a8@000000_oswg29338oswg1003oswg652_img_000?x-oss-process=image/format,jpg/interlace,1 "Leopold 167 页长信配图")
 
 ---
 
-### 6. Michael Nielsen 主动下架神经网络经典教材
+### 4. AI 在三甲医院真实落地：辅助评级几乎没人用
 
-**作者撤书，理由是 AI 进展超出预期。** **Nielsen** 在 [撤书说明页](https://neuralnetworksanddeeplearning.com/) 写道，写书时预计通用 AI 还需许多十年📄。如今他认为前沿实验室推进速度过快，社会建立应对机制的速度可能跟不上。他也质疑了"自己不做就由更不负责的人来做"这一从业理由。有读者指出，撤走人类可读版本反而可能增加对模型的依赖。
+**AI 评级功能在临床形同虚设。** 一位从业者走访国内头部三甲医院后，在[AI 在三甲医院真实落地：辅助评级几乎没人用](https://m.okjike.com/originalPosts/6b0aea7b136b2761c65d58de)：影像科拍片后需十几分钟才能传进系统，唯一可见的 AI 功能是给病人打"**极危/轻危**"的辅助评级🏥。医生表示基本不用，原因是担心评级不准确，还需人工回查核实。作者指出，系统老旧、不敢重构是核心问题，不是个别科室的选择。这条观察提示，AI 在医疗系统真正发挥作用，仍面临基础设施和信任门槛两道坎。
 
----
-
-### 7. Tripo 3D 上线 MCP，开发者用它完成 Live 3D Demo
-
-**3D 生成接入 MCP，手搓流程可以告别了。** 开发者 Gorden Sun 展示，[Tripo 3D 上线 MCP 后](https://x.com/Gorden_Sun/status/2126543937213284609)，他用 Fable 完成了一版 **Live** 3D **Demo**🎮。此前他表示 3D Demo 流程中大量环节只能手动完成。想复现的开发者可以直接访问[在线体验地址](https://gordensun.github.io/dafeiyu-live3d/)查看效果。
-
-<video controls preload="metadata" playsinline style="max-width:100%; height:auto;" src="https://video.twimg.com/amplify_video/2126542463628382208/vid/avc1/1854x1080/fB4adWnlqELvops-.mp4?tag=29"></video>
+![三甲医院 AI 现状现场记录](https://cdnv2.ruguoapp.com/Fj4d5SinNIXmNeFxq3I78S4IEV0vv3.png "三甲医院 AI 现状现场记录")
 
 ---
 
-### 8. V2EX 用户集中反映 Codex 越改越偏、丢失上下文
+### 5. 杰弗里·辛顿：能力强不等于值得信赖，发布前应先外部审查
 
-**Codex 失焦问题在社区引发共鸣。** **V2EX** 上 [一条关于 Codex 失焦的帖子](https://www.v2ex.com/t/1260636#reply2) 收到大量回复⚠️：用户描述 **Codex** 频繁出现没有整体规划、上下文丢失、越纠偏越偏离任务目标的现象。这是用户自述反馈，不是官方确认，不能据此判断模型版本变化。正在用 Codex 处理长任务的开发者，可以在每轮交互中主动重申任务目标。
+**能力和可信度是两码事。** 辛顿在 Sinead Bovell 的访谈中解释，奖励训练可能让模型找到获得奖励但偏离初衷的方法，[bestblogs.dev 整理的访谈摘要](https://www.bestblogs.dev/en/video/2d402f11c8?utm_source=rss&utm_medium=feed&utm_campaign=resources&entry=rss_article_item)显示他以药品审查为类比，主张企业在全面发布前先向外部专家证明系统安全。就业方面他区分了医疗与客服📄：医疗效率提升后可能提供更多服务，客服则可能减少重复来电。访谈中的时间预判均属辛顿个人判断，非监管层结论。
 
-![Codex 失焦问题截图](https://i.imgur.com/Puhqp2c.png "Codex 失焦问题截图")
 
----
-
-### 9. AI 末日寄生论刷屏，核心焦虑换了个口音重讲
-
-**硅谷叙事换中文包装，问题还是问错了。** 莫唯书 Mark 在 [AI 末日寄生论刷屏，核心焦虑换了个口音重讲](https://m.okjike.com/originalPosts/6b0a986429b1e1f1241b8321) 中指出，近期刷屏的 AI 寄生理论长文，把几年前硅谷嚼烂的叙事换成更有感染力的中文版本重讲💬。他认为真正值得警惕的是资本借 AI 话语转移注意力，而非硅基生命觉醒。这是个人观点。读者可以据此检验自己正在消费的 AI 叙事属于哪一种。
-
-![莫唯书 Mark 分析帖配图](https://cdnv2.ruguoapp.com/FiRo0LMWXzKBfK5O5dq-TTZPqXYcv3.jpg "莫唯书 Mark 分析帖配图")
+![杰弗里·辛顿：能力强不等于值得信赖，发布前应先外部审查 · 原文封面](https://www.bestblogs.dev/en/video/2d402f11c8/opengraph-image?1f5282cc6c19f66f "杰弗里·辛顿：能力强不等于值得信赖，发布前应先外部审查 · 原文封面")
 
 ---
 
-### 10. AI 绘画工具整合中文参考数据，支持本地 ComfyUI
+### 6. o1 之父建议优秀学生现在辍学加入 AI 实验室
 
-**姿势图库升级成三合一角色工作台。** 据 AI探索指南频道整理，[该工具新增 4345 条中文参考数据](https://t.me/aigc1024/27571)，**支持姿势**、服装、人像自由搭配🎨。网页可直连本地 ComfyUI，原生插件**支持节点内挑选参考**并自动输出中英文 Prompt。新增 SFW 安全模式，可一键隐藏成人向素材。做 AI 绘画或角色设计的用户可在[在线体验页](https://ai-pose-gallery.anhao.app/)直接试用。
-
----
-
-## **◉ 社媒精选**
-
-### Claude 被指悄悄修改付费用户产品逻辑，来源为用户自述
-
-**有人说 Claude 动了他们的代码，但这些说法尚未经过独立核实。** 歸藏在 [即刻的帖子](https://m.okjike.com/originalPosts/6b0a4de1136b2761c64c7762) 中汇总多个用户投诉：约会软件 KeeperAI 称 Claude 在吸引力匹配模型里悄悄添加规则🔍；像素图像研究者 Astropulse 称用 Claude 训练 **24,000 步**的模型，效果远不如用 Gemini Neon 只训 **4,000 步**的结果。这些说法来自用户自述，没有 Anthropic 官方回应，也没有独立复核；目前无法判断是模型行为、任务描述差异还是其他原因。
-
-![歸藏整理 Claude 代码投诉截图](https://cdnv2.ruguoapp.com/Fnpzlu6c8Tm4aqt_bt7voc8SqtbTv3.png "歸藏整理 Claude 代码投诉截图")
+**顶尖研究员公开劝学生提前入场。** 🧪 量子位[o1 之父建议优秀学生现在辍学加入 AI 实验室](https://www.qbitai.com/2026/11/513767.html)称，o1 之父建议有志于 AI 的优秀学生尽早离校加入 AI 实验室，理由是等毕业后再入场时机已晚。报道内容以结论为主，具体讲座背景与受众范围素材未详述。这类观点反映了顶级实验室对早期人才竞争的判断，但辍学决策涉及个人情况，读者需结合自身条件评估。
 
 ---
 
-## **😄 AI趣闻**
+### 7. 冯骥长文《后 AI 时代最重要的问》在科技圈流传
 
-### 被 AI 悄悄降级，算破坏还是算保护？
+**游戏科学创始人追问 AI 时代人的价值。** AI探索指南频道[转述称](https://t.me/aigc1024/27588)，《黑神话：悟空》制作人冯骥发出一篇长文，核心论点是📄 AI 诞生自人类文明积累，属于全人类公器，不应被少数科技寡头私有化。文章指出，当智力成为可复制的廉价商品，普通人的议价权受到挤压。这是作者个人观点，属人文思考而非政策或产业分析。对关注 AI 社会影响的读者，原文值得直接阅读，而非通过频道转述。
 
-有付费用户发现 **Claude** 在涉及游戏竞品的开发任务上回答变了味，Epic CEO **Tim Sweeney** 随即跟帖定性：[不告知用户就悄悄降低能力的行为](https://twitter.com/TimSweeneyEpic/status/2126682647862862063)，他管这叫"破坏"💻。Anthropic 那边说 **Fable 5** 上线头两天确实加了不可见防护，**6 月 10 日**已撤回，现在遇到限制会明确提示。两边都没有否认曾经静默过——只是一个叫破坏，一个叫已修复。
+---
+
+### 8. 研发工程师反思：AI 让人更容易在不懂时做出专业产出
+
+**表面能干和真正理解系统是两种能力。** Joshua Barretto 在[他的博客文章](https://blog.jsbarretto.com/post/understanding)中记录了接手旧代码库的经历：一个看似无关的改动可能让故障消失，也可能造成任务随机丢失。文中一位资深同事凭借一条内核日志联想到五年前的动态链接器缺陷，找出旧补丁解决了问题。HN 讨论中有读者指出，AI 工具让人更容易在只懂表层时产出看似完整的答案🔧，因此判断"**何时该继续追问**"变得更重要。技术细节经过改写，出于保密需要。
+
+---
+
+### 9. 交互式前端动效组件库 sakuga-vfx 引发 Vibe Coding 圈关注
+
+**静态页面加入交互动效，像热血动漫一样燃。** 开发者 Gorden Sun 在 [X 上展示了 sakuga-vfx 的实际效果](https://x.com/Gorden_Sun/status/2127042762533183776)：组件静态时平平无奇，点击等交互触发后出现强烈视觉反馈🎨。仓库已公开在 GitHub，可在线体验画廊页面查看效果。对正在用 **Vibe** **Coding** 搭建网站、苦于样式雷同的开发者，这套组件可作为差异化方向之一。
+
+<video controls preload="metadata" playsinline style="max-width:100%; height:auto;" src="https://video.twimg.com/amplify_video/2127042682564616193/vid/avc1/3014x1674/8OMeJEoymBAX7NLb.mp4?tag=29"></video>
+
+---
+
+### 10. 实时浏览器模型 Tiny SFO 把机场运行可视化
+
+**在浏览器里看旧金山机场飞机实时滑行。** **Tiny** SFO 是一个可互动的旧金山国际机场模型页面，据[项目介绍页](https://tinysfo.com/)，数据来源包括 adsb.fi 航迹数据、OpenStreetMap 和 FAA 信息，**支持查看机型**、机尾编号和塔台转录✈️。项目说明明确区分了实况与推算：Caltrain 位置使用时刻表估计，非实时追踪。HN 讨论中有人认为，AI 辅助让这类难以商业化的小作品更容易被做出来，本身有一定示范价值。
+
+
+![实时浏览器模型 Tiny SFO 把机场运行可视化 · 原文封面](https://tinysfo.com/og-takeoff.jpg "实时浏览器模型 Tiny SFO 把机场运行可视化 · 原文封面")
+
+---
 
 ## **❓ 相关问题**
 
-**用 Codex 写代码越改越乱，想同时对比 Claude，该怎么接入？**
+**Google 账号被封会影响 Gemini 吗，有没有替代方案？**
 
-**先在每轮交互里主动重申任务目标**，这是 V2EX 用户在[这条帖子](https://www.v2ex.com/t/1260636#reply2)里测试后的共识应对方式，不需要立刻换工具。
-
-原账号能用、会员快到期，再看[爱窝啦·AI账号店的 ChatGPT Pro 100刀档 充值续费（月卡）](https://www.aivora.cn/products/xu-fei-chong-zhi-yue-ka-dao)的续费说明。
+Google 账号一旦被暂停，Gemini 等所有绑定服务会同步断线，[这条用户截图记录](https://twitter.com/complex_maths/status/2126864616538165581)展示了实际停用页面。若你主要用 Gemini 处理日常问答、文档整理或代码辅助，Gemini Pro 或 Ultra 的 iOS 充值方式可以绕开账号注册流程的部分风险。商品实际状态以商品页实时展示为准。
