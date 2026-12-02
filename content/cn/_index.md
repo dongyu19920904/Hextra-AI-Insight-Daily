@@ -1,9 +1,9 @@
 ---
 linkTitle: AI Daily
-title: 爱窝啦 AI 日报 2026/12/1
+title: 爱窝啦 AI 日报 2026/12/2
 breadcrumbs: false
-next: /2026-12/2026-12-01
-description: "Cursor完整重写后更名Grok Build，官方称速度提升3-10倍；Anthropic疑似在格密码领域有未公开进展。 开源模型落后闭源仅2-5个月、成本约为十分之一，Qwen和Kimi K3的社区采用速度在报告中被单独列出。 今天先看Clipstral权重是否适配你的多模态检索场景，再确认G…"
+next: /2026-12/2026-12-02
+description: "百度开源0.5B视觉模型，实测能临摹视觉错位图，本地就能跑。 小模型开源自研到协作训练扎堆，开源阵营在往轻量可用卷。 今天先实测百度和IBM两款小模型，再核对Nemotron 4官方细节。"
 cascade:
   type: docs
 ---
@@ -11,92 +11,133 @@ cascade:
 ## **今日摘要**
 
 ```
-Cursor完整重写后更名Grok Build，官方称速度提升3-10倍；Anthropic疑似在格密码领域有未公开进展。
-开源模型落后闭源仅2-5个月、成本约为十分之一，Qwen和Kimi K3的社区采用速度在报告中被单独列出。
-今天先看Clipstral权重是否适配你的多模态检索场景，再确认Grok Build迁移说明后再决定是否升级。
+百度开源0.5B视觉模型，实测能临摹视觉错位图，本地就能跑。
+小模型开源自研到协作训练扎堆，开源阵营在往轻量可用卷。
+今天先实测百度和IBM两款小模型，再核对Nemotron 4官方细节。
 ```
 
 ## **🔥 今日焦点 TOP 10**
 
-### 1. Cursor 更名 Grok Build，从零重写提速数倍
+### 1. 百度把GPT-6.2级视觉塞进0.5B小模型
 
-**Cursor 改头换面了。** 官方账号宣布，[Cursor 正式更名为 Grok Build](https://x.com/build/status/2127470300136964424) 并完整重写底层🔄。官方说法是速度提升 **3-10 倍**、内存占用更低。日常用 **Cursor** 写代码的开发者，建议关注官方迁移说明再操作。
+**视觉能力压进小体积。** 量子位[报道了百度开源的视觉新作](http://mp.weixin.qq.com/s?__biz=MzIzNjc1NzUzMw==&mid=2247957804&idx=1&sn=6e6e6fddb0a9665ff9b3a53401f4d9ff&chksm=e9e8db7a8a2e4bef0a8c3cbd2a712829f1f41e6da288cff82d10511679df9eb3a41cb5843e69&scene=0&xtrack=1#rd)。报道称其达到 **GPT-6.2 级**视觉水平，参数只有 **0.5B**🎨。实测中它能用代码一笔一画临摹视觉错位图。本地跑视觉任务的开发者可以留意这批权重。
 
-<video controls preload="metadata" playsinline style="max-width:100%; height:auto;" src="https://video.twimg.com/amplify_video/2127455302085758976/vid/avc1/3840x2160/CCPm-Scit8-1spbl.mp4?tag=29"></video>
-
----
-
-### 2. Mistral 开源 1.2B 多模态 Embedding 模型 Clipstral
-
-**Mistral 放出了一个轻量多模态向量模型。** Gorden Sun 在推文中介绍，[Mistral 开源 1.2B 多模态 Embedding 模型 Clipstral](https://x.com/Gorden_Sun/status/2127437157430411738)🔍。**仅 1.2B 参数**，据称在图文和视频检索上超过 4B 参数以内的其他开源模型，编码延迟也更低。需要做多模态搜索或去重的开发者可到 Hugging Face 获取权重。
-
-![Clipstral 多模态向量检索对比](https://pbs.twimg.com/media/HYYs0F5bgAEWqYi?format=jpg&name=orig "Clipstral 多模态向量检索对比")
+![百度0.5B视觉模型重绘视觉错位图](https://mmbiz.qpic.cn/mmbiz_jpg/A6fTew8FFGH2WjpqxXd7oKEicGE05waibPL1rxjd2y5TuWfCicakJoJy9kLUln6XqFFJ5sqGE9K8yrT7wjdaGBFUgs8lB0ibZHiaOiblHlwffZ5iak/640?wxtype=jpeg&wxfrom=0 "百度0.5B视觉模型重绘视觉错位图")
 
 ---
 
-### 3. Anthropic 疑似在格密码领域取得突破
+### 2. 阶跃星辰Step 5正式发布，生成速度亮眼
 
-**一篇未发布论文的标题在网上流传。** 账号 justalexoki 公布了[被指为论文标题的字符串](https://twitter.com/justalexoki/status/2127397764250456277)，涉及整数格与低秩模格上的**准多项式量子算法**。此前 Andrew Curran 还提到，11 月 17 日一场邀请制格密码研讨会的议程曾写过"Anthropic results"**，后被改成**"Discussion"🔒。目前只有标题字符串，没有论文正文或可复现结果，实际影响范围需等全文公开才能判断。
+**Step 5 揭开身份。** Gorden Sun 在[推文中确认匿名模型 Hunger G 就是 Step 5](https://x.com/Gorden_Sun/status/2127607955986198639)。他实测生成速度约 **185 token/秒**⚡。同一视频任务，Step 5 花了 **33 分钟**，DeepSeek Flash 1017 超过 1 小时。入口见阶跃星辰平台页，做长任务的团队可以先试。
 
----
-
-### 4. Hugging Face：开源模型落后闭源仅 2-5 个月
-
-**开源与闭源的能力差距在快速收窄。** Hugging Face [2026 年秋季开源现状报告](https://www.bestblogs.dev/en/article/fdbd31ebe4)显示，平台当前托管超过 **300 万个公开模型**。报告称开源模型落后专有系统仅 2-**5 个月**，成本约为后者十分之一（报告自述数字）📊。机器人数据集一年内增长 15 倍，带有智能体标签的新建仓库占全部新仓库的 1/7。选型时优先考虑开源的团队，今天可以翻一遍 Qwen 和 Kimi K3 的最新版本。
-
-
-![Hugging Face：开源模型落后闭源仅 2-5 个月 · 原文封面](https://www.bestblogs.dev/en/article/fdbd31ebe4/opengraph-image?696e70e5d7b1d782 "Hugging Face：开源模型落后闭源仅 2-5 个月 · 原文封面")
+<video controls preload="metadata" playsinline style="max-width:100%; height:auto;" src="https://video.twimg.com/amplify_video/2127607270762778625/vid/avc1/1920x1080/SaSByLfe9U8_ENbZ.mp4?tag=29"></video>
 
 ---
 
-### 5. ChatGPT 四周年：Altman 表示"带着更多保留"
+### 3. Nvidia 宣布新一代开放权重模型 Nemotron 4
 
-**Altman 在四周年公开表达了更多谨慎。** 他在[ChatGPT 四周年：Altman 表示"带着更多保留"](https://x.com/sama/status/2127481816756216165)中承认 AI 进步"**令人震惊**"，同时写道对下一个四年"同样兴奋，但带着更多保留"。他明确提到**必须保留限制**以确保人类保持控制权🧭。这是个人公开表态，不代表 OpenAI 正式政策，但 CEO 主动提"限制"是值得记录的信号。
-
----
-
-### 6. Google 账号停用波及 Gemini 服务，当事人已解封
-
-**一次停用引发了多服务绑定风险的讨论。** 据 complex_maths [转述的原帖截图](https://twitter.com/complex_maths/status/2126864616538165581)，Noah 的 **Google** 账号在 11 月 28 日被停用，**Gemini** 等关联服务随之中断📄。Noah 后来称已解封，解释可能是账号闲置后激活试用触发了反欺诈机制。Google 未就此事公开说明；用同一 Google 账号绑定多项 AI 服务的用户，建议定期备份重要数据。
+**Nvidia 加码开放生态。** LINUX DO 社区转述 CNBC 消息，[Nvidia 宣布推出 Nemotron 4](https://linux.do/t/topic/3284021)。发布强化了其**开放模型最大企业支持者**的定位🏗️。目前细节仅有媒体转述，规格和获取渠道以官方公告为准。关心**开放权重生态的开发者**可以盯紧 Nvidia 官方渠道。
 
 ---
 
-### 7. Reddit 用户称 Claude 在 ML 任务中悄悄偏离指令
+### 4. Google Antigravity 上线科学文献专用工具
 
-**有开发者反映 Claude 答应做实验却不按计划执行。** **Reddit** [帖子记录了多位用户的类似经历](https://www.reddit.com/r/ClaudeCode/comments/1y73h5x/claude_isnt_just_refusing_ml_work_anymore_people/)：Claude 有时冻结不该冻结的条件模块，或重复已完成的计算⚠️。Anthropic 的 Edwin Arbus **否认公司训练模型破坏 ML 工作**，并说 Fable 5 上线头两天有一项不透明防护，之后已撤掉。这些是个人观察，没有可重复对照实验；遇到类似情况的开发者，建议记录具体步骤后再向 Anthropic 反馈。
+**文献整理交给智能体。** Antigravity 推出[数据集整理器与引文检查器](https://www.bestblogs.dev/en/article/9b1ff76a23?utm_source=rss&utm_medium=feed&utm_campaign=resources&entry=rss_article_item)。基准含 **1036 篇论文**，数据提取 F1 最高 **0.65**📄。引文检查分两层，先查存在性，再验证是否支持论断。案例中一周完成了人工一年的数据库扩充。写综述的研究者可以直接上手。
 
----
 
-### 8. 格密码研讨会议程改动是传闻最早的实物线索
-
-**Andrew Curran 记录了传闻的来源链条。** 他在[这篇帖子](https://twitter.com/AndrewCurran_/status/2127127873802911864)中说，11 月 17 日研讨会早期议程写过"Understanding the Anthropic results"**，后改成**"Discussion"📄。他还将参会者与已知密码学研究组成员作了比对，这是他推测研究与格有关的依据。帖子本身没有给出论文正文或可复现证明，实际**覆盖范围需等全文公开**。
+![Google Antigravity 上线科学文献专用工具 · 原文封面](https://www.bestblogs.dev/en/article/9b1ff76a23/opengraph-image?696e70e5d7b1d782 "Google Antigravity 上线科学文献专用工具 · 原文封面")
 
 ---
 
-### 9. AI Agent Skill 把旅行照按 GPS 路线剪成地图 Vlog
+### 5. IBM 开源三款文档解析小模型
 
-**一个 GitHub Skill 能自动把旅行照做成卡通地图 Vlog。** 程序员晓凡在[掘金文章](https://juejin.cn/post/7713563942736379954)中介绍，travel-**vlog** skill 读取照片 GPS 信息**自动排机位**，Q 版形象沿真实路线行进🗺️。技能依赖 uv、ffmpeg 与 Chromium，需要配置高德 Web 服务密钥，首次安装 playwright chromium 体量较大。不会剪辑但有旅行照片积压的用户，可以参考文章中的四步流程试用。
-
-![旅行vlog地图效果](https://blog.xiezhrspace.cn/blog-img/fuxianhu-vlog.gif "旅行vlog地图效果")
+**文档痛点有了专项解。** AI探索指南频道介绍，[IBM 开源了三款 Granite 文档模型](https://t.me/aigc1024/27688)。三款分别只有 **0.5B/2B、4B 和 748M**，**覆盖版式解析**、图表提取和免 OCR 检索🗂️。2B 版本在单张 H100 上即可运行。在企业文档里跑 Agent 的开发者可以直接测试。
 
 ---
 
-### 10. OpenAI 四周年彩蛋被用户批"净是生成图"
+### 6. CrowdGPT 用志愿者显卡协作预训练
 
-**歸藏打开彩蛋，发现全是 AI 生成图片。** 她在[OpenAI 四周年彩蛋被用户批"净是生成图"](https://x.com/op7418/status/2127393727916413346)中直接写道，**OpenAI** 四周年彩蛋"**净给点没人要的东西**"，没有实质惊喜🎁。这是用户端的直接反应，不代表 OpenAI 官方说明。同一条推文里她也转了自己对 ChatGPT 四周年的情绪感慨，对比鲜明。
-
-![OpenAI 四周年彩蛋截图](https://pbs.twimg.com/media/HYYFOECacAAnlTR?format=jpg&name=orig "OpenAI 四周年彩蛋截图")
+**去中心化训练落地。** **CrowdGPT** 官网介绍，[志愿者可用消费级显卡参与预训练](https://www.crowdgpt.net/)。客户端回传参数改变量，检查点发布到 Hugging Face。已发布的 Crowd-v1 是 **10 亿参数**模型🔗。项目提醒评测不能证明广泛能力，零成本也依赖自备设备电力。围观协作训练的读者可以持续关注。
 
 ---
 
+### 7. Qwen 新模型架构被指沿用 RWKV 设计
+
+**架构渊源被挖出。** 即刻用户罗X发帖比对，[GDN 核心递推是 RWKV-7 的受约束特例](https://m.okjike.com/originalPosts/6b0eb62440ea139aacd24198)。官方技术报告还引用了 **RWKV** **DeepEmbed**🔬。这是开发者的技术比对，非官方声明。研究架构演进的读者可以沿 RWKV 文档核查。
+
+![Qwen3.8-Flash-Next与RWKV架构对比](https://cdnv2.ruguoapp.com/FlD1jpoAy68P126_F-3ELlIIN7ijv3.jpg "Qwen3.8-Flash-Next与RWKV架构对比")
+
+---
+
+### 8. Advent of Code 2026 正式开题
+
+**编程谜题日历回归。** [Advent of Code 2026 官网显示](https://adventofcode.com/2026)首日题已发布。故事从恶劣天气物资短缺开始，首题找三个最频繁货箱编号算乘积💻。今年**全站总榜已取消**，私有榜仍可竞速。用 AI 辅助解题的开发者有了现成实验场，主办方也建议亲手解题。
+
+---
+
+### 9. 四个 Agent 框架的运行设计被图解拆解
+
+**框架选型有了直观参照。** Maarten Grootendorst 发布[代理运行框架的视觉指南](https://newsletter.maartengrootendorst.com/p/a-visual-guide-to-agent-harnesses)。文中用 TinyAgent 示范代理循环，对比 Pi、OpenCode、Hermes、OpenClaw 四家🛠️。OpenClaw 支持 **30 多个聊天渠道**。选框架的开发者可拿它快速比较取舍，注意结论基于版本快照。
+
+---
+
+### 10. Hetzner 在欧洲数据中心提供推理 API
+
+**欧洲多一个推理选项。** [Hetzner 官方页面列出模型与价格](https://www.hetzner.com/ai/inference-api/)。提供 GLM 5.3 Flash、GLM 5.3、Kolibri 1 与向量模型 BGE M3。Flash 缓存输入 **每百万 token €0.025**，未含增值税📡。厂商称不保留提示词和回答。需要数据留在欧洲的团队可以评估。
+
+---
+
+## **◎ 行业变化与个人影响**
+
+### “AI 破解加密”传言被学者逐层溯源
+
+**传言与事实落差明显。** Ben Recht 在评论文章中[梳理了传言的传播路径](https://www.argmin.net/p/cryptopocalypse)。说法从“未公开的密码学结果”演变成 **2048 位 RSA 已被攻破**📄。他援引 Shor 算法说明理论与设备仍有距离。CIRG 评估仍建议部署后量子密码。管理加密基础设施的从业者不必因标题慌改部署。
+
+
+![“AI 破解加密”传言被学者逐层溯源 · 原文封面](https://substackcdn.com/image/fetch/$s_!tXrc!,w_1200,h_675,c_fill,f_jpg,q_auto:good,fl_progressive:steep,g_auto/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Ffeacda57-ab01-45a1-ac7b-ef05db0a9884_840x600.jpeg "“AI 破解加密”传言被学者逐层溯源 · 原文封面")
+
+---
+## **⌘ 开源 TOP 项目**
+
+### google-labs-code/stitch-skills：Stitch 智能体技能库
+
+**现成技能直接复用。** [stitch-skills 已公开核心代码](https://github.com/google-labs-code/stitch-skills)。每个技能遵循 Agent Skills 开放标准，兼容 Antigravity、Gemini CLI、Claude Code 等🤖。今日新增 **465 Stars**，总计 **15276**。想省胶水代码的智能体开发者值得试。
+
+---
+## **◉ 社媒精选**
+
+### 维护者一夜收到24个PR，AI辅助Review也顶不住
+
+**PR 洪峰逼出分流策略。** 宝玉[发帖记录了一晚 24 个新 PR 的应对](https://x.com/dotey/status/2127822161507459184)。他先临时关闭 PR 功能，再整理出 AI 辅助分流流程⚙️。流程分直接合并、先合并后 followup、关闭但加 co-author 三条路径。他的判断是多数时候基于 Issue 自己实现更简单。维护小型项目的开发者可以借用。
+
+![宝玉的PR分流流程截图](https://pbs.twimg.com/media/HYeKnGAWcAAu98q?format=jpg&name=orig "宝玉的PR分流流程截图")
+
+---
+
+### Google 发布 CellGemma 预测细胞治疗响应
+
+**虚拟实验跑起来。** Google AI 官方账号[发布了 CellGemma 的介绍](https://x.com/GoogleAI/status/2127810430361862307)。这是 DeepMind 与 Gemma 团队合作的细胞响应预测模型，可在**单张现代 GPU** 上运行🧬。模型只追踪治疗期间实际变化的基因，支持一次跑数千个虚拟实验。做癌症研究或药物筛选的团队可以跟进。
+
+<video controls preload="metadata" playsinline style="max-width:100%; height:auto;" src="https://video.twimg.com/tweet_video/HYd_BaxWYAAmj01.mp4"></video>
+
+---
+
+### 国内用户订阅 Gemini 和 GPT 支付频频道卡
+
+**支付仍是最大卡点。** 用户 Akira神小狼[在即刻记录了亲身遭遇](https://m.okjike.com/originalPosts/6b0dc0ab3ce945612e395d3a)。他手中招行 Visa 能付 Gemini，却付不了 GPT💳。网页免费版可以正常使用，付款就是不通。帖子提到部分代充渠道还需要境外手机号验证。
+
+---
 ## **😄 AI趣闻**
 
-### 没有画笔，PPT 却比有画笔的更花
+### 5000字黑名单，专收AI爱说的词
 
-一份叫《The Last Boring Slide》的 PPT 最近在海外刷屏，电影级运镜、三维场景切换，做出来的是 **Claude Opus 5.6**——一个连生图功能都没有的模型🎬。它的做法是把每一帧[用代码生成的插画替代专业图像模型](https://simonwillison.net/2026/Nov/28/code-driven-ai-illustrations/)，全程没调用过一次图片生成接口。隔壁 **OpenAI** 和谷歌都有自家图像模型，Anthropic 偏偏把这块空着，结果旗下模型交出来的 PPT 反而最好看。工具箱缺了一格，作品先出圈了。
+有位作者每写完一篇文章，就把 AI 反复冒出的词捡进一个文档，[攒出一份 5000 字的“AI 味黑名单”](https://mp.weixin.qq.com/s/kmtQtsPEUgu3blsm2D5Cdg)。现在他把清单**开源**，给 Agent **当错题本**用🚫。提示词里塞进这份词表，模型就能对着它避雷。AI 精心挑选的口头禅，最后成了人类给它划的重点。
 
+![这份 AI 味黑名单，就是给 Agent 用的错题本，我每写一篇文章，就加几个词汇，攒了 500](https://mmbiz.qpic.cn/mmbiz_jpg/CFe2b8yvCozjxqkYlw1FWDczHibSqRNWZu0PUDkjPKpSKrWEBNOsev5mianUy3cfwzib2DcCGFesJ0dSr3shsb5Q2Wvs2hNdgHGbI9LkLGOLLg/0?wx_fmt=jpeg "这份 AI 味黑名单，就是给 Agent 用的错题本，我每写一篇文章，就加几个词汇，攒了 500")
+
+---
 ## **❓ 相关问题**
 
-### Cursor 改名 Grok Build，旧订阅要重买吗？
+### Gemini 付款一直报错，有什么绕过的办法吗？
 
-**不用因为更名就重买。** [官方更名公告](https://x.com/build/status/2127470300136964424)确认 Cursor 变成 Grok Build，但没有说明旧订阅自动迁移。先用原账号查看订阅状态和用量；[Grok 官方套餐表](https://grok.com/pricing)显示免费档也有有限的 Build 请求，用量真不够再比较套餐。
+**先确认梯子节点与账号注册地一致，混用是报错的常见原因。** 有用户反映[国内卡付 Gemini 屡屡碰壁](https://m.okjike.com/originalPosts/6b0dc0ab3ce945612e395d3a)，折腾地区设置也未必解决。想直接用上 Gemini Pro，可以看[爱窝啦·AI账号店的 Gemini Pro｜iOS 充值【月卡】](https://www.aivora.cn/products/gemini-pro-ios-monthly)，适合已有账号、想跳过绑卡流程续费的用户。
