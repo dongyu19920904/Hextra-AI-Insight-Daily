@@ -1,9 +1,9 @@
 ---
 linkTitle: AI Daily
-title: 爱窝啦 AI 日报 2026/12/2
+title: 爱窝啦 AI 日报 2026/12/3
 breadcrumbs: false
-next: /2026-12/2026-12-02
-description: "百度开源0.5B视觉模型，实测能临摹视觉错位图，本地就能跑。 小模型开源自研到协作训练扎堆，开源阵营在往轻量可用卷。 今天先实测百度和IBM两款小模型，再核对Nemotron 4官方细节。"
+next: /2026-12/2026-12-03
+description: "亚马逊开源1.1T参数的Ergo，OpenAI内部模型独立产出86页数学预印本，同日消息量密度罕见。 多个方向同时推进：模型权重开放、长上下文默认行为收紧、企业本地部署落地，行业在同步扩能与控制成本。 今天先核实Claude Code的auto-compact设置是否已默认切到400k，再决定是否…"
 cascade:
   type: docs
 ---
@@ -11,133 +11,110 @@ cascade:
 ## **今日摘要**
 
 ```
-百度开源0.5B视觉模型，实测能临摹视觉错位图，本地就能跑。
-小模型开源自研到协作训练扎堆，开源阵营在往轻量可用卷。
-今天先实测百度和IBM两款小模型，再核对Nemotron 4官方细节。
+亚马逊开源1.1T参数的Ergo，OpenAI内部模型独立产出86页数学预印本，同日消息量密度罕见。
+多个方向同时推进：模型权重开放、长上下文默认行为收紧、企业本地部署落地，行业在同步扩能与控制成本。
+今天先核实Claude Code的auto-compact设置是否已默认切到400k，再决定是否试用Ergo权重。
 ```
 
 ## **🔥 今日焦点 TOP 10**
 
-### 1. 百度把GPT-6.2级视觉塞进0.5B小模型
+### 1. 亚马逊开源 Ergo：1.1T 参数代理模型
 
-**视觉能力压进小体积。** 量子位[报道了百度开源的视觉新作](http://mp.weixin.qq.com/s?__biz=MzIzNjc1NzUzMw==&mid=2247957804&idx=1&sn=6e6e6fddb0a9665ff9b3a53401f4d9ff&chksm=e9e8db7a8a2e4bef0a8c3cbd2a712829f1f41e6da288cff82d10511679df9eb3a41cb5843e69&scene=0&xtrack=1#rd)。报道称其达到 **GPT-6.2 级**视觉水平，参数只有 **0.5B**🎨。实测中它能用代码一笔一画临摹视觉错位图。本地跑视觉任务的开发者可以留意这批权重。
+**亚马逊正式开放 Ergo 权重。** 📦 [亚马逊开源 Ergo：1.1T 参数代理模型](https://www.aboutamazon.com/amazon-ergo)介绍，Ergo 是 1.1 万亿总参数的稀疏 MoE 模型，每个 token 激活 **550 亿**参数，上下文窗口达 **100 万 token**。Bedrock 标准档报价为输入 1 美元、输出 3 美元（每百万 token），高速 Turbo 档仍在限量预览，价格未公布。定位软件工程和长流程代理任务的开发者，可以今天在 Hugging Face 下载权重试用。
 
-![百度0.5B视觉模型重绘视觉错位图](https://mmbiz.qpic.cn/mmbiz_jpg/A6fTew8FFGH2WjpqxXd7oKEicGE05waibPL1rxjd2y5TuWfCicakJoJy9kLUln6XqFFJ5sqGE9K8yrT7wjdaGBFUgs8lB0ibZHiaOiblHlwffZ5iak/640?wxtype=jpeg&wxfrom=0 "百度0.5B视觉模型重绘视觉错位图")
-
----
-
-### 2. 阶跃星辰Step 5正式发布，生成速度亮眼
-
-**Step 5 揭开身份。** Gorden Sun 在[推文中确认匿名模型 Hunger G 就是 Step 5](https://x.com/Gorden_Sun/status/2127607955986198639)。他实测生成速度约 **185 token/秒**⚡。同一视频任务，Step 5 花了 **33 分钟**，DeepSeek Flash 1017 超过 1 小时。入口见阶跃星辰平台页，做长任务的团队可以先试。
-
-<video controls preload="metadata" playsinline style="max-width:100%; height:auto;" src="https://video.twimg.com/amplify_video/2127607270762778625/vid/avc1/1920x1080/SaSByLfe9U8_ENbZ.mp4?tag=29"></video>
+![亚马逊 Ergo 开源模型基准成绩](https://pbs.twimg.com/media/HYfbsfHbsAEhmjn?format=jpg&name=orig "亚马逊 Ergo 开源模型基准成绩")
 
 ---
 
-### 3. Nvidia 宣布新一代开放权重模型 Nemotron 4
+### 2. OpenAI 数学论文让学界认为 AI 跳出知识边界
 
-**Nvidia 加码开放生态。** LINUX DO 社区转述 CNBC 消息，[Nvidia 宣布推出 Nemotron 4](https://linux.do/t/topic/3284021)。发布强化了其**开放模型最大企业支持者**的定位🏗️。目前细节仅有媒体转述，规格和获取渠道以官方公告为准。关心**开放权重生态的开发者**可以盯紧 Nvidia 官方渠道。
+**AI 首次独立构建了人类从未有过的数学框架。** 📐 36氪[OpenAI 数学论文让学界认为 AI 跳出知识边界](https://www.36kr.com/p/4094426831880965)称，斯坦福大学数学助理教授 Jared Duker Lichtman 公开表示，这篇题为《张量渐近谱中的欧氏几何》的 86 页预印本，来自 OpenAI 未公开**发布的内部模型**，每项成果仅消耗约 **3 小时** Pro 级算力。论文据称一口气解决了 6 篇经典难题，学界正在形成"AI 跳出人类数学凸包"的共识。这是媒体转述的学界反应，论文本身仍是预印本，尚未经过正式同行评审。
 
----
-
-### 4. Google Antigravity 上线科学文献专用工具
-
-**文献整理交给智能体。** Antigravity 推出[数据集整理器与引文检查器](https://www.bestblogs.dev/en/article/9b1ff76a23?utm_source=rss&utm_medium=feed&utm_campaign=resources&entry=rss_article_item)。基准含 **1036 篇论文**，数据提取 F1 最高 **0.65**📄。引文检查分两层，先查存在性，再验证是否支持论断。案例中一周完成了人工一年的数据库扩充。写综述的研究者可以直接上手。
-
-
-![Google Antigravity 上线科学文献专用工具 · 原文封面](https://www.bestblogs.dev/en/article/9b1ff76a23/opengraph-image?696e70e5d7b1d782 "Google Antigravity 上线科学文献专用工具 · 原文封面")
+![OpenAI 数学论文页面截图](https://img.36krcdn.com/hsossms/20261202/v2_2d024f75836f4c16ac24d21080263b0d@5091053_oswg387046oswg1080oswg1262_img_000?x-oss-process=image/format,jpg/interlace,1 "OpenAI 数学预印本相关说明截图")
 
 ---
 
-### 5. IBM 开源三款文档解析小模型
+### 3. Google 发布 Gemini 4 Live 原生音频模型
 
-**文档痛点有了专项解。** AI探索指南频道介绍，[IBM 开源了三款 Granite 文档模型](https://t.me/aigc1024/27688)。三款分别只有 **0.5B/2B、4B 和 748M**，**覆盖版式解析**、图表提取和免 OCR 检索🗂️。2B 版本在单张 H100 上即可运行。在企业文档里跑 Agent 的开发者可以直接测试。
-
----
-
-### 6. CrowdGPT 用志愿者显卡协作预训练
-
-**去中心化训练落地。** **CrowdGPT** 官网介绍，[志愿者可用消费级显卡参与预训练](https://www.crowdgpt.net/)。客户端回传参数改变量，检查点发布到 Hugging Face。已发布的 Crowd-v1 是 **10 亿参数**模型🔗。项目提醒评测不能证明广泛能力，零成本也依赖自备设备电力。围观协作训练的读者可以持续关注。
+**Gemini 4 Live 带来更快速、更自然的多语言实时对话🎙️。** Google AI [Google 发布 Gemini 4 Live 原生音频模型](https://x.com/GoogleAI/status/2128176360392663172)宣布推出 Gemini 4 Live 和 Gemini 4 Live Translate 两款原生音频模型，**支持实时音视觉体验**，能看到用户周围环境并实时响应。具体的速度指标、定价和开放范围在原文中尚未列出。需要多语言实时对话能力的开发者，可以关注 Google AI 频道的后续**发布信息**。
 
 ---
 
-### 7. Qwen 新模型架构被指沿用 RWKV 设计
+### 4. ChatGPT Dots 功能向 Plus 用户和欧盟开放
 
-**架构渊源被挖出。** 即刻用户罗X发帖比对，[GDN 核心递推是 RWKV-7 的受约束特例](https://m.okjike.com/originalPosts/6b0eb62440ea139aacd24198)。官方技术报告还引用了 **RWKV** **DeepEmbed**🔬。这是开发者的技术比对，非官方声明。研究架构演进的读者可以沿 RWKV 文档核查。
+**Dots 正在向全球 Plus 用户推送🔔。** Sam Altman [在推文中宣布](https://x.com/sama/status/2128248766792618217)，**Dots** 功能已面向 Plus、Pro、Business 和 Enterprise 订阅用户开放，**覆盖欧盟**、英国、冰岛、挪威、瑞士和列支敦士登。同时推出了 ChatGPT 应用的界面重新设计。推文附有[OpenAI 官方公告链接](https://openai.com/index/bringing-dots-to-more-people-in-chatgpt/)，功能正在滚动推送，部分用户可能需要等待。
 
-![Qwen3.8-Flash-Next与RWKV架构对比](https://cdnv2.ruguoapp.com/FlD1jpoAy68P126_F-3ELlIIN7ijv3.jpg "Qwen3.8-Flash-Next与RWKV架构对比")
-
----
-
-### 8. Advent of Code 2026 正式开题
-
-**编程谜题日历回归。** [Advent of Code 2026 官网显示](https://adventofcode.com/2026)首日题已发布。故事从恶劣天气物资短缺开始，首题找三个最频繁货箱编号算乘积💻。今年**全站总榜已取消**，私有榜仍可竞速。用 AI 辅助解题的开发者有了现成实验场，主办方也建议亲手解题。
+<video controls preload="metadata" playsinline style="max-width:100%; height:auto;" src="https://video.twimg.com/amplify_video/2128136818952699905/vid/avc1/1920x1080/P7eR4iW0biLMf9lq.mp4?tag=29"></video>
 
 ---
 
-### 9. 四个 Agent 框架的运行设计被图解拆解
+### 5. vLLM 为 Ergo 1.1T 实现 Day-0 部署支持
 
-**框架选型有了直观参照。** Maarten Grootendorst 发布[代理运行框架的视觉指南](https://newsletter.maartengrootendorst.com/p/a-visual-guide-to-agent-harnesses)。文中用 TinyAgent 示范代理循环，对比 Pi、OpenCode、Hermes、OpenClaw 四家🛠️。OpenClaw 支持 **30 多个聊天渠道**。选框架的开发者可拿它快速比较取舍，注意结论基于版本快照。
-
----
-
-### 10. Hetzner 在欧洲数据中心提供推理 API
-
-**欧洲多一个推理选项。** [Hetzner 官方页面列出模型与价格](https://www.hetzner.com/ai/inference-api/)。提供 GLM 5.3 Flash、GLM 5.3、Kolibri 1 与向量模型 BGE M3。Flash 缓存输入 **每百万 token €0.025**，未含增值税📡。厂商称不保留提示词和回答。需要数据留在欧洲的团队可以评估。
+**vLLM 在 Ergo 发布当天就可以跑了⚙️。** **vLLM** 官方[vLLM 为 Ergo 1.1T 实现 Day-0 部署支持](https://www.bestblogs.dev/en/status/2127847623948439921?utm_source=rss&utm_medium=feed&utm_campaign=resources&entry=rss_article_item)，已在 NVIDIA GB300、GB200、B300 和 H200 上验证部署，GB300 配合 DSpark 实测达到每用户 **301.9 token/秒**（batch size=1）。同时纳入 Day-0 LoRA 强化学习支持。这一速度是特定硬件档位的测量结果，普通机器以相同速度运行需要对应算力。
 
 ---
 
-## **◎ 行业变化与个人影响**
+### 6. 腾讯全面转向混元 Hy4，外部模型额度砍至 10%
 
-### “AI 破解加密”传言被学者逐层溯源
-
-**传言与事实落差明显。** Ben Recht 在评论文章中[梳理了传言的传播路径](https://www.argmin.net/p/cryptopocalypse)。说法从“未公开的密码学结果”演变成 **2048 位 RSA 已被攻破**📄。他援引 Shor 算法说明理论与设备仍有距离。CIRG 评估仍建议部署后量子密码。管理加密基础设施的从业者不必因标题慌改部署。
-
-
-![“AI 破解加密”传言被学者逐层溯源 · 原文封面](https://substackcdn.com/image/fetch/$s_!tXrc!,w_1200,h_675,c_fill,f_jpg,q_auto:good,fl_progressive:steep,g_auto/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Ffeacda57-ab01-45a1-ac7b-ef05db0a9884_840x600.jpeg "“AI 破解加密”传言被学者逐层溯源 · 原文封面")
+**腾讯内部大模型切换已落地执行。** 📌 AIBase [腾讯全面转向混元 Hy4，外部模型额度砍至 10%](https://www.aibase.com/zh/news/32666)，腾讯全公司推广自研混元 **Hy4**，外部大模型使用额度从原有水平压缩至 **10%**。内部真实办公场景将作为模型迭代的测试场。这一决策对混元竞争力是实战检验，同时对腾讯员工的工具选择形成约束。
 
 ---
+
+### 7. Claude Code 默认上下文压缩上限降为 400k
+
+**Claude Code 长会话默认行为悄悄变了🔒。** 宝玉[在推文中指出](https://x.com/dotey/status/2127946475652968733)，**Claude** Code 多数 1M 模型的自动压缩（auto-compact）上限已从 1M 调整为 **400k**，正在滚动推送。要维持完整 1M 窗口，需要手动运行 `/autocompact 1m` 或在 `/config` 中设置。长会话重度用户今天应确认自己的配置是否需要调整。
+
+---
+
+### 8. AWS re:Invent 宣布 Claude 支持客户数据中心部署
+
+**企业现在可以把 Claude 跑在自己的数据中心里。** 📄 LINUX DO 社区[帖子](https://linux.do/t/topic/3290184)整理了 **AWS** re:Invent 大会上 AWS 与 Anthropic 的联合公告：企业可在自有数据中心运行 Claude，而非只能调用 Anthropic 云服务。具体部署要求和可用模型版本，该帖子未列出官方技术文档，读者需查看 AWS 官方公告获取完整细节。有**本地化合规需求**的企业用户，这是值得跟进的方向。
+
+---
+
+### 9. Mastodon 创始人卸任后公开列出反对 LLM 的理由
+
+**Eugen Rochko 把对 LLM 的反对意见整理成了一份公开清单📄。** 他在[个人博客](https://eugenrochko.com/robots)上从伦理、个人和社会三个层面列出具体理由，包括未经同意的商业训练、能耗、信息质量稀释，以及年轻人在建立判断力之前过度依赖合成答案。这些是作者的价值判断和风险描述，文章没有测量不同使用场景下实际风险的大小。这份清单是 AI 工具普及争议中难得有条理的批评视角。
+
+
+![Mastodon 创始人卸任后公开列出反对 LLM 的理由 · 原文配图](https://eugenrochko.com/_next/image?url=%2F_next%2Fstatic%2Fmedia%2F000068080007.32e9e2f3cuk27.jpg&w=640&q=90 "Mastodon 创始人卸任后公开列出反对 LLM 的理由 · 原文配图")
+
+---
+
+### 10. GPT 6.2 Astra 更新后用户普遍反映过度防御
+
+**新版本变保守了，不少用户在抱怨。** 💬 V2EX 帖子[记录了用户反馈](https://www.v2ex.com/t/1261448#reply1)，**GPT** 6.2 Astra **发布后防御性明显增强**，连带 6.0 Astra 也出现同样问题，审美风格也受到质疑。这是用户的主观体验汇总，不代表 OpenAI 的官方说明；OpenAI 是否收到反馈以及有无版本回滚计划，帖子中没有权威答案。重度依赖 Astra 完成创作任务的用户，可以关注 OpenAI 官方渠道的后续响应。
+
+---
+
 ## **⌘ 开源 TOP 项目**
 
-### google-labs-code/stitch-skills：Stitch 智能体技能库
+### mvanhorn/last30days-skill：跨 15+ 平台的 AI 社交搜索智能体
 
-**现成技能直接复用。** [stitch-skills 已公开核心代码](https://github.com/google-labs-code/stitch-skills)。每个技能遵循 Agent Skills 开放标准，兼容 Antigravity、Gemini CLI、Claude Code 等🤖。今日新增 **465 Stars**，总计 **15276**。想省胶水代码的智能体开发者值得试。
+**一个技能文件让 AI 能同时检索十几个社交平台的实时内容🔍。** [mvanhorn/last30days-skill 的核心代码已公开](https://github.com/mvanhorn/last30days-skill)，支持跨 Reddit、X、YouTube、TikTok、HN、Polymarket 等 15 个以上来源研究任意话题。今日 GitHub 日榜新增 **693 颗** Stars，累计 **79,587 颗**。适合需要聚合多平台舆情、做竞品调研或话题追踪的开发者试用。
+
+
+![mvanhorn/last30days-skill：跨 15+ 平台的 AI 社交搜索智能 · ](https://raw.githubusercontent.com/mvanhorn/last30days-skill/main/media/pr-assets/last30days-ad.gif "mvanhorn/last30days-skill：跨 15+ 平台的 AI 社交搜索智能 · ")
 
 ---
 ## **◉ 社媒精选**
 
-### 维护者一夜收到24个PR，AI辅助Review也顶不住
+### 字幕翻译工具普遍存在时间轴错位，目前无完美解法
 
-**PR 洪峰逼出分流策略。** 宝玉[发帖记录了一晚 24 个新 PR 的应对](https://x.com/dotey/status/2127822161507459184)。他先临时关闭 PR 功能，再整理出 AI 辅助分流流程⚙️。流程分直接合并、先合并后 followup、关闭但加 co-author 三条路径。他的判断是多数时候基于 Issue 自己实现更简单。维护小型项目的开发者可以借用。
-
-![宝玉的PR分流流程截图](https://pbs.twimg.com/media/HYeKnGAWcAAu98q?format=jpg&name=orig "宝玉的PR分流流程截图")
+**开源字幕翻译的时间轴问题是行业共性，而非某个工具的 bug。** 📝 向阳乔木[在推文中](https://x.com/vista8/status/2128152131916255572)分享了用 Fable 5.2 做了 40 多分钟调研后得出的结论：所有开源工具都在用 LLM 重新断句再套回时间戳，翻译质量不错，但时间轴错位、重叠、串行的问题目前没有特别完美的解法。他点评了 VideoCaptioner（`<br>` 插入式分句比 JSON 重写快 3 倍，但反思翻译 token 暴涨）和 VideoLingo（精确子串匹配，匹配失败直接报错）两款工具的具体取舍。正在开发字幕相关功能的开发者，这份调研可以直接参考。
 
 ---
 
-### Google 发布 CellGemma 预测细胞治疗响应
-
-**虚拟实验跑起来。** Google AI 官方账号[发布了 CellGemma 的介绍](https://x.com/GoogleAI/status/2127810430361862307)。这是 DeepMind 与 Gemma 团队合作的细胞响应预测模型，可在**单张现代 GPU** 上运行🧬。模型只追踪治疗期间实际变化的基因，支持一次跑数千个虚拟实验。做癌症研究或药物筛选的团队可以跟进。
-
-<video controls preload="metadata" playsinline style="max-width:100%; height:auto;" src="https://video.twimg.com/tweet_video/HYd_BaxWYAAmj01.mp4"></video>
-
----
-
-### 国内用户订阅 Gemini 和 GPT 支付频频道卡
-
-**支付仍是最大卡点。** 用户 Akira神小狼[在即刻记录了亲身遭遇](https://m.okjike.com/originalPosts/6b0dc0ab3ce945612e395d3a)。他手中招行 Visa 能付 Gemini，却付不了 GPT💳。网页免费版可以正常使用，付款就是不通。帖子提到部分代充渠道还需要境外手机号验证。
-
----
 ## **😄 AI趣闻**
 
-### 5000字黑名单，专收AI爱说的词
+### 停顿五分钟，账单悄悄重置了一次
 
-有位作者每写完一篇文章，就把 AI 反复冒出的词捡进一个文档，[攒出一份 5000 字的“AI 味黑名单”](https://mp.weixin.qq.com/s/kmtQtsPEUgu3blsm2D5Cdg)。现在他把清单**开源**，给 Agent **当错题本**用🚫。提示词里塞进这份词表，模型就能对着它避雷。AI 精心挑选的口头禅，最后成了人类给它划的重点。
+有人拿真实 API 账单算了一笔：编程代理每轮都要把越来越长的对话前缀重新发给模型，缓存没过期就按读取价收，过期了就得全价重写📊。[对比 10 月底至 11 月的实际调用数据](https://www.requesty.ai/blog/claude-5-minute-prompt-cache)显示，5 到 30 分钟的停顿期间，**Claude** 的重写成本占账单 **15.2%**，**GPT** 只占 **0.8%**，差距主要来自两家默认缓存时长不同。起身倒杯水回来，可能已经替自己续费了一次。
 
-![这份 AI 味黑名单，就是给 Agent 用的错题本，我每写一篇文章，就加几个词汇，攒了 500](https://mmbiz.qpic.cn/mmbiz_jpg/CFe2b8yvCozjxqkYlw1FWDczHibSqRNWZu0PUDkjPKpSKrWEBNOsev5mianUy3cfwzib2DcCGFesJ0dSr3shsb5Q2Wvs2hNdgHGbI9LkLGOLLg/0?wx_fmt=jpeg "这份 AI 味黑名单，就是给 Agent 用的错题本，我每写一篇文章，就加几个词汇，攒了 500")
+![停顿五分钟，账单悄悄重置了一次 · 原文配图](https://www.requesty.ai/blog/claude-5-minute-prompt-cache/01-cache-survival.webp "停顿五分钟，账单悄悄重置了一次 · 原文配图")
 
----
 ## **❓ 相关问题**
 
-### Gemini 付款一直报错，有什么绕过的办法吗？
+### Claude 用来接进自己的工具，手上的账号能先试吗？
 
-**先确认梯子节点与账号注册地一致，混用是报错的常见原因。** 有用户反映[国内卡付 Gemini 屡屡碰壁](https://m.okjike.com/originalPosts/6b0dc0ab3ce945612e395d3a)，折腾地区设置也未必解决。想直接用上 Gemini Pro，可以看[爱窝啦·AI账号店的 Gemini Pro｜iOS 充值【月卡】](https://www.aivora.cn/products/gemini-pro-ios-monthly)，适合已有账号、想跳过绑卡流程续费的用户。
+**先用原账号试一个小任务。** 想知道从哪开始，参考[当天的使用案例](https://www.requesty.ai/blog/claude-5-minute-prompt-cache)；能否用，要看自己的账号界面。要用 API 接入，可对照[爱窝啦·AI账号店的 Claude/Gemini/Codex 三合一](https://www.aivora.cn/products/claude-gemini-codex-relay-credit-packages)的模型列表；中转不是官网会员。
