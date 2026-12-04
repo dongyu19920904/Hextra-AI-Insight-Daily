@@ -3,7 +3,7 @@ linkTitle: AI Daily
 title: 爱窝啦 AI 日报 2026/12/4
 breadcrumbs: false
 next: /2026-12/2026-12-04
-description: "MopMonk-DS-1.0 在 ExploitGym 拿 211 分，首次突破 200 分线并超过 Claude Opus 5。 顶尖黑客自认挖洞能力已被 AI 反超，开源安全技能包 BugHunter 同日爆火，攻防门槛正在降低。 安全工程师先读 MopMonk 报告再试 BugHunter，…"
+description: "国产安全模型 MopMonk-DS-1.0-Preview 以 211 分打破 OpenAI 和 Anthropic 对 ExploitGym 200 分线半年的垄断。 Agent 方向同时在开源榜、安全工具和编程助手三个维度领跑，今年社区资源向智能体倾斜的趋势相当集中。 安全研究员优先看 Mop…"
 cascade:
   type: docs
 ---
@@ -11,132 +11,126 @@ cascade:
 ## **今日摘要**
 
 ```
-MopMonk-DS-1.0 在 ExploitGym 拿 211 分，首次突破 200 分线并超过 Claude Opus 5。
-顶尖黑客自认挖洞能力已被 AI 反超，开源安全技能包 BugHunter 同日爆火，攻防门槛正在降低。
-安全工程师先读 MopMonk 报告再试 BugHunter，选型 Agent 底座时把低价的 MiniMax-M4 列入对比。
+国产安全模型 MopMonk-DS-1.0-Preview 以 211 分打破 OpenAI 和 Anthropic 对 ExploitGym 200 分线半年的垄断。
+Agent 方向同时在开源榜、安全工具和编程助手三个维度领跑，今年社区资源向智能体倾斜的趋势相当集中。
+安全研究员优先看 MopMonk 评测细节和 Claude-BugHunter 技能包，开发者优先核实 MiniMax-M4 的调用成本与 Agent Arena 得分。
 ```
 
 ## **🔥 今日焦点 TOP 10**
 
-### 1. 国产安全模型首破 ExploitGym 200 分线
+### 1. 国产安全模型首次突破 ExploitGym 200 分线
 
-**国产模型打破半年垄断。** 🧪 神秘团队 MopMonk AI 的 41 页技术报告显示，[国产安全模型首破 ExploitGym 200 分线](https://www.36kr.com/p/4095872020300552)，总通过率 **24.2%**。评测全程未添加定制外挂，直接在原版 Claude Code 环境裸跑，超过了 Claude Opus 5 的 191 分。做漏洞研究和红队工作的安全工程师可以查阅这份报告。
+**国产模型打破半年垄断。** 据[国产安全模型首次突破 ExploitGym 200 分线](https://www.36kr.com/p/4095872020300552)，MopMonk AI 团队基于 DeepSeek V4.1 Flash 训练的 MopMonk-DS-1.0-Preview，在 **ExploitGym** 榜单拿下 211 分，总通过率 **24.2%**。评测时拆除所有定制外挂，直接在 Anthropic 原版 Claude Code 里运行，超过了 Claude Opus 5 的 191 分。过去半年 200 分以上只有 OpenAI 和 Anthropic 的模型 🛡️。
 
-![MopMonk-DS-1.0-Preview 在 ExploitGym 榜单的得分](https://img.36krcdn.com/hsossms/20261203/v2_9021fb029567454cbcb2fbf1264279d8@5091053_oswg349735oswg1080oswg1241_img_000?x-oss-process=image/format,jpg/interlace,1 "MopMonk-DS-1.0-Preview 在 ExploitGym 榜单的得分")
-
----
-
-### 2. MiniMax-M4 以 1194 分登顶开源 Agent 榜
-
-**开源 Agent 新冠军出现。** 📦 Arena.ai 发布的指数显示，[MiniMax-M4 以 1194 分登顶开源 Agent 榜](https://www.bestblogs.dev/en/status/2128512601227452723?utm_source=rss&utm_medium=feed&utm_campaign=resources&entry=rss_article_item)，比上一代提升 149 分。调用价格 $0.35，比同榜 Kimi K3.1 Pro 的 **$1.28** 低 **73%**。正在选型 Agent 底座的开发者可以把它加进对比清单。
+![MopMonk-DS-1.0-Preview ExploitGym 榜单得分](https://img.36krcdn.com/hsossms/20261203/v2_9021fb029567454cbcb2fbf1264279d8@5091053_oswg349735oswg1080oswg1241_img_000?x-oss-process=image/format,jpg/interlace,1 "MopMonk-DS-1.0-Preview ExploitGym 榜单得分")
 
 ---
 
-### 3. OpenAI 等八家公司联名支持后量子密码迁移
+### 2. MiniMax-M4 登上 Agent Arena 开源模型榜首
 
-**行业头部公司集体表态🔒。** OpenAI 官网刊出的[联合声明](https://openai.com/index/joint-statement-post-quantum-cryptography/)显示，八家公司公开**支持美国政府**的后量子密码指导。声明确认各公司正在协助推进 **NIST 后量子标准**落地，但未列出各家产品的具体时间表。负责基础设施安全的团队可将此作为推进内部迁移的外部依据。
-
-
-![OpenAI 等八家公司联名支持后量子密码迁移 · 原文配图](https://images.ctfassets.net/kftzwdyauwt9/7s66NRbeeddt0jh03kqYVr/e24d600e7890401b9ee82255ec7cb915/empowering-cyber-defenders-cover.png?w=640&q=90&fm=webp "OpenAI 等八家公司联名支持后量子密码迁移 · 原文配图")
+**MiniMax-M4 拿下开源第一。** [Arena.ai 评测数据](https://www.bestblogs.dev/en/status/2128512601227452723?utm_source=rss&utm_medium=feed&utm_campaign=resources&entry=rss_article_item)显示，**MiniMax-M4** 在 Agent **Arena** 指数中得 1194 分，同时在 Code Arena: WebDev 单项排名第一。与上一版 MiniMax-M3.1-Flash 的 1045 分相比，提升了 149 分，调用成本降至 $0.35。需要高性价比开源 Agent 底座的开发者，这是当前可对比的选项之一 🤖。
 
 ---
 
-### 4. AI 军事误判风险：交互报道演示平民伤亡机制
+### 3. ECC 夺得 2026 年 AI 开源年度星标增长冠军
 
-**数据缺口与时间压力叠加造成误判📄。** Airwars 与 AI Now 制作的[AI 军事误判风险：交互报道演示平民伤亡机制](https://ai-killchain.airwars.org)以虚构情境展示了**自动化判断出错**与人工审核不足如何叠加，最终伤及平民和救援人员。报道明确说明不是对真实事件的重建，技术说明仅供公众讨论监督和问责。有读者反映，叙事中的人无法改变结局，这种设计比抽象讨论更能让人体感到平民风险。
+**年度开源冠军换人了。** 一份基于 [ECC 夺得 2026 年 AI 开源年度星标增长冠军](https://juejin.cn/post/7714586518954033192)显示，ECC 在 2026 年新增约 **31.5 万 star**，取代了去年冠军 n8n（今年新增 **5.2 万**）。hermes-agent 以约 26.8 万新增位列第二，前两名均来自 Agent 方向。对做选型和研究方向决策的开发者，这份榜单直接反映社区今年用脚投票的结果 📊。
 
----
-
-### 5. WireGuard 官方启动 v2 协议研究含后量子方向
-
-**协议升级进入研究阶段🔒。** **WireGuard** 作者 Jason A. Donenfeld 在[邮件列表](https://lists.zx2c4.com/pipermail/wireguard/2026-December/009817.html)说明团队已开始研究协议升级。现有协议已支持额外配置 **256 位预共享密钥**作为过渡方案，前提是双方能安全交换保管。v2 最终设计和迁移时间表尚未公布，正在部署 WireGuard 的运维团队目前可启用 PSK 选项过渡。
+![2026 年度 AI 开源项目星标增长总榜 Top 20](https://p6-xtjj-sign.byteimg.com/tos-cn-i-73owjymdk6/8a2568f0a26f4c3982df2d6f422a0242~tplv-73owjymdk6-jj-mark-v1:0:0:0:0:5o6Y6YeR5oqA5pyv56S-5Yy6IEAg5oCV5rWq54yr:q75.awebp?rk3s=f64ab15b&x-expires=1796831055&x-signature=GducInwkNs459TnUjR1P0Qr7zBI%3D "2026 年度 AI 开源项目星标增长总榜 Top 20")
 
 ---
 
-### 6. Anthropic CEO 十年治癌预言遭资深科学家质疑
+### 4. 八家科技公司联署支持加快后量子密码迁移
 
-**承诺期限超出研究支撑📄。** 《Science》博客作者 Derek Lowe 在[批评文章](https://www.science.org/content/blog-post/stop-it-just-stop-it)中回应 Dario Amodei 称癌症等疾病可能**十年内**成为过去的说法。Lowe 援引微软 2016 年、FDA 2003 年等多个落空的十年期预言，指出这类时间表超出了现有研究能够**支持的判断**。这篇文章针对公开承诺日期的做法本身，并未评测任何 AI 药物研发工具。
+**八家公司公开表态支持迁移。** OpenAI 官网刊出的[联合声明](https://openai.com/index/joint-statement-post-quantum-cryptography/)，包括 OpenAI 在内的八家公司表示**支持美国政府指导**。声明呼吁尽快采用 **NIST 后量子密码标准**，并表示协助组织和政府实施。声明未列出各公司具体产品计划，也未宣告现有密码已被破解 🔒。企业安全团队可以把这份声明作为推进内部迁移计划的外部依据。
 
----
 
-### 7. AI 创业复盘：付费用户留存率达 96%
-
-**AI 付费留存优于消费应用。** 📄 Telegram 频道引述一篇创业复盘，称 AI 产品付费用户留存率可达 **96%**，远超 **42%** 的一般及格线，而综合留存率则不如消费级产品。[AI 创业复盘：付费用户留存率达 96%](https://t.me/aigc1024/27770)以 Instinct 为例，提到其创始人将"信任"作为核心商业模式出发点。这组数据来自创业者自述，非第三方验证，可作参考信号。
+![八家科技公司联署支持加快后量子密码迁移 · 原文配图](https://images.ctfassets.net/kftzwdyauwt9/7s66NRbeeddt0jh03kqYVr/e24d600e7890401b9ee82255ec7cb915/empowering-cyber-defenders-cover.png?w=640&q=90&fm=webp "八家科技公司联署支持加快后量子密码迁移 · 原文配图")
 
 ---
 
-### 8. 金融监管机构警告 AI 大厂正演变为影子银行
+### 5. Airwars 用虚构情境演示军事 AI 误判如何伤及平民
 
-**AI 企业债务扩张引发监管关注📄。** 即刻用户 OrangeCLK 转述的[一段监管表态](https://m.okjike.com/originalPosts/6b111e775448407e4477a887)指出，部分国家 AI 投资高度依赖高风险借贷，一些大型 AI 企业债务融资规模快速扩张，实际上已演变为**类金融机构**。该说法来自社媒转述，未附官方文件，具体指向哪家企业尚存争议。正在评估 AI 供应商财务健康状况的企业客户可将此作为尽调关注点。
-
-![AI 企业债务融资规模快速扩张监管警示](https://cdnv2.ruguoapp.com/Fh4SvVkudyNfYEpXZx4fF0DijGx9v3.jpg "AI 企业债务融资规模快速扩张监管警示")
+**互动报道还原 AI 误判链条。** Airwars 与 AI Now 联合制作的[Airwars 用虚构情境演示军事 AI 误判如何伤及平民](https://ai-killchain.airwars.org)，通过一个虚构且经简化的情境，展示数据不完整与人工审核不足如何叠加放大风险。作者明确这不是对**真实事件**的重建，技术说明仅供公众讨论监督和问责。报道不能用来估计某支军队的实际误判率 📄。关注 AI 伦理和军事**自动化问题的读者**，这是一份场景化的公众教育材料。
 
 ---
 
-### 9. Gemini 6.2 Astra Ultra 周额度五小时一分钟耗尽
+### 6. WireGuard 宣布研究 v2，现版本已有 PSK 过渡选项
 
-**重度任务会瞬间消耗高端额度。** 💬 一名用户在 [V2EX 帖子](https://www.v2ex.com/t/1261888#reply6)中描述，尝试 **Gemini** 6.2 Astra Ultra 时，原定**五小时**的周期额度在约一分钟内消耗殆尽，问题尚未得到回答。该用户反映对额度设计感到失望。这属于个人体验反馈，实际消耗速率因任务类型不同会有差异。
-
-![Gemini 6.2 Astra Ultra 额度耗尽的截图](https://i.imgur.com/Tncbj4g.png "Gemini 6.2 Astra Ultra 额度耗尽的截图")
+**WireGuard v2 开始立项研究。** Jason A. Donenfeld 在[邮件列表](https://lists.zx2c4.com/pipermail/wireguard/2026-December/009817.html)说明，团队已启动协议升级研究。最终设计和迁移时间表**尚未公布**，会沿用以版本管理密码原语的思路。现有协议已支持为连接配置 **256 位预共享密钥**作为过渡方案，前提是双方能安全交换和保管 🔑。需要今天就提升 VPN 安全等级的管理员，可以先启用现有的 PSK 选项。
 
 ---
 
-### 10. SenseNova U1.6 本地部署实录：98 秒出一张 2048 图
+### 7. Dario Amodei 十年治愈癌症的说法遭资深药化作者批评
 
-**图生速度有实测数据可参考。** 💻 掘金作者记录了 [SenseNova U1.6 的 Python 部署全程](https://juejin.cn/post/7714541774019067930)，从模型快照下载（ModelScope，20 个文件，约 **44 分钟**）到首次出图约耗时 **98 秒**，输出尺寸 2048×2048，退出码为 0。作者使用 Python 3.11.18、PyTorch 2.8.0+cu128、CUDA 12.8 环境。想在自有 GPU 服务器上跑推理的开发者可以把这份记录作为环境参考。
+**"给疾病定期限"的做法再次被点名。** Derek Lowe 在[《Science》博客](https://www.science.org/content/blog-post/stop-it-just-stop-it)回应 Dario Amodei 的说法，后者表示癌症等重大疾病可能在**十年内**成为过去。Lowe 举出微软 2016 年、FDA 2003 年等类似承诺，指出这类期限超出了现有研究能够**支持的范围**。文章批评对象是用时间表争取头条或投资者关注的做法，没有评测具体 AI 药物研发工具 📄。
 
-![AutoDL 实例的 vGPU、CPU 和磁盘规格](https://p9-xtjj-sign.byteimg.com/tos-cn-i-73owjymdk6/a442213f7e374f1699203e10d36b6533~tplv-73owjymdk6-jj-mark-v1:0:0:0:0:5o6Y6YeR5oqA5pyv56S-5Yy6IEAg5LiA5Y-q54mb5Y2a:q75.awebp?rk3s=f64ab15b&x-expires=1796812643&x-signature=2zUqXyazsZTkAwkkl6lXjmt3sfg%3D "AutoDL 实例的 vGPU、CPU 和磁盘规格")
+---
+
+### 8. 监管措辞提示 AI 企业或正演变为类金融机构
+
+**监管层关注 AI 企业债务扩张风险。** 即刻用户 OrangeCLK [转发的一段监管措辞](https://m.okjike.com/originalPosts/6b111e775448407e4477a887)提到，部分国家 AI 投资高度依赖**高风险借贷和影子银行**，大型 AI 企业债务融资规模快速扩张，实际上变成类金融企业。原文来源和指向对象在帖子中未明确，属于**待核验的监管信号**，不宜作为确定政策结论 📄。
+
+![AI 企业债务融资监管措辞截图](https://cdnv2.ruguoapp.com/Fh4SvVkudyNfYEpXZx4fF0DijGx9v3.jpg "AI 企业债务融资监管措辞截图")
+
+---
+
+### 9. The沐秋 高调发表声明宣布加入 MiniMax 粉丝团
+
+**MiniMax-M4 登榜同日，社区画风突变。** 即刻用户 The沐秋 发布[一份措辞认真的"声明"](https://m.okjike.com/originalPosts/6b118c379ef00f0e3025ee76)，称自己"从未诋毁过 MiniMax"**，经过**"许多个日夜的思考"决定加入 MiniMax 粉丝团。声明顺带祝 Kimi、GLM 和 DeepSeek **"开源模型一切顺利"**。这条帖子与 MiniMax-M4 拿下 Agent Arena 第一的时间高度重合 🎭。
+
+---
+
+### 10. GPT 6.2 Astra Ultra 一分钟耗尽五小时额度
+
+**五小时额度一分钟归零。** V2EX 用户 nunterr [GPT 6.2 Astra Ultra 一分钟耗尽五小时额度](https://www.v2ex.com/t/1261888#reply6)称，趁周额度重置前试用了一次 GPT 6.2 Astra Ultra，**五小时额度**约一分钟内耗尽，问题还没得到回答。截图佐证了额度归零的状态，具体触发机制是否属于异常消耗**没有官方说明**。计划在重置日测试该模型的用户，建议先了解单次消耗量级 ⚡。
+
+![GPT 6.2 Astra Ultra 额度耗尽截图](https://i.imgur.com/Tncbj4g.png "GPT 6.2 Astra Ultra 一分钟耗尽五小时额度")
 
 ---
 
 ## **◎ 行业变化与个人影响**
 
-### 顶级黑客公开表示 AI 漏洞挖掘能力已超越自己
+### 顶尖黑客公开承认 AI 漏洞发现能力已超过自己
 
-**安全研究者的自我评估正在改变。** 📄 据量子位[报道](https://www.qbitai.com/2026/12/514845.html)，一位"顶级黑客"表态称 AI 在漏洞挖掘方面的能力**已超过他本人**。这一判断与 MopMonk-DS-1.0-Preview 刷新 ExploitGym 榜单的时间节点高度重合。对安全从业者而言，AI 辅助渗透测试的门槛可能正在快速下降，红队工作方法论值得重新评估。
+**安全圈出现了公开认输的声音。** 据量子位[报道](https://www.qbitai.com/2026/12/514845.html)，一位顶级黑客承认 AI 在漏洞发现能力上已经超过自己，文章同时提及梁文锋。报道内容以该黑客的**个人表述**为主，尚无独立评测数据加以核验。对职业安全研究员而言，这类信号意味着纯人工渗透测试的不可替代性正在受到具体挑战，是否调整技能侧重值得留意 🔍。
 
 ---
 ## **⌘ 开源 TOP 项目**
 
 ### elementalsouls/Claude-BugHunter：漏洞挖掘技能包
 
-**专为安全研究者设计的 Claude Code 扩展🔒。** [elementalsouls/Claude-BugHunter 收录了 85 个技能](https://github.com/elementalsouls/Claude-BugHunter)、16 个斜杠命令，以及整理自 681 份披露报告的 24 类漏洞模式，还包含企业身份与基础设施攻击矩阵。今日新增 **1422** 星，总星数达 34536。做漏洞挖掘或外部红队工作的安全研究者可以优先试用。
+Claude Code 的安全研究扩展，专为漏洞挖掘和外部红队工作设计。[elementalsouls/Claude-BugHunter 已公开核心代码](https://github.com/elementalsouls/Claude-BugHunter)，包含 **85 个技能**、16 个斜杠命令和 681 个披露报告模式，覆盖 24 个核心漏洞类别。今日新增 **1422 stars**，累计 34628 stars。已在使用 Claude Code 做安全测试的研究员可以直接对比自己的工作流 🔧。
 
 ---
 
-### obra/superpowers：智能体技能框架
+### obra/superpowers：Agent 技能框架与开发方法论
 
-**给 Agent 接入可组合技能的 Shell 框架。** ⚙️ [obra/superpowers 提供智能体技能框架和软件开发方法论](https://github.com/obra/superpowers)，让开发者以模块化方式为 Agent 扩展能力。今日新增 **904** 星，总星数已达 332310。适合正在搭建 Agent 工作流的开发者参考。
+一个面向 AI 软件开发的 Agent 技能框架，提供可落地的方法论。[obra/superpowers 已公开源码](https://github.com/obra/superpowers)，以 Shell 实现，今日新增 **904 stars**，累计 332361 stars。适合想给 AI 编程助手搭建结构化技能层、或研究 Agent 工程实践的开发者参考 🛠️。
 
 ---
 
-### cursor/plugins：Cursor 官方插件规范
+### cursor/plugins：Cursor 插件官方规范与参考实现
 
-**Cursor 插件开发的第一手参考📄。** [cursor/plugins 包含官方插件规范文档和实现示例](https://github.com/cursor/plugins)，使用 TypeScript 编写。今日新增 **290** 星，总星数 21397。正在为 Cursor 开发自定义插件的开发者可以直接从这里获取规范和示例。
+Cursor 官方开源的插件规范和示例插件集合。[cursor/plugins 收录官方插件规范](https://github.com/cursor/plugins)，以 TypeScript 写成，今日新增 **290 stars**，累计 21425 stars。想为 Cursor 开发自定义插件的开发者，官方规范比第三方文档更可靠 📐。
 
 ---
 ## **◉ 社媒精选**
 
-### 字幕翻译工具普遍存在时间轴错位问题
+### 字幕翻译开源工具普遍存在时间轴错位问题
 
-**所有开源字幕工具都没有完美解法。** 📝 向阳乔木在推文中记录，他让 Fable 5.2 花 40 多分钟[调研字幕翻译方案](https://x.com/vista8/status/2128152131916255572)，发现现有工具普遍用 LLM 重新断句再套回时间戳，翻译质量尚可，但时间轴错位是**共性缺陷**。他以 VideoCaptioner 和 VideoLingo 为例分析各自取舍，前者用相似度模糊匹配容错更高但失败时填充上条字幕，后者精确匹配但匹配不到直接报错。正在做字幕翻译产品的开发者可以把这份调研摘录作为横向参照。
-
----
-
-### MiniMax-M4 登顶后用户画风突变表白海螺
-
-**产品跑分之外，社区情绪也在快速变化。** 📦 The沐秋在[即刻帖子](https://m.okjike.com/originalPosts/6b118c379ef00f0e3025ee76)中发出"声明"：自称海螺十年老粉，强调从未诋毁 MiniMax，并正式宣布加入 MiniMax 粉丝团，同时向 Kimi、GLM 和 DeepSeek 的开源模型送上祝福。这条帖子出现在 MiniMax-M4 登顶 Agent Arena 的同一天，属于社区即时情绪反应，不代表技术立场。
+**所有开源方案都有共性缺陷。** 向阳乔木在[推文](https://x.com/vista8/status/2128152131916255572)中分享，为优化播客学习工具的字幕翻译效果，让 Fable 5.2 做了超过 **40 分钟**的调研。调研结论是：所有开源工具都在用 LLM 重新断句再套回时间戳，翻译质量尚可，但**时间轴错位、重叠、串行**是共性问题，目前没有完美解法。VideoCaptioner 和 VideoLingo 的具体取舍在帖子中有详细对比 🎙️。
 
 ---
 
 ## **😄 AI趣闻**
 
-### 干了17年，现在每天上班就是盯AI写代码
+### 活儿被 AI 抢了，自己用 AI 用得挺欢
 
-一个自由网页开发者干了 **17 年**，本以为 AI 能让他终于轻松点💻。结果他发现，活儿没少，只是变了个形——每天坐在那儿[逐行核对模型输出、手动订正字幕时间轴](https://marcarea.com/weblog/2026/11/04/ai-and-me)，他管这叫"连续的代码审查"。用 **Claude Code** 做词典转换项目，每个各花了数天；语音转字幕的流程压到了数小时，但还是得自己收尾。客户那边倒是省钱了，于是他开始认真考虑：要不要把这门生意关掉。打工人盼着 AI 帮自己卷完活儿下班，没想到变成了 AI 的**监工**。
+一位做了 **17 年**网页开发的自由职业者发文说，客户用 AI 就能拿到便宜的网页成果，这生意做不下去了🔍。但他自己的日常是另一副样子：用 **Claude Code** 把日法词典数据转成 **macOS** 原生词典，救活旧版《Le Petit Robert》，还顺手做了带时间轴的字幕，几天就完工，只需要手动订正。他在[回顾 AI 与自己这 17 年生意关系的文章](https://marcarea.com/weblog/2026/11/04/ai-and-me)里形容，所谓让机器干活，其实是逐行核对模型输出，开发越来越像一场连续的代码审查。饭碗被人端了，锅还挺好用。
 
 ## **❓ 相关问题**
 
-**MiniMax-M4 登顶 Agent Arena，国内用户怎么快速体验这个模型？**
+**MiniMax-M4 拿下 Agent Arena 开源第一，想体验但不想自行部署该怎么做？**
 
-**根据 [Arena.ai 的评测数据](https://www.bestblogs.dev/en/status/2128512601227452723?utm_source=rss&utm_medium=feed&utm_campaign=resources&entry=rss_article_item)，MiniMax-M4 以 $0.35 的调用价格在性能和成本上同时领先同榜竞品。具体价格、额度和支持功能以官方实时页面为准，购买前请核实店内商品与 M4 版本的对应关系。
+**MiniMax-M4 目前已作为开源模型公开**，调用成本为 $0.35，[Arena.ai 评测数据显示其 Agent Arena 得分 1194 分](https://www.bestblogs.dev/en/status/2128512601227452723?utm_source=rss&utm_medium=feed&utm_campaign=resources&entry=rss_article_item)，Code Arena: WebDev 单项第一。
