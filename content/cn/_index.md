@@ -3,7 +3,7 @@ linkTitle: AI Daily
 title: 爱窝啦 AI 日报 2026/12/5
 breadcrumbs: false
 next: /2026-12/2026-12-05
-description: "DeepSeek 划定三级开源风险门槛，Qwen4 百万上下文权重同日落地，今天开源层面的动作密度很高。 闭源领先开源约两到六个月、Cognition 估值升至 780 亿、Anthropic 公开损失曲线，头部实验室在加速拉开纵深且开始主动透明化进展节奏。 今天先核实 Qwen4-35B-A3B…"
+description: "开发者八年起草的KUDA开源兼容三家GPU，同卡推理最高快50%。 模型、工具与代理融资都在挤向国产卡和开源权重这条新底座。 今天先看KUDA与Qwen4权重两栏，再核实M4限流问题。"
 cascade:
   type: docs
 ---
@@ -11,152 +11,142 @@ cascade:
 ## **今日摘要**
 
 ```
-DeepSeek 划定三级开源风险门槛，Qwen4 百万上下文权重同日落地，今天开源层面的动作密度很高。
-闭源领先开源约两到六个月、Cognition 估值升至 780 亿、Anthropic 公开损失曲线，头部实验室在加速拉开纵深且开始主动透明化进展节奏。
-今天先核实 Qwen4-35B-A3B 的实际显存需求再决定是否本地部署，用 Vertex AI 跑批量任务的开发者今天就应检查是否启用了硬性支出上限。
+开发者八年起草的KUDA开源兼容三家GPU，同卡推理最高快50%。
+模型、工具与代理融资都在挤向国产卡和开源权重这条新底座。
+今天先看KUDA与Qwen4权重两栏，再核实M4限流问题。
 ```
 
 ## **🔥 今日焦点 TOP 10**
 
-### 1. DeepSeek 首次公开开源模型三级风险门槛
+### 1. 中国开发者8年手搓CUDA替代，推理速度反超官方
 
-**开源不再无条件。** [DeepSeek《AI系统性风险管理政策摘要》](https://www.36kr.com/p/4097103784330247)划出 L1—L3 三级风险机制：L1 可直接开源，L2 需满足额外条件，L3 须有书面安全裕度，剩余风险不可接受时不得发布。文件同步披露已设立不少于 7 人的 **AI科技伦理委员会**，负责监督执行。这意味着 **DeepSeek** 未来每次通用模型发布🔒，都需要先通过此评级，外部研究者也能以此预判哪类权重可能永远不会出现。
+**护城河被破了。** 💻 一个名为 EwokOS 的项目这两天在开发者社区曝出，据 36氪报道，[英伟达、高通、博通三家的GPU兼容实现被一次性开源](https://www.36kr.com/p/4098646793979145)，附带 CUDA 兼容框架 KUDA。开发者用**8000次提交**积累了约**60万行自研代码**，在同一块英伟达 GPU 上跑大模型，推理速度最高快**50%**。苦 CUDA 久矣的嵌入式和边缘推理开发者，今天值得去看一眼这个仓库。
 
-![DeepSeek 三级风险分级机制示意](https://img.36krcdn.com/hsossms/20261204/v2_5428f4634d3e439da912deb7ae2835de@5091053_oswg256889oswg1080oswg387_img_000?x-oss-process=image/format,jpg/interlace,1 "DeepSeek 三级风险分级机制示意")
-
----
-
-### 2. Qwen4-35B-A3B 开源：百万 token 上下文多模态 MoE
-
-**阿里开源新旗舰。** [Qwen4-35B-A3B 模型卡](https://huggingface.co/Qwen/Qwen4-35B-A3B)显示，主体 **350 亿**参数、运行时每 token 激活约 30 亿，支持文本、图像、视频输入，原生上下文窗口达 **1,048,576 token**。权重以 Apache-2.0 授权发布，兼容 vLLM、SGLang、llama.cpp 等主流引擎。本地部署前需注意：激活 3B 是执行时主体参数规模，含嵌入层🔧在内总权重约 56B，实际显存需求远高于字面数字。
-
-
-![Qwen4-35B-A3B 开源：百万 token 上下文多模态 MoE · 原文封面](https://cdn-thumbnails.huggingface.co/social-thumbnails/models/Qwen/Qwen4-35B-A3B.png "Qwen4-35B-A3B 开源：百万 token 上下文多模态 MoE · 原文封面")
+![EwokOS KUDA 推理性能对比](https://img.36krcdn.com/hsossms/20261205/v2_a086916c07ec47d99ef71598d1484a99@000000_oswg63774oswg604oswg620_img_000?x-oss-process=image/format,jpg/interlace,1 "EwokOS KUDA 推理性能对比")
 
 ---
 
-### 3. 开放权重模型落后闭源约 2—6 个月
+### 2. MiniMax M4发布：2.74万亿参数，国产卡推理快3倍
 
-**差距有据可查了。** 📊 研究者 Sebastian Raschka [在个人博客](https://sebastianraschka.com/blog/2026/how-far-behind-are-open-weight-models.html)采用 Artificial Analysis Progress Index v1，以 12 月 3 日为截面逐模型测算公开发布时间差：Kimi K3.1 Pro 对应 **93 天**，Amazon Ergo 对应 **177 天**。方法本身不纳入部署成本、内部模型或具体业务任务，属于固定指数上的时间差描述。开发者在选型时可以把这个区间当作保守参考，而非绝对结论。
+**大模型格局变了。** 📊 AIBase 报道，MiniMax M4 以[2.74万亿总参数配合稀疏注意力](https://www.aibase.com/zh/news/32718)实现高效推理，支持百万 token 上下文和多模态输入。在华为昇腾芯片上推理速度反超**3倍**，显存降至原来的四分之一。输入价格每百万 token **5元**，混合单价不足 0.8 元，是目前国产卡优化最激进的旗舰级模型。
 
-
-![开放权重模型落后闭源约 2—6 个月 · 原文配图](https://sebastianraschka.com/images/blog/2026/how-far-behind-are-open-weight-models/open-weight-model-lag.webp "开放权重模型落后闭源约 2—6 个月 · 原文配图")
-
----
-
-### 4. Google 一周发布 CellGemma、MedGemma 2 等五款模型
-
-**谷歌密集更新医疗与音频方向。** [Google AI 官方账号周报帖](https://x.com/GoogleAI/status/2128874428620505359)列出本周五项发布：**CellGemma** 预测人类细胞对药物的反应，MedGemma 2 定位为最强**开放医疗模型**，均基于 Gemma 4 构建；Gemini 4 Live 和 Gemini 4 Live Translate 为原生音频模型🔊，主打多语言实时对话。Gemini 4 Neon 已开始向 Google AI Pro 和 Ultra 订阅用户全球推送搜索功能。上述发布均来自 Google AI 官方账号，具体能力边界以各产品官方文档为准。
+![MiniMax M4 发布：2.74万亿参数百万上下文](https://upload.chinaz.com/2026/1204/6393197245501582558147558.jpg "MiniMax M4 发布：2.74万亿参数百万上下文")
 
 ---
 
-### 5. Patel 建议：内部模型先对外公开部署 90 天再参与下一代研发
+### 3. Qwen4-35B-A3B开放权重，主流推理框架day-0支持
 
-**公开部署先行，能力差距透明化。** Dwarkesh Patel 在[个人文章](https://www.dwarkesh.com/p/no-internal-external-gap)回应 Amodei 的 AI 递归自我改进等待期设想，建议在等待期内同步向外部用户**开放同等能力版本**，时间不少于 **90 天**。他的核心担忧是：内外能力差距扩大会让公众和监管机构缺乏观察窗口，领先实验室因此更容易扩大优势📄。这是一项政策倡议，关于实验室内部能力差距的具体判断含有推测成分。
-
----
-
-### 6. Vertex AI 预算告警延迟 10 小时，用户收到约 7.6 万加元账单
-
-**云端预算告警不等于支出上限。** 一位用户在 [Reddit 帖子](https://www.reddit.com/r/googlecloud/comments/1yazk1p/google_sent_me_to_collections_20min_vertex_ai/)自述，9 月底在 Vertex AI 跑通宵任务时，初创公司抵扣额度耗尽，286 加元预算的多档通知均未按预期触发，发现时费用已达约 **4.92 万加元**，最终收到**约 7.6 万**加元的账单并被送交催收。Google Cloud 文档将普通预算通知与支出上限明确区分，前者不会直接阻止费用产生。公开帖子无法独立核实账单细节或双方责任，但对用 Vertex AI 跑批量任务的开发者来说，核查所用服务是否支持硬性支出上限⚠️，今天就值得做一遍。
+**阿里又出新牌。** 🎬 阿里巴巴在 HuggingFace 公开了 [Qwen4-35B-A3B 完整权重与配置](https://huggingface.co/Qwen/Qwen4-35B-A3B)，这个混合专家模型原生支持文本、图像和视频输入，上下文窗口达**百万 token**。每个 token 执行时激活 **30亿参数**，vLLM、SGLang 等推理框架从发布首日起即可对接。需要注意，实际本地部署的速度和容量还受量化方案与硬件影响。
 
 ---
 
-### 7. MiniMax M4 上线但用户频繁遭遇 429 限流
+### 4. M4实测：能力有但429限流频发，消耗赶上头部产品
 
-**有能力，但配额卡住了用量。** 💻 一位年订阅用户在[掘金实测文章](https://juejin.cn/post/7715067232682770474)中记录，MiniMax M4 发布后反复触发 **429 错误**，消耗速度他认为已与 Kimi 相当。M4 距离上一款旗舰模型**发布间隔约六个月**，作者的测试无法反映所有账号的配额状态。对计划迁移到 M4 的开发者，建议先用小批量任务确认实际可用配额再扩量。
+**定价拉高了门槛。** 📊 掘金开发者甲维斯[测试后发现 M4 多轮对话频繁触发429限流](https://juejin.cn/post/7715067232682770474)，套餐费用和消耗速度已经和 Kimi 同档。模型能力之外，他直接评价"没有牛逼的命，却有贵的毛病"。想测试 M4 的开发者，要先确认自己的套餐额度能撑住多轮调用。
 
-![MiniMaxM4不用试了，已经用不起了！](https://p6-xtjj-sign.byteimg.com/tos-cn-i-73owjymdk6/301570fdfe484a04963c8b18be70f52d~tplv-73owjymdk6-jj-mark-v1:0:0:0:0:5o6Y6YeR5oqA5pyv56S-5Yy6IEAg55Sy57u05pav:q75.awebp?rk3s=f64ab15b&x-expires=1796966157&x-signature=rZhtKX1SG5FEL6Xobt6KSOL3y6g%3D "MiniMaxM4不用试了，已经用不起了！")
-
----
-
-### 8. 独立开发者用 AI 代理把工程计算流程从 89 步减到 15 步
-
-**核心判断仍需人工把关。** James Stryker 在[DrawSolve 博客](https://drawsolve.com/blog/building-with-ai)描述，五个月内用编程代理积累**约 30 万**行代码，并在第二周将工程计算流程从 89 步压缩至 **15 步**。他的观察是：常规代码生成快，但在物理建模的关键判断节点🔧，他经常要阻止模型用复杂度掩盖原问题。这是单一项目的作者自述，耗时与代码行数不能直接推导普遍生产率变化，但对做领域工具的独立开发者有参考价值。
-
-
-![独立开发者用 AI 代理把工程计算流程从 89 步减到 15 步 · 原文配图](https://drawsolve.com/static/platform/blog-building-with-ai-cover.png?v=35d32dc9cbf7 "独立开发者用 AI 代理把工程计算流程从 89 步减到 15 步 · 原文配图")
+![MiniMax M4 429限流实测截图](https://p6-xtjj-sign.byteimg.com/tos-cn-i-73owjymdk6/301570fdfe484a04963c8b18be70f52d~tplv-73owjymdk6-jj-mark-v1:0:0:0:0:5o6Y6YeR5oqA5pyv56S-5Yy6IEAg55Sy57u05pav:q75.awebp?rk3s=f64ab15b&x-expires=1796966157&x-signature=rZhtKX1SG5FEL6Xobt6KSOL3y6g%3D "MiniMax M4 429限流实测截图")
 
 ---
 
-### 9. 宝玉转发：MiniMax 创始人晒 Token 额度重置实体按钮
+### 5. 开源模型落后多久可以量化了：最多177天
 
-**这个按钮是真实存在的。** 宝玉在[宝玉转发：MiniMax 创始人晒 Token 额度重置实体按钮](https://x.com/dotey/status/2128901941186936917)中引用 **MiniMax** CEO Ronny He 的原帖：他持有 AI Passport，并用 MiniMax Code 和 M4 自制了一个可发送 Reset Card 的小装置，用于手动重置 **Token** 额度🔄。这是 MiniMax 付费通行证权益的一次现场展示，实体按钮的制作依赖 AI Passport 访问权限，普通订阅用户能否获得相同重置能力以官方说明为准。
+**进度差距有数字了。** 📦 研究员 Sebastian Raschka 用[开源模型落后多久可以量化了：最多177天](https://sebastianraschka.com/blog/2026/how-far-behind-are-open-weight-models.html)。截至 12 月 3 日，Kimi K3.1 Pro 落后**93天**，Amazon Ergo 落后**177天**。这个方法只衡量公开发布时间的评测差，不纳入实验室内部模型和部署成本，不能预测未来追平节奏。
 
-![MiniMax 创始人自制 Token 额度重置装置](https://pbs.twimg.com/media/HYsSeKyaAAAhHOr?format=jpg&name=orig "MiniMax 创始人自制 Token 额度重置装置")
+
+![开源模型落后多久可以量化了：最多177天 · 原文配图](https://sebastianraschka.com/images/blog/2026/how-far-behind-are-open-weight-models/open-weight-model-lag.webp "开源模型落后多久可以量化了：最多177天 · 原文配图")
 
 ---
 
-### 10. Personal agent 是靠避免出错定胜负的赛道
+### 6. Google一周打包升级：CellGemma预测细胞药物反应
 
-**负向优化，不是正向差异化。** 梦琪_Monica 在[即刻](https://m.okjike.com/originalPosts/6b1222ce898b555daca47934)分享收听 Instinct 创始人播客后的判断：**personal** agent 各家要做的事高度重合，核心竞争力是"**信任**"，意味着产品策略以尽量不出错为第一优先，而非构建有杠杆的差异化。她对 agent 双边市场模式持保守态度，认为如何激励服务提供者配合 agent 分发逻辑仍未解决📄。这是创业者的个人观察，提供了一个评估 personal agent 产品路径的具体视角。
+**医疗 AI 迈了一步🧬** Google AI 在周报中披露，[Google一周打包升级：CellGemma预测细胞药物反应](https://x.com/GoogleAI/status/2128874428620505359)，同步**发布了医疗专用**的 **MedGemma 2**。同周还推出了 Gemini 4 Live 原生音频模型，支持多语言实时翻译。医疗、搜索场景的 AI 能力在同一周集中更新。
+
+---
+
+### 7. Vertex AI预算告警延迟10小时，用户收到7.6万加元账单
+
+**云账单出了大漏洞。** 💻 一位初创公司创始人在 Reddit 发帖称，[Vertex AI预算告警延迟10小时，用户收到7.6万加元账单](https://www.reddit.com/r/googlecloud/comments/1yazk1p/google_sent_me_to_collections_20min_vertex_ai/)，账单飙到约 **7.6万加元**，申诉被拒后账号暂停。Google Cloud 文档区分了普通预算通知与支出上限，**前者不阻止继续产生费用**。这篇公开帖无法独立核实双方责任，但使用 Vertex AI 跑无人值守任务的开发者值得重新检查告警配置。
+
+---
+
+### 8. Cognition宣布融资30亿美元，估值780亿美元
+
+**AI代理赛道估值再创新高。** 📊 Gorden Sun 转述 Cognition 官方公告称，Devin 所属公司[宣布以780亿美元估值完成融资](https://x.com/Gorden_Sun/status/2128670847036797348)，由 Founders Fund、General Catalyst 等领投。9 月以来每日合并 PR 数增长 **95%**，年化收入从 9 亿美元升至**14亿美元**。这是宣布融资，官方尚未披露交割进展。
+
+![Cognition（Devin所属的公司）融资30亿美元，估值780亿美元，已经超过了Curso](https://pbs.twimg.com/media/HYok9bdWcAAKyaD?format=png&name=orig "Cognition（Devin所属的公司）融资30亿美元，估值780亿美元，已经超过了Curso")
+
+---
+
+### 9. DrawSolve作者：AI包办杂活，工程建模核心判断仍靠自己
+
+**离开大厂的五个月。** 💻 产品设计师 James Stryker 在博客中记录，他用编程代理[把手绘草图转成工程计算，积累约30万行代码](https://drawsolve.com/blog/building-with-ai)，网站和支付部分进展快。核心建模部分，他经常要**阻止模型用复杂度掩盖原问题**。上线第二周流程从 **89步精简到15步**，但传统求解器和清晰的假设没有去掉。
+
+
+![DrawSolve作者：AI包办杂活，工程建模核心判断仍靠自己 · 原文配图](https://drawsolve.com/static/platform/blog-building-with-ai-cover.png?v=35d32dc9cbf7 "DrawSolve作者：AI包办杂活，工程建模核心判断仍靠自己 · 原文配图")
+
+---
+
+### 10. 国内AI融资有潜规则：纯技术团队在国内拿钱更难
+
+**创业者的隐性门槛。** 📊 AI探索指南频道整理了一位加拿大AI硬件创业者的经历，[国内AI融资有潜规则：纯技术团队在国内拿钱更难](https://t.me/aigc1024/27810)。国资基金只投在校生冲指标，硅谷基金追求想象空间，**国内基金更追求确定性**。纯技术背景、海外运营经验反而成为国内拿融资的障碍。
 
 ---
 
 ## **⚡ 产品与功能更新**
 
-### 豆包 AI 同事进通讯录、走审批，团队共用成新形态
+### 豆包推出团队版AI同事，全组共用、走审批流程
 
-**豆包把 AI 同事接入了企业工作流。** 量子位[报道](https://www.qbitai.com/2026/12/514978.html)显示，豆包工作版新形态支持将 AI 同事加入企业通讯录并参与审批流程，整个团队可以共用同一个 AI 角色🤝。这是 AI 助手从个人工具向团队成员身份过渡的一次产品尝试。对正在评估企业 AI 工具的团队，可以关注审批接入的具体权限范围是否与现有系统兼容。
-
----
-
-### Codex 回复偏向技术术语，用户寻求"说人话"的调教方法
-
-**Codex 在编码场景会切换到高密度技术语言。** 一位用户在 [V2EX 帖子](https://www.v2ex.com/t/1262194#reply2)中整理了 Codex 回复与普通表达的对照表，并指出在 `AGENTS.md` 里写明要求有一定效果但治标不治本。Codex 与 ChatGPT 聊天在语言风格上存在明显差异📝，这影响开发者阅读和审查输出的效率。正在用 Codex 做代码审查或文档生成的团队，可以尝试在 `AGENTS.md` 中加入明确的输出格式约束，观察改善幅度。
-
----
-## **◎ 行业变化与个人影响**
-
-### Cognition 完成 30 亿美元融资，估值升至 780 亿美元
-
-**Devin 所属公司估值跃升至 780 亿美元。** Gorden Sun 在[推文](https://x.com/Gorden_Sun/status/2128670847036797348)转述 Cognition 官方公告：本轮融资由 Founders Fund、General Catalyst 等机构领投，官方披露的年化营收从 9 亿美元增长至 **14 亿美元以上**，日均合并 PR 数量较 9 月增长 **95%**。上述数字来自 Cognition 官方账号，转述帖子还提及 Devin 已接手 Kimi 后训练并推出 SWE 2.1，但该部分信息来源于社媒转述，尚需独立核实。对软件工程代理市场的从业者📄，这轮融资规模意味着头部玩家在基础设施和模型迭代上的投入仍在加速。
-
-![Cognition 融资公告截图](https://pbs.twimg.com/media/HYok9bdWcAAKyaD?format=png&name=orig "Cognition 融资公告截图")
+**协作体验升级了。** 💬 量子位报道，豆包[推出面向团队使用的 AI 同事形态](https://www.qbitai.com/2026/12/514978.html)，可进通讯录、走审批，支持全组共用一个 AI 助手。这是 AI 代理从个人账户走向团队工作流的具体落地。企业在考虑内部 AI 工具接入时，这个形态值得纳入比较。
 
 ---
 ## **⌘ 开源 TOP 项目**
 
-### Infisical/infisical：统一管理密钥与 AI 智能体权限
+### Infisical/infisical：密钥与AI代理的权限管理平台
 
-[Infisical 已公开全部核心代码](https://github.com/Infisical/infisical)，支持密钥、证书、访问权限和 AI 智能体的集中管控🔒。今日新增 66 Stars，总计超 31,000 Stars。对在生产环境部署多个 AI 服务的团队来说，用同一个平台统一管理 API 密钥和智能体权限，比分散配置更容易审计和轮换。
-
----
-
-### thesysdev/openui：生成式 UI 的开放协议框架
-
-[thesysdev/openui](https://github.com/thesysdev/openui) 定位为生成式 UI 的开放标准，让 AI 生成的界面组件遵循统一协议而非各家私有格式🖥️。今日新增 231 Stars，总计超 17,000 Stars，是本日日榜新增最多的 AI 相关项目。对在产品里集成 AI 生成 UI 的前端开发者，这个协议层可以减少跨框架适配的重复工作。
-
-
-![thesysdev/openui：生成式 UI 的开放协议框架 · README 展示图](https://raw.githubusercontent.com/thesysdev/openui/main/assets/banner.png "thesysdev/openui：生成式 UI 的开放协议框架 · README 展示图")
+**多代理环境的安全卡点🔒** [Infisical 提供开源的密钥、证书和访问权限统一管理](https://github.com/Infisical/infisical)，明确覆盖 AI 代理的权限控制场景。今日新增 66 个星标，累计 31519 个。适合正在部署多代理系统、不想把密钥散落在环境变量里的团队。
 
 ---
 
-### BitterSecurity/Decepticon：红队自动化测试智能体
+### thesysdev/openui：生成式UI的开放标准
 
-[BitterSecurity/Decepticon](https://github.com/BitterSecurity/Decepticon) 是一个针对 AI 系统的红队自动化智能体，用 Python 编写，可用于授权范围内的对抗性测试🔴。今日新增 28 Stars，总计超 7,000 Stars。适合负责 AI 系统安全评估的研究者和红队工程师，使用前须确认目标系统在授权测试范围内。
+**UI 生成不再是黑盒。** 💻 [openui 定义了生成式界面的开放规范](https://github.com/thesysdev/openui)，让前端开发者和 AI 模型之间有统一的 UI 描述语言。今日获得 **231个新星标**，累计 17501 个。适合希望把模型生成的界面描述直接对接已有前端工程的开发者。
+
+
+![thesysdev/openui：生成式UI的开放标准 · README 展示图](https://raw.githubusercontent.com/thesysdev/openui/main/assets/banner.png "thesysdev/openui：生成式UI的开放标准 · README 展示图")
+
+---
+
+### ChromeDevTools/chrome-devtools-mcp：编码代理直连浏览器调试工具
+
+**代理能直接操控浏览器了🖥️** [chrome-devtools-mcp 把 Chrome DevTools 调试能力暴露给 AI 编码代理](https://github.com/ChromeDevTools/chrome-devtools-mcp)，代理可检查 DOM、执行 JavaScript、模拟用户交互。今日增加 **158个星标**，累计 60718 个。适合需要在网页自动化测试和前端调试中使用 AI 代理的开发者。
 
 ---
 ## **◉ 社媒精选**
 
-### Anthropic 首席科学家公开预训练损失曲线
+### 橘AI：M4三点神奇，国产卡优化是今年最猛的一次
 
-**Anthropic 跟进 OpenAI 披露了自家的预训练损失趋势。** Anthropic [官方账号](https://x.com/AnthropicAI/status/2128932614069444731)发帖，首席科学家 Jared Kaplan 分享了 Anthropic 模型的预训练损失走势，并讨论了以损失衡量前沿能力进展的优势与局限📊。原文链接指向 Anthropic 研究博客，这次披露的背景是 OpenAI 此前公开了同类数据，两家相继透明化能力进展节奏。对关注实验室能力对比的研究者，可以把这份损失曲线与 Raschka 的指数时间差分析放在一起参考。
+**从业者的真实评价。** 📊 资深从业者橘AI在即刻发帖称，[M4在算力和蒸馏数据双重紧缺的情况下学到了 Opus 5.5 的前端审美](https://m.okjike.com/originalPosts/6b120d81545a6a39a8262a05)，对国产卡的推理优化"有点猛"，把 3T 级别的模型做到 Terra 级别价格。他判断 M4 **有可能成为今年最好的开源模型**，同时坦言 DeepSeek V5 Pro 若也是 3T 量级，价格未必比这低太多。
 
-![Anthropic 预训练损失曲线](https://pbs.twimg.com/media/HYt8flGa8AAaHvI?format=jpg&name=orig "Anthropic 预训练损失曲线")
+---
+
+### Anthropic公布训练损失曲线，回应OpenAI的进度披露
+
+**大厂开始比拼"透明度"📄** Anthropic 官方账号发帖，[首席科学官 Jared Kaplan 公开了 Claude 系列的预训练损失趋势](https://x.com/AnthropicAI/status/2128932614069444731)，回应了 OpenAI 此前分享的类似数据。损失指标能描述训练节奏，但无法纳入实验室内部模型，也不能预测开源模型何时追平。两家同期披露，让观察者第一次有了并排对比的基准线。
+
+![Anthropic 预训练损失曲线公布](https://pbs.twimg.com/media/HYt8flGa8AAaHvI?format=jpg&name=orig "Anthropic 预训练损失曲线公布")
 
 ---
 
 ## **😄 AI趣闻**
 
-### 昨天还在骂，今天已经入坑了
+### 追 SOTA 的账号突然站队了
 
-有人在即刻发了一条[措辞严谨的声明，否认曾经诋毁 MiniMax](https://m.okjike.com/reposts/6b1199199ef00f0e302763e8)，顺带宣布自己是**海螺两年老粉**，经过许多个日夜的思考，决定正式加入粉丝团📦。**Kimi、GLM、DeepSeek** 被统一送上了一句"祝开源顺利"。评论区只有两个字的回复：**"sota了"**。
+天天盯模型榜单的 **Max_means_best** 转发了一条严正声明：经过许多个日夜的思考，本人实为**海螺两年老粉**，决定加入 **MiniMax** 粉丝团🧩。至于 Kimi、GLM 和 DeepSeek，[祝他们的开源模型一切顺利](https://m.okjike.com/reposts/6b1199199ef00f0e302763e8)。
 
-![昨天还在骂，今天已经入坑了 · 原文配图](https://cdnv2.ruguoapp.com/FpRCicIQ3X1LNuV6yICRLzJvlEaIv3.jpg?imageMogr2/auto-orient/thumbnail/300x2000%3E/quality/70/interlace/1 "昨天还在骂，今天已经入坑了 · 原文配图")
+![追 SOTA 的账号突然站队了 · 原文配图](https://cdnv2.ruguoapp.com/FpRCicIQ3X1LNuV6yICRLzJvlEaIv3.jpg?imageMogr2/auto-orient/thumbnail/300x2000%3E/quality/70/interlace/1 "追 SOTA 的账号突然站队了 · 原文配图")
 
 ## **❓ 相关问题**
 
-### Codex 回复总是"机器腔"，有办法让它说人话吗？
+### 「MiniMax M4发布：2.74万亿参数，国产卡推理快3倍」主要讲了什么？
 
-**在系统提示里直接要求用口语输出，是目前最快见效的起步。** 有开发者在 [V2EX 的讨论](https://www.v2ex.com/t/1262194#reply2) 中提到，AGENTS.md 写了要求有点效果但不治本。想在 ChatGPT 里对比体验表达风格的，可以看 [爱窝啦·AI账号店的 ChatGPT Plus｜成品号【月卡】](https://www.aivora.cn/products/cheng-pin-hao-yue-ka)，这是独立成品号，不是旧号续费。
+本期提到：AIBase 报道，MiniMax M4 以实现高效推理，支持百万 token 上下文和多模态输入。 具体范围可查[本期引用的原文](https://www.aibase.com/zh/news/32718)，再判断是否适合手头的任务。
