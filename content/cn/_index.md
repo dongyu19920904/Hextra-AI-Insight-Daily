@@ -1,9 +1,9 @@
 ---
 linkTitle: AI Daily
-title: 爱窝啦 AI 日报 2026/12/6
+title: 爱窝啦 AI 日报 2026/12/7
 breadcrumbs: false
-next: /2026-12/2026-12-06
-description: "OpenAI 与 SpaceX 达成续供协议，GPT 留在 Grok Build，Astra 也加入模型列表。 Qwen 发布一款开放权重模型；微软团队测试了给强模型少设规则的办法。 编程看智能体框架怎么选，刷到 AI 爆款则可以往下看一眼发布服务的报价。"
+next: /2026-12/2026-12-07
+description: "中国电信星辰4.1开源权重并直播三天训练，Google ABFS将Git大仓检出从36分钟压到8秒。 从评测框架到推理引擎，今天的开源项目都在把\"可复现、可本地跑\"当成核心卖点。 程序员先看ABFS和MSRA评测框架两条，再决定本地推理是否值得用basalt替换现有方案。"
 cascade:
   type: docs
 ---
@@ -11,121 +11,136 @@ cascade:
 ## **今日摘要**
 
 ```
-OpenAI 与 SpaceX 达成续供协议，GPT 留在 Grok Build，Astra 也加入模型列表。
-Qwen 发布一款开放权重模型；微软团队测试了给强模型少设规则的办法。
-编程看智能体框架怎么选，刷到 AI 爆款则可以往下看一眼发布服务的报价。
+中国电信星辰4.1开源权重并直播三天训练，Google ABFS将Git大仓检出从36分钟压到8秒。
+从评测框架到推理引擎，今天的开源项目都在把"可复现、可本地跑"当成核心卖点。
+程序员先看ABFS和MSRA评测框架两条，再决定本地推理是否值得用basalt替换现有方案。
 ```
 
 ## **🔥 今日焦点 TOP 10**
 
-### 1. OpenAI 与马斯克和解，GPT 续供 Grok Build
+### 1. 中国电信星辰 4.1 开源权重，直播三天训练过程
 
-**从宣布断供到达成续供协议，相隔 96 天。** 据[新智元刊于 36 氪的报道](https://www.36kr.com/p/4098562313454597)，OpenAI 曾在原定断供日临时延长供给。当地时间 12 月 2 日签下新协议，GPT 留在 Grok Build（原 Cursor），**Astra 也加入模型列表**🤝。新协议还进一步约束了模型与输出的用途。
+**央企大模型选择开放路线。** 机器之心[报道了星辰 4.1 的发布细节](https://mp.weixin.qq.com/s?__biz=MzA3MzI4MjgzMw==&mid=2651078644&idx=1&sn=c1c48be47234a1b1e51212aefe9f77a2)，正式发布会开始前，权重和技术报告已经公开🔓。连续**三天直播**训练工程实践，全程跑在**国产算力**上。国内外开发者已在正式发布前下手测试，现在可以直接拉取权重试用。
 
-![OpenAI 与 SpaceX 续供协议报道](https://img.36krcdn.com/hsossms/20261205/v2_43e0c0bcd64d461ba5b8bb7ed63ac865@000000_oswg623325oswg1080oswg459_img_000?x-oss-process=image/format,jpg/interlace,1 "OpenAI 与 SpaceX 续供协议报道")
-
----
-
-### 2. 一个 AI 硬件团队在融资时被追问增长
-
-**能把产品做出来，不等于投资人看得懂你怎么找到客户。** 一位创业者[在即刻讲了硬件团队的融资经历](https://m.okjike.com/originalPosts/6b12f0545d0c8bd9658b9df0)📄。按他的转述，这个团队拿过海外投资，但在接洽国内孵化器时，**缺少负责增长的人**成了被拒的理由之一。这是个案，不代表行业门槛。试讲融资材料时，可以先让别人追问一句：下一批客户从哪来？
+![星辰大模型 4.1 发布现场](https://wechat2rss.bestblogs.dev/img-proxy/?k=97ed75af&u=https%3A%2F%2Fmmbiz.qpic.cn%2Fsz_mmbiz_png%2FKmXPKA19gW889cR13aBX42evqQIRibKlicoCrHPEpT0tQiceNphESCa2eJTqstP8G0yqMTkeMFrOGue6kOyCKdTkA%2F640%3Fwx_fmt%3Dpng%26from%3Dappmsg "星辰大模型 4.1 发布现场")
 
 ---
 
-### 3. Android 大仓库检出不到 8 秒，靠的是按需拉文件
+### 2. MSRA 开源 Agent 评测框架，单条 bash 超过三家官方工具
 
-**让编程智能体少等一轮检出。** 近日的开发者解读再次提到 Google 在 11 月开源的 ABFS。按[Android 团队的原始测试](https://developers.googleblog.com/accelerating-development-for-massive-git-repositories/)，Android 代码库从约 **36 分钟**缩到 **8 秒以内**⚙️。按需加载文件后，多开工作区不用先为每一份都拉完整仓库。构建还有服务器与缓存条件，不能把 Android 的成绩当所有仓库都能达到的数值。
-
----
-
-### 4. 微软实验：少做预设，强模型部分任务更省
-
-**框架越薄，强模型反而更省。** [FreeHand 项目报告了五类任务的对比结果](https://microsoft.github.io/FreeHand/)。覆盖五类任务的 **11 个**配置里，高档模型得分都高于各自的原厂框架🧪。部分受控复跑中，其他框架平均耗时更长。但换成**较低档模型后原厂框架重新占优**，成本结论也只基于测试任务和标价。选框架前，先看清自己用的是哪档模型。
+**微软亚研院的新框架在基准测试上跑赢了三家官方 Harness。** 量子位[报道了这个 MSRA 框架](https://www.qbitai.com/2026/12/515599.html)，核心改进是把整个评测流程压缩进**一条 bash 命令**🔧。与官方 Harness 的对比成绩是报告给出的核心卖点。做 Agent 评测或需要可复现流程的开发者，可以优先关注开源仓库进展。
 
 ---
 
-### 5. Qwen4-35B-A3B 放出开放权重
+### 3. 微软发布 MAI Transcribe 2.5，支持 65 种语言
 
-**千问又多了一个可自行评估的模型。** 团队在[官方模型卡发布了 Qwen4-35B-A3B 权重](https://huggingface.co/Qwen/Qwen4-35B-A3B)🧩。它采用 **MoE** 架构，推理时不是让整个模型的所有专家都参与每一步。跑本地服务前，先看权重和上下文需要多少内存，别把每步激活的参数量当成加载整个模型所需的空间。
+**微软批量语音识别模型迭代到 2.5 版本。** [MAI Transcribe 2.5 官方公告](https://microsoft.ai/news/mai-transcribe-2-5/)显示，支持语言从 60 种扩展到 **65 种**，并新增说话人归属输出🔊。在原有 60 种语言上，词错误率相比上代下降 **23%**。处理速度数字基于厂商选定工作负载，真实语料需单独验证。
 
----
 
-### 6. 看似自然走红的 AI 发布，标价 20 万美元
-
-**爆款演示不一定是自然走红。** 一篇[调查文对照了营销机构的报价](https://tornikeo.com/your-attention-costs-100k/)。作者称 Doomers AI 把 Jev 等发布列为客户案例，同类服务起价**从 10 万美元上调到 20 万美元**🎭。机构案例称首小时覆盖约 80 至 **100 个**账号。这里说的是报价和机构自述，不是客户实付账单。
+![微软发布 MAI Transcribe 2.5，支持 65 种语言 · 原文配图](https://microsoft.ai/wp-content/uploads/2026/09/Transcribe-2_Final_No_Text-768x431.webp "微软发布 MAI Transcribe 2.5，支持 65 种语言 · 原文配图")
 
 ---
 
-### 7. 加州 AB 1609 要求适用的大企业提供转人工入口
+### 4. Google 开源 ABFS，Git 大仓检出从 36 分钟压到 8 秒
 
-**不能把机器客服冒充成人。** [CalMatters 收录的 AB 1609 最终条文](https://calmatters.digitaldemocracy.org/bills/b-29278)显示，法案 9 月签署，针对符合门槛的大企业📄。条文要求提供清楚的人工入口；接到请求后应尽力在 **15 分钟内接通**，或提供 **一个工作日内的具体预约**。并不是所有商家、所有渠道都要在 15 分钟内响应。
+**Google 把内部构建提速工具对外开放了。** BestBlogs.dev 的[ABFS 技术介绍](https://www.bestblogs.dev/en/article/7f209a6439?utm_source=rss&utm_medium=feed&utm_campaign=resources&entry=rss_article_item)显示，ABFS 用内容寻址虚拟文件系统替代传统检出⚡。Android 仓库的完整构建时间从约 **80 分钟**降至约 **2 分钟**。系统已在 Android 工作流中实际跑过，并支持 CI 与开发者工作区共享缓存。维护大型 Monorepo 的团队可以评估迁移成本。
 
----
 
-### 8. OpenAI 与 Anthropic 联合披露加密弱点
-
-**两家实验室一起报了忧。** [OpenAI 发布的联合声明](https://openai.com/index/joint-statement-recent-advances-cryptography)称部分在线使用的密码系统存在弱点🔐。声明同时支持加快采用 NIST 的后量子标准。两家强调**后量子标准不受影响**，未点名具体算法。维护线上服务的团队，可以借此复核自己的加密依赖。
+![Google 开源 ABFS，Git 大仓检出从 36 分钟压到 8 秒 · 原文封面](https://www.bestblogs.dev/en/article/7f209a6439/opengraph-image?696e70e5d7b1d782 "Google 开源 ABFS，Git 大仓检出从 36 分钟压到 8 秒 · 原文封面")
 
 ---
 
-### 9. Juice-1 亮相，专做前端页面设计
+### 5. 24 GB 显卡本地推理够用，开发者实测 Qwen3-27B
 
-**设计模型多了个专做前端页面的新玩家。** Gorden Sun [用 Juice-1 生成了页面](https://x.com/Gorden_Sun/status/2129231369779970455)🎨，觉得版式**比 Variant 更像模板**。这是他对样例的主观评价。选工具时，不妨用自己最常做的页面出同一道题，比谁生成的页面更容易修改。
-
----
-
-### 10. OpenAI Dot 主动改进常重量码下界
-
-**代理自己干起了数学。** 一位用户[记录了 OpenAI Dot 的主动发现](https://echo.ls/dots-cwc/)🧮。**Dot** 以 630 码字的结果为起点，用托管 CPU 搜索得到 **633 个码字**。作者重建并独立验算，确认 A(32,12,15) 至少为 633。它核对了全部 200,028 对码字。这不能证明 633 就是上限，作者也没主动要求它改进这个界。
+**一块消费级显卡现在能覆盖部分日常编程任务。** [这篇开发者实测博客](https://www.potluria.com/blog/local-models-are-good-enough-now)描述，Qwen3-27B 量化版在 **24 GB** 显卡上可容纳超过 **20 万 token** 上下文💻。速度和并发远不及云端，复杂任务需要拆分，够不够用取决于任务类型和能接受的周转时间。考虑把推理从云端迁到本地的开发者，可以先用自己的实际任务做一次私有评测。
 
 ---
 
+### 6. 开发者用 MCP 让 Dot 主动消化抖音收藏视频
+
+**一位开发者让 ChatGPT Dot 能在收藏视频后主动触发讨论。** V2EX 上[这个帖子](https://www.v2ex.com/t/1262496#reply7)描述了完整流程：收藏到指定收藏夹，本地 CLI 插件**自动下载转录**，再通过 **MCP Event** 推送给 Dot🔗。作者说这大幅减少了"收藏之后再也不看"的问题，计划完善后开源，目前仍为自用版本。有类似困扰的用户可以关注后续开源进度。
+
+![ChatGPT Dot MCP 工作流示意](https://i.imgur.com/xeuMcsm.png "ChatGPT Dot MCP 工作流示意")
+
+---
+
+### 7. AI 生成 UI 有哪些视觉套路，作者列出审查线索
+
+**AI 生成的界面已经出现辨认度很高的重复模式。** [这份 GitHub Gist](https://gist.github.com/birep/bb865b2799d3f86d55fde62d7911afbb) 列举了最常见的几类问题：标题上方加等宽大写小字、给静态模块贴闪烁"**活跃**"徽章、**默认紫色渐变**🎨。作者给出一套审查方法：看动画是否对应实际状态，信息层级是否由排版本身表达。作者提出训练材料可能促成趋同，但没有实验证据，这些规则适合作为审查线索。
+
+
+![AI 生成 UI 有哪些视觉套路，作者列出审查线索 · 原文封面](https://github.githubassets.com/assets/gist-og-image-54fd7dc0713e.png "AI 生成 UI 有哪些视觉套路，作者列出审查线索 · 原文封面")
+
+---
+
+### 8. P-256 安全余量或低于预期，Chrome 迁移时间表已启动
+
+**椭圆曲线 P-256 的安全性出现多项间接警告信号。** [P-256 安全余量或低于预期，Chrome 迁移时间表已启动](https://www.int08h.com/post/how-cooked-are-your-keys/)梳理了政府加速迁移、企业联合表态等迹象，**Chrome** 已公布停止默认信任使用 P-256 密钥 CA 的时间表📄。文章本身没有攻击证明，"**安全余量下降**"和"实用破解"之间的距离仍未公开。依赖 P-256 的服务，可以把后量子迁移计划提上优先级评估。
+
+
+![P-256 安全余量或低于预期，Chrome 迁移时间表已启动 · 原文配图](https://www.int08h.com/images/prince_tweet.png "P-256 安全余量或低于预期，Chrome 迁移时间表已启动 · 原文配图")
+
+---
+
+### 9. 有人推测 AI 重现了 NSA 早已掌握的椭圆曲线分析
+
+**一篇文章猜测，这轮密码学发现对 NSA 可能不是新消息。** [有人推测 AI 重现了 NSA 早已掌握的椭圆曲线分析](https://an.dywa.ng/ecc.html)把 NSA 历年推荐算法清单变化并排对比，发现较新清单保留 **P-384**、不再列出 P-256，据此推测 AI 只是让非公开发现有机会被重现📄。美国机构确认收到涉及部分在用密码系统的发现，表示没有**立即且广泛的威胁**，也未点名具体曲线。规范变更能证明推荐政策变了，但不能证明某项攻击何时被谁掌握。
+
+---
+
+### 10. Anthropic 员工 Tao Lin 一小时专访，中文整理已出
+
+**一位 Anthropic 员工的长访谈在中文社区开始流传。** 科技爱好者周刊[第 422 期整理了全文中文译稿](https://t.me/scitech_fans/425)，原视频长达**一小时**，发布在 YouTube📄。内容涉及 Anthropic 内部对 AI 发展的真实看法，周刊作者用 AI 转录后翻译，非 Anthropic 官方发布。对 Anthropic 内部视角感兴趣的读者，可以从周刊链接**找到完整译文**。
+
+---
+
+## **◎ 行业变化与个人影响**
+
+### AI 进课堂已变考核指标，一线教师面临工具压力
+
+**对许多中小学教师来说，用 AI 教学已经变成必须完成的考核项目。** 据 Telegram 频道 AI 探索指南[整理的一线教师反馈](https://t.me/aigc1024/27875)，评优评奖、职称评定、期刊论文和公开课都要求体现 AI 应用📄。这不是自愿探索，而是系统性压力推动的普及路径。对在职教师来说，现在最实际的动作是找到能直接嵌入课堂的工具。
+
+---
 ## **⌘ 开源 TOP 项目**
 
-### Niko1221/Strata：消费级硬件跑大模型
+### jesdga95/basalt：针对 Blackwell GPU 的本地推理引擎
 
-[Niko1221/Strata 已公开核心代码](https://github.com/Niko1221/Strata)💻，提供 Windows、Linux、Mac 安装入口。当天新增 **804 Stars**，总数约 5.2 万。想在消费级硬件上跑模型，先核对自己的设备与模型大小，再看项目的兼容性说明。
+**专为 NVIDIA Blackwell 架构优化的本地推理引擎。** 💻 [jesdga95/basalt 在 GitHub 今日日榜](https://github.com/jesdga95/basalt)新增 **304 颗**星，总星标达 3409。用 C++ 编写，专门针对 Blackwell GPU 的指令集和内存架构适配，不是通用框架的简单封装。已升级到 Blackwell 系列卡的开发者，可以对比一下与 llama.cpp 在同硬件上的吞吐差异。
 
-### ggml-org/llama.cpp：轻量 LLM 推理
 
-[ggml-org/llama.cpp 维护着 C/C++ 推理实现](https://github.com/ggml-org/llama.cpp)🦙。它长期是本地部署大模型的底层选择。当天新增 **173 Stars**，总数超过 **13.7 万**。想在自有服务器上跑开源模型的开发者，可以从它入手。
+![jesdga95/basalt：针对 Blackwell GPU 的本地推理引擎 · READM](https://raw.githubusercontent.com/jesdga95/basalt/main/assets/basalt-lockup-light.png "jesdga95/basalt：针对 Blackwell GPU 的本地推理引擎 · READM")
 
-### figma/mcp-server-guide：Figma MCP 使用指南
+---
 
-[figma/mcp-server-guide 整理了服务器用法](https://github.com/figma/mcp-server-guide)🎨。它帮助把 Figma 的设计上下文接入智能体工作流。当天新增 **14 Stars**，总数约 2,400。用 Figma 做设计又想接 MCP 的开发者值得一读。
+### RinDig/icm-architect：把任何流程设计为 Agent 工作区结构
+
+**用文件夹结构作为 Agent 架构，把流程或问题转化为可执行工作区。** ⚙️ [RinDig/icm-architect](https://github.com/RinDig/icm-architect) 今日新增 **2723 颗**星，总星标达 7311。用 Python 编写，核心能力是将文件夹重构为 ICM 结构，或从零把复杂流程设计成 Agent 可理解的目录组织方式。需要管理多步骤 Agent 工作流的开发者，可以用自己的项目文件夹试一次重构。
 
 ---
 ## **◉ 社媒精选**
 
-### AI 能包办开发杂活，产品取舍还得自己做
+### Salesforce 开源语音多模态 LLM，整合推理与实时通话
 
-**写得快，不代表选得对。** DrawSolve 的开发者[复盘了五个月用 AI 做产品的经历](https://drawsolve.com/blog/building-with-ai)🛠。他把一部分实现工作交给 AI，但仍由自己判断哪些结果可信，哪些功能值得做下去。做独立产品，可以用 AI 缩短试错时间，把省下的时间留给它答不了的那部分：用户到底在卡什么。
+**Salesforce 把语音识别和 LLM 推理合并进同一个模型。** Gorden Sun 在推文中介绍，[SOV-Omni-1-Mini 融合了 Whisper 和 Gemma 4 31B](https://x.com/Gorden_Sun/status/2129597082617180671)，配合 TTS 工具包，可在语音通话中同时推理和调用外部工具🔊。融合架构的原因是先转录再处理在嘈杂环境下容易丢失信息，一体化方式可降低中间传递误差。作者建议国内公司参考 Qwen ASR 加 Qwen LLM 的思路做中文版，模型权重已在 HuggingFace 公开。
 
-### 「电子女工」称呼引争议，作者回应动机
-
-**争议盖过了处境本身。** 作者[在即刻回应了这篇文章的争议](https://m.okjike.com/reposts/6b12f4cc0d14f010b2b6bf68)💬。有人质疑她借性别议题获取流量，也有人认为这个称呼本身是歧视。她坚持想讨论 AI 从业者的劳动处境，**而非定义整个女性群体**。讨论 AI 影响时，造 AI 的人过得怎样同样值得看。
-
-### Altman 转发致谢 Anthropic 的损失曲线分享
-
-**对手互相亮起了进度。** Sam Altman [公开致谢 Anthropic 的新研究](https://x.com/sama/status/2129286759980941733)📉。其首席科学家 Jared Kaplan 公布了自家模型的预训练损失趋势，并讨论用 loss 衡量前沿进度的优劣。此前 OpenAI 的研究员也分享过同类数据。基准越来越公开，对看热闹的人是好事。
-
-![Anthropic 损失趋势研究](https://pbs.twimg.com/media/HYt8flGa8AAaHvI?format=jpg&name=orig "Anthropic 损失趋势研究")
+<video controls preload="metadata" playsinline style="max-width:100%; height:auto;" src="https://video.twimg.com/amplify_video/2129596938203156480/vid/avc1/1920x1080/1HL8ZHEclVInY2Qg.mp4?tag=29"></video>
 
 ---
 
-## **😄 AI 趣闻**
+### Today 负责人：PA 核心是主动性，而非把功能堆进标签栏
 
-### 七个工作区开好了，需求先退回来
+**Today 产品负责人齐俊元认为，PA 最重要的设计原则是主动触达，而不是堆功能。** Mixessi 在即刻[整理了他的核心观点](https://m.okjike.com/originalPosts/6b1544822909a194d5be0264)：传统软件功能真实渗透率往往低于 20%，AI 应主动参与用户生活而非等待调用💡。他把 PA 的主 Agent 类比为抖音 Feed，Always On 加超长程记忆是让主动性成立的前提。这个框架对正在设计 AI 助手产品的团队有参考价值，结论基于个人判断，不是实验数据。
 
-向阳乔木本想优化截图工具，赶一赶 CleanShot X。[Gemini Carbon 一口气开了 7 个 worktree](https://x.com/vista8/status/2129264348757647372)🛠，回头却嫌他目标定小了：别只比截图，试试把割裂的几个工具接起来。人以为请了七个开发，结果第一个开口的是产品经理。
+![齐俊元 Personal AI 观点整理](https://cdnv2.ruguoapp.com/FiwFJHhTl6hIXoX1Iqhtk5GxzlCjv3.jpg "齐俊元 Personal AI 观点整理")
 
-![Gemini Carbon 实测截图](https://pbs.twimg.com/media/HYypq1rbUAAXTS4.jpg "Gemini Carbon 实测截图")
+## **😄 AI趣闻**
 
----
+### 存日记比写日记更有用
+
+有人想让 AI 代理拥有更好的"记忆"，于是做了一个精心的设计：每轮对话先让模型把重要信息整理成笔记，存进专用记忆库，下次用时再调出来🧩。思路很工整，结果有点尴尬。Arjun Kumar 实测发现，[直接保存原始对话日志、需要时再检索的方案](https://hatchery.build/blog/the-bitter-lesson-for-agent-memory)，在 **600 项任务**里跑出了 **85.7%** 的通过率，整体花费 **4.73 美元**；而在更大的模型上，额外生成那些整理好的笔记并没有带来任何提升。认认真真做的"记忆整理"，打不过一堆没整理的流水账。
+
 ## **❓ 相关问题**
 
-### 用 Codex 跑代理任务，选官网还是中转？
+### 收藏了一堆抖音视频没空看，能交给 ChatGPT 讨论吗？
 
-**每天在终端跑几条 Codex 任务，先用现有 ChatGPT 账号试。** 微软的对照实验测的是 Codex 工具，不是 API 套餐。[OpenAI 的用量说明](https://learn.chatgpt.com/docs/pricing)也把订阅内用量和 API Key 计费分开了：自己写代码和给程序批量接接口，不必一起买。
-
-还没订阅、打算新开一个月试用的人，可以看[爱窝啦·AI账号店的 ChatGPT Plus 成品号月卡](https://www.aivora.cn/products/cheng-pin-hao-yue-ka)。手上已有够用的账号，就不用为同一个工作流再买一份。
+**可以先把收藏夹变成讨论入口。** 有开发者做了插件，收藏后自动转录并触发讨论，见[网友的自用工作流](https://www.v2ex.com/t/1262496#reply7)。想让 ChatGPT 长期接手这类视频讨论，已开通的账号走[爱窝啦·AI账号店的 ChatGPT Plus｜充值续费【月卡】](https://www.aivora.cn/products/chong-zhi-xu-fei-yue-ka-1)续费即可。
