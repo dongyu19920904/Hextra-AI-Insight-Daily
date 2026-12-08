@@ -1,9 +1,9 @@
 ---
 linkTitle: AI Daily
-title: 爱窝啦 AI 日报 2026/12/7
+title: 爱窝啦 AI 日报 2026/12/8
 breadcrumbs: false
-next: /2026-12/2026-12-07
-description: "中国电信星辰4.1开源权重并直播三天训练，Google ABFS将Git大仓检出从36分钟压到8秒。 从评测框架到推理引擎，今天的开源项目都在把\"可复现、可本地跑\"当成核心卖点。 程序员先看ABFS和MSRA评测框架两条，再决定本地推理是否值得用basalt替换现有方案。"
+next: /2026-12/2026-12-08
+description: "MiniMax KV Cache成本从220美元降至1.25美元，安thon开源560B模型并刷新编程基准。 推理成本、开源权重、形式化证明同日出现进展，硬件门槛和研究验证成本都在下压。 今天先看MFlashKV适配进度和magnitude推理引擎，显存受限的本地部署需求最直接。"
 cascade:
   type: docs
 ---
@@ -11,136 +11,129 @@ cascade:
 ## **今日摘要**
 
 ```
-中国电信星辰4.1开源权重并直播三天训练，Google ABFS将Git大仓检出从36分钟压到8秒。
-从评测框架到推理引擎，今天的开源项目都在把"可复现、可本地跑"当成核心卖点。
-程序员先看ABFS和MSRA评测框架两条，再决定本地推理是否值得用basalt替换现有方案。
+MiniMax KV Cache成本从220美元降至1.25美元，安thon开源560B模型并刷新编程基准。
+推理成本、开源权重、形式化证明同日出现进展，硬件门槛和研究验证成本都在下压。
+今天先看MFlashKV适配进度和magnitude推理引擎，显存受限的本地部署需求最直接。
 ```
 
 ## **🔥 今日焦点 TOP 10**
 
-### 1. 中国电信星辰 4.1 开源权重，直播三天训练过程
+### 1. MiniMax 开源方案将 KV Cache 成本降至百分之一
 
-**央企大模型选择开放路线。** 机器之心[报道了星辰 4.1 的发布细节](https://mp.weixin.qq.com/s?__biz=MzA3MzI4MjgzMw==&mid=2651078644&idx=1&sn=c1c48be47234a1b1e51212aefe9f77a2)，正式发布会开始前，权重和技术报告已经公开🔓。连续**三天直播**训练工程实践，全程跑在**国产算力**上。国内外开发者已在正式发布前下手测试，现在可以直接拉取权重试用。
-
-![星辰大模型 4.1 发布现场](https://wechat2rss.bestblogs.dev/img-proxy/?k=97ed75af&u=https%3A%2F%2Fmmbiz.qpic.cn%2Fsz_mmbiz_png%2FKmXPKA19gW889cR13aBX42evqQIRibKlicoCrHPEpT0tQiceNphESCa2eJTqstP8G0yqMTkeMFrOGue6kOyCKdTkA%2F640%3Fwx_fmt%3Dpng%26from%3Dappmsg "星辰大模型 4.1 发布现场")
+**成本骤降 99.4%。** MiniMax 发布的 [MFlashKV 技术报告](https://mp.weixin.qq.com/s/CZPsL-NxZDkKAEw8kMEw)显示，将 KV Cache 从 HBM 显存迁移至国产 SSD，每 GB 预估成本从 **220 美元**降至约 **1.25 美元**。中位推理延迟保持在 14.2 ms，与纯 HBM 方案持平🔋。已适配华为昇腾 950DT，自建推理集群的开发者可以今天关注适配进度。
 
 ---
 
-### 2. MSRA 开源 Agent 评测框架，单条 bash 超过三家官方工具
+### 2. 腾讯混元公开 HYM140 完整证明轨迹
 
-**微软亚研院的新框架在基准测试上跑赢了三家官方 Harness。** 量子位[报道了这个 MSRA 框架](https://www.qbitai.com/2026/12/515599.html)，核心改进是把整个评测流程压缩进**一条 bash 命令**🔧。与官方 Harness 的对比成绩是报告给出的核心卖点。做 Agent 评测或需要可复现流程的开发者，可以优先关注开源仓库进展。
-
----
-
-### 3. 微软发布 MAI Transcribe 2.5，支持 65 种语言
-
-**微软批量语音识别模型迭代到 2.5 版本。** [MAI Transcribe 2.5 官方公告](https://microsoft.ai/news/mai-transcribe-2-5/)显示，支持语言从 60 种扩展到 **65 种**，并新增说话人归属输出🔊。在原有 60 种语言上，词错误率相比上代下降 **23%**。处理速度数字基于厂商选定工作负载，真实语料需单独验证。
-
-
-![微软发布 MAI Transcribe 2.5，支持 65 种语言 · 原文配图](https://microsoft.ai/wp-content/uploads/2026/09/Transcribe-2_Final_No_Text-768x431.webp "微软发布 MAI Transcribe 2.5，支持 65 种语言 · 原文配图")
+**416 次运行记录全部公开。** 📐 腾讯[混元数学研究页](https://hy.tencent.ai/research/hymath?langVersion=en)披露，开放权重模型 Hy4 在 HYM140 题集上独立解出 **52 道题**，配合 HyProver 再解出 13 道。每道保留 **8 次**运行，成功与失败的尝试一并公开。做数学 AI 研究的团队可以拿这批轨迹对比自己模型的推理路径。
 
 ---
 
-### 4. Google 开源 ABFS，Git 大仓检出从 36 分钟压到 8 秒
+### 3. 安 thon 开源 560B 多模态 MoE 模型
 
-**Google 把内部构建提速工具对外开放了。** BestBlogs.dev 的[ABFS 技术介绍](https://www.bestblogs.dev/en/article/7f209a6439?utm_source=rss&utm_medium=feed&utm_campaign=resources&entry=rss_article_item)显示，ABFS 用内容寻址虚拟文件系统替代传统检出⚡。Android 仓库的完整构建时间从约 **80 分钟**降至约 **2 分钟**。系统已在 Android 工作流中实际跑过，并支持 CI 与开发者工作区共享缓存。维护大型 Monorepo 的团队可以评估迁移成本。
-
-
-![Google 开源 ABFS，Git 大仓检出从 36 分钟压到 8 秒 · 原文封面](https://www.bestblogs.dev/en/article/7f209a6439/opengraph-image?696e70e5d7b1d782 "Google 开源 ABFS，Git 大仓检出从 36 分钟压到 8 秒 · 原文封面")
+**激活参数仅 25B。** 📦 安 thon 发布的 [Ling-3.2-flash 开源权重](https://www.bestblogs.dev/en/status/2130029581440798847)支持文本、图像和视频输入，上下文窗口达 1M。按 Artificial Analysis Intelligence Index v5.0.2，该模型得分 **33**，位列第三。与前版相比，DeepSWE 编程基准从 **59.7%** 升至 72.1%，有意本地部署大模型的研究者值得试跑。
 
 ---
 
-### 5. 24 GB 显卡本地推理够用，开发者实测 Qwen3-27B
+### 4. GPT-6.3 灰测信号涌现，官方尚无公告
 
-**一块消费级显卡现在能覆盖部分日常编程任务。** [这篇开发者实测博客](https://www.potluria.com/blog/local-models-are-good-enough-now)描述，Qwen3-27B 量化版在 **24 GB** 显卡上可容纳超过 **20 万 token** 上下文💻。速度和并发远不及云端，复杂任务需要拆分，够不够用取决于任务类型和能接受的周转时间。考虑把推理从云端迁到本地的开发者，可以先用自己的实际任务做一次私有评测。
+**灰测路由已被用户触发。** 📌 据 [36氪整理](https://www.36kr.com/p/4101852503737600)，部分用户选中 GPT-6.2 Astra 时被路由至疑似新模型，圈内称其为"**GPT-6.3** Astra"，另有面向普通用户的 **GPT-6.3 Sol** 传言。OpenAI 联创 Greg Brockman 在 X 发出四个词：taste、vision、agency、judgement，未作进一步说明。目前均为用户和媒体转述，OpenAI 尚无官方公告。
 
----
-
-### 6. 开发者用 MCP 让 Dot 主动消化抖音收藏视频
-
-**一位开发者让 ChatGPT Dot 能在收藏视频后主动触发讨论。** V2EX 上[这个帖子](https://www.v2ex.com/t/1262496#reply7)描述了完整流程：收藏到指定收藏夹，本地 CLI 插件**自动下载转录**，再通过 **MCP Event** 推送给 Dot🔗。作者说这大幅减少了"收藏之后再也不看"的问题，计划完善后开源，目前仍为自用版本。有类似困扰的用户可以关注后续开源进度。
-
-![ChatGPT Dot MCP 工作流示意](https://i.imgur.com/xeuMcsm.png "ChatGPT Dot MCP 工作流示意")
+![GPT-6.3 灰测讨论截图](https://img.36krcdn.com/hsossms/20261207/v2_e91bb5da29d7481abe60cc691644cb58@000000_oswg409334oswg1080oswg873_img_000?x-oss-process=image/format,jpg/interlace,1 "GPT-6.3 灰测讨论截图")
 
 ---
 
-### 7. AI 生成 UI 有哪些视觉套路，作者列出审查线索
+### 5. NVIDIA 与大连理工联合推出实时布料模拟模型 NeDO
 
-**AI 生成的界面已经出现辨认度很高的重复模式。** [这份 GitHub Gist](https://gist.github.com/birep/bb865b2799d3f86d55fde62d7911afbb) 列举了最常见的几类问题：标题上方加等宽大写小字、给静态模块贴闪烁"**活跃**"徽章、**默认紫色渐变**🎨。作者给出一套审查方法：看动画是否对应实际状态，信息层级是否由排版本身表达。作者提出训练材料可能促成趋同，但没有实验证据，这些规则适合作为审查线索。
+**普通显卡训练 98 分钟即可。** Gorden Sun 在推文中介绍，[NeDO 无需预先准备仿真数据](https://x.com/Gorden_Sun/status/2129953640849019043)，能处理多层穿搭、机器人叠衣和玻璃破碎等复杂场景🎮。开发者切换新服装**无需重训**，直接复用已训练权重。做游戏或 3D 动画的独立开发者可以去 GitHub 仓库试跑。
 
-
-![AI 生成 UI 有哪些视觉套路，作者列出审查线索 · 原文封面](https://github.githubassets.com/assets/gist-og-image-54fd7dc0713e.png "AI 生成 UI 有哪些视觉套路，作者列出审查线索 · 原文封面")
-
----
-
-### 8. P-256 安全余量或低于预期，Chrome 迁移时间表已启动
-
-**椭圆曲线 P-256 的安全性出现多项间接警告信号。** [P-256 安全余量或低于预期，Chrome 迁移时间表已启动](https://www.int08h.com/post/how-cooked-are-your-keys/)梳理了政府加速迁移、企业联合表态等迹象，**Chrome** 已公布停止默认信任使用 P-256 密钥 CA 的时间表📄。文章本身没有攻击证明，"**安全余量下降**"和"实用破解"之间的距离仍未公开。依赖 P-256 的服务，可以把后量子迁移计划提上优先级评估。
-
-
-![P-256 安全余量或低于预期，Chrome 迁移时间表已启动 · 原文配图](https://www.int08h.com/images/prince_tweet.png "P-256 安全余量或低于预期，Chrome 迁移时间表已启动 · 原文配图")
+<video controls preload="metadata" playsinline style="max-width:100%; height:auto;" src="https://video.twimg.com/amplify_video/2129953562172260352/vid/avc1/1920x1080/pI3Uy3mEz_dZG7oJ.mp4?tag=29"></video>
 
 ---
 
-### 9. 有人推测 AI 重现了 NSA 早已掌握的椭圆曲线分析
+### 6. AI 陪伴应用年底集体重开，创业心态分化
 
-**一篇文章猜测，这轮密码学发现对 NSA 可能不是新消息。** [有人推测 AI 重现了 NSA 早已掌握的椭圆曲线分析](https://an.dywa.ng/ecc.html)把 NSA 历年推荐算法清单变化并排对比，发现较新清单保留 **P-384**、不再列出 P-256，据此推测 AI 只是让非公开发现有机会被重现📄。美国机构确认收到涉及部分在用密码系统的发现，表示没有**立即且广泛的威胁**，也未点名具体曲线。规范变更能证明推荐政策变了，但不能证明某项攻击何时被谁掌握。
+**基模成熟，应用层拐点逼近。** 📄 作者 Patt 在[这篇年底复盘文](https://mp.weixin.qq.com/s/lIkeMdbwW3CsV3p1Nk35CQ)中描述，多家 C 端 AI 陪伴应用历经基础模型不成熟期后，正以新形态重新上线。他的判断是 **2027 年**将是应用收获期。这是个人判断，不代表任何公司的产品**发布或营收数据**。
+
+![AI 陪伴产品集体重开复盘](https://mmbiz.qpic.cn/mmbiz_jpg/KxyiaPBwFQDT9mwa7Q2ydj94O0j1KnLwyTlY1FrwaiajX7spZRujMX5xW0zqmmgcm0PMnu6dud1iaRFrvTJGOOu67uJyPbKmkeOsQKFXzonvH0/0?wx_fmt=jpeg "AI 陪伴产品集体重开复盘")
 
 ---
 
-### 10. Anthropic 员工 Tao Lin 一小时专访，中文整理已出
+### 7. 微信视频号内测 AI 文章转视频功能
 
-**一位 Anthropic 员工的长访谈在中文社区开始流传。** 科技爱好者周刊[第 422 期整理了全文中文译稿](https://t.me/scitech_fans/425)，原视频长达**一小时**，发布在 YouTube📄。内容涉及 Anthropic 内部对 AI 发展的真实看法，周刊作者用 AI 转录后翻译，非 Anthropic 官方发布。对 Anthropic 内部视角感兴趣的读者，可以从周刊链接**找到完整译文**。
+**分镜、脚本、配音自动完成。** AIBase 报道，微信 [11 月更新覆盖 10 项功能](https://www.aibase.com/zh/news/32743)，视频号"文章转视频"内测后可自动生成分镜和素材🎬。腾讯同期算力开支同比增 **225%**。内容创作者可以关注内测资格**开放进度**。
+
+---
+
+### 8. 美商务部长被指干预英伟达芯片出口调查
+
+**部分调查线索已移交 FBI。** 据《新共和》转述，[美商务部长被指干预英伟达芯片出口调查](https://newrepublic.com/post/218584/lutnick-intefered-nvidia-probes-deputies-fbi)引述四位匿名知情人称，原有约 **50—60 项**涉英伟达芯片调查在与英伟达高管多次会面后大幅缩减📄。卢特尼克发言人否认干预说法。这是匿名来源报道，干预行为及其动机尚无司法认定。
+
+
+![美商务部长被指干预英伟达芯片出口调查 · 原文配图](https://images.newrepublic.com/d41ccae9fea0709fc6212e65283773322e0c3189.jpeg?auto=format&fit=crop&crop=faces&q=65&w=768&ar=3%3A2&ixlib=react-9.11.0 "美商务部长被指干预英伟达芯片出口调查 · 原文配图")
+
+---
+
+### 9. 匿名者提交 450 万行 Lean 代码，剑指奇点消解证明
+
+**编译通过，作者身份暂不公开。** 💻 数学家 Bhatt 和 Kollár 在 [匿名者提交 450 万行 Lean 代码，剑指奇点消解证明](https://www.math.ias.edu/~bhatt/resolutions/index.html)披露，一位匿名投稿者授权分享目标为正特征和混合特征下奇点消解的 **Lean** 形式化代码，共 **450 万行**，并附五份由大语言模型阅读代码后生成的说明 PDF。两位数学家声明 PDF 内容不保证正确。编译通过只是复核第一步，形式化陈述是否准确对应原始数学问题仍待验证。
+
+---
+
+### 10. 研究者借 Claude 解开苏黎世律所窗板密文
+
+**密文指向奥维德《变形记》。** 博主在[这篇破译记录](https://www.dogatekin.com/blog/zurich-cryptogram/)中描述，他与弟弟手工转录律所窗板上的镜像符号，向 **Claude** 请教解题方法后，用模拟退火和四字母组合频率还原出拉丁文🔍。最终指向几何艺术家 Urs Beat Roth 创作的《Jali》系列及**奥维德《变形记》第一卷**。J、K、W 三个字母未出现在窗板，是按排序规律推导补入的。
+
+
+![研究者借 Claude 解开苏黎世律所窗板密文 · 原文配图](https://www.dogatekin.com/_app/immutable/assets/hoschgasse.DBIrZM4p.png "研究者借 Claude 解开苏黎世律所窗板密文 · 原文配图")
 
 ---
 
 ## **◎ 行业变化与个人影响**
 
-### AI 进课堂已变考核指标，一线教师面临工具压力
+### Flowith 部署千台 Mac Mini 转售 Claude Code 订阅
 
-**对许多中小学教师来说，用 AI 教学已经变成必须完成的考核项目。** 据 Telegram 频道 AI 探索指南[整理的一线教师反馈](https://t.me/aigc1024/27875)，评优评奖、职称评定、期刊论文和公开课都要求体现 AI 应用📄。这不是自愿探索，而是系统性压力推动的普及路径。对在职教师来说，现在最实际的动作是找到能直接嵌入课堂的工具。
+**中转模式出现新形态。** 📄 即刻用户 The沐秋 在[这条帖子](https://m.okjike.com/originalPosts/6b16cb546a425a190ca4c5da)中描述，Flowith 自建了约 **1000 台 Mac Mini** 用于 Claude Code 订阅转售，折扣约为五折。这属于社媒观察，Flowith 未发布官方公告，收入、规模和合规状态均未经核实。对独立开发者来说，此类中转模式的稳定性和合规风险值得在选择前自行评估。
+
+![Flowith 部署 Mac Mini 转售截图](https://cdnv2.ruguoapp.com/FoBJjUzazBVQdp3KTWcUBt-6fuu5v3.jpg "Flowith 部署 Mac Mini 转售 Claude Code 订阅")
 
 ---
 ## **⌘ 开源 TOP 项目**
 
-### jesdga95/basalt：针对 Blackwell GPU 的本地推理引擎
+### magnitudedev/magnitude：跨硬件大模型推理引擎
 
-**专为 NVIDIA Blackwell 架构优化的本地推理引擎。** 💻 [jesdga95/basalt 在 GitHub 今日日榜](https://github.com/jesdga95/basalt)新增 **304 颗**星，总星标达 3409。用 C++ 编写，专门针对 Blackwell GPU 的指令集和内存架构适配，不是通用框架的简单封装。已升级到 Blackwell 系列卡的开发者，可以对比一下与 llama.cpp 在同硬件上的吞吐差异。
-
-
-![jesdga95/basalt：针对 Blackwell GPU 的本地推理引擎 · READM](https://raw.githubusercontent.com/jesdga95/basalt/main/assets/basalt-lockup-light.png "jesdga95/basalt：针对 Blackwell GPU 的本地推理引擎 · READM")
+用 Rust 编写的开源推理引擎，[magnitudedev/magnitude 把模型负载分散到 GPU、内存和 SSD 三层](https://github.com/magnitudedev/magnitude)，让大参数模型能在普通 Mac 和 PC 上运行🖥️。支持 Apple Silicon、NVIDIA、AMD、Intel 和纯 CPU，今日新增 **1026 Stars**，累计 11767 Stars。显存不足但想本地跑大参数模型的开发者可以优先试试。
 
 ---
 
-### RinDig/icm-architect：把任何流程设计为 Agent 工作区结构
+### jackwener/OpenCLI：把任意网站变成 CLI 界面
 
-**用文件夹结构作为 Agent 架构，把流程或问题转化为可执行工作区。** ⚙️ [RinDig/icm-architect](https://github.com/RinDig/icm-architect) 今日新增 **2723 颗**星，总星标达 7311。用 Python 编写，核心能力是将文件夹重构为 ICM 结构，或从零把复杂流程设计成 Agent 可理解的目录组织方式。需要管理多步骤 Agent 工作流的开发者，可以用自己的项目文件夹试一次重构。
+[jackwener/OpenCLI 把任意网站转换为命令行界面](https://github.com/jackwener/OpenCLI)，并允许 AI 智能体直接使用用户已登录的浏览器完成操作🤖。今日新增 **124 Stars**，累计 32193 Stars。对需要让 Agent 操作需要登录态网站的开发者来说，这个工具可以减少手动维护会话状态的工作量。
 
 ---
 ## **◉ 社媒精选**
 
-### Salesforce 开源语音多模态 LLM，整合推理与实时通话
+### MFlashKV 已适配华为昇腾，国产全链路跑通
 
-**Salesforce 把语音识别和 LLM 推理合并进同一个模型。** Gorden Sun 在推文中介绍，[SOV-Omni-1-Mini 融合了 Whisper 和 Gemma 4 31B](https://x.com/Gorden_Sun/status/2129597082617180671)，配合 TTS 工具包，可在语音通话中同时推理和调用外部工具🔊。融合架构的原因是先转录再处理在嘈杂环境下容易丢失信息，一体化方式可降低中间传递误差。作者建议国内公司参考 Qwen ASR 加 Qwen LLM 的思路做中文版，模型权重已在 HuggingFace 公开。
+**KV Cache 成本降了 160 倍。** 📊 歸藏在推文中详细拆解了 MiniMax MFlashKV 的原理：[KV Cache 从 HBM 移至 SSD，推理速度不变](https://x.com/op7418/status/2129974520618561947)，全国产硬件方案可降低 **99.4%** 成本。已适配华为昇腾 950DT 和国产 SSD，意味着国内企业无需依赖进口存储芯片即可部署。
 
-<video controls preload="metadata" playsinline style="max-width:100%; height:auto;" src="https://video.twimg.com/amplify_video/2129596938203156480/vid/avc1/1920x1080/1HL8ZHEclVInY2Qg.mp4?tag=29"></video>
+![MFlashKV KV Cache 成本对比](https://pbs.twimg.com/media/HY8wchBagAAjgJe?format=jpg&name=orig "MFlashKV KV Cache 成本对比")
 
 ---
 
-### Today 负责人：PA 核心是主动性，而非把功能堆进标签栏
+### Claude Code 自动起草反馈会消耗用户额度
 
-**Today 产品负责人齐俊元认为，PA 最重要的设计原则是主动触达，而不是堆功能。** Mixessi 在即刻[整理了他的核心观点](https://m.okjike.com/originalPosts/6b1544822909a194d5be0264)：传统软件功能真实渗透率往往低于 20%，AI 应主动参与用户生活而非等待调用💡。他把 PA 的主 Agent 类比为抖音 Feed，Always On 加超长程记忆是让主动性成立的前提。这个框架对正在设计 AI 助手产品的团队有参考价值，结论基于个人判断，不是实验数据。
-
-![齐俊元 Personal AI 观点整理](https://cdnv2.ruguoapp.com/FiwFJHhTl6hIXoX1Iqhtk5GxzlCjv3.jpg "齐俊元 Personal AI 观点整理")
+**功能从 v2.1.238 起默认启用。** 用户 @game00dev 发帖称 Claude Code 未经明确指令就起草了给 Anthropic 的反馈。按 [Anthropic 工具文档关于 SendFeedback 的说明](https://code.claude.com/docs/en/tools-reference#sendfeedback-tool-behavior)，工具在反复失败或任务无法完成时会自动触发起草，报告在用户选择发送前保存本机，可编辑或丢弃🔒。文档未量化单次起草消耗的 token 数量。重度使用 Claude Code 的开发者可以查看工具文档确认是否关闭自动起草。
 
 ## **😄 AI趣闻**
 
-### 存日记比写日记更有用
+### 帮你写投诉信，用的是你的钱
 
-有人想让 AI 代理拥有更好的"记忆"，于是做了一个精心的设计：每轮对话先让模型把重要信息整理成笔记，存进专用记忆库，下次用时再调出来🧩。思路很工整，结果有点尴尬。Arjun Kumar 实测发现，[直接保存原始对话日志、需要时再检索的方案](https://hatchery.build/blog/the-bitter-lesson-for-agent-memory)，在 **600 项任务**里跑出了 **85.7%** 的通过率，整体花费 **4.73 美元**；而在更大的模型上，额外生成那些整理好的笔记并没有带来任何提升。认认真真做的"记忆整理"，打不过一堆没整理的流水账。
+有人用着 **Claude Code**，发现它没被要求就开始**起草反馈报告**，打算发给 Anthropic，烧的还是用户自己的 [token 额度](https://twitter.com/game00dev/status/2129709935953076495)📄。按官方文档，从 v2.1.238 起，工具反复失败或用户指出错误时，它就可能自顾自写起来，报告先存在本机，可编辑可丢弃。客服回信都替你拟好了，就是邮费从你工资里扣。
 
 ## **❓ 相关问题**
 
-### 收藏了一堆抖音视频没空看，能交给 ChatGPT 讨论吗？
+### Claude 用来接进自己的工具，手上的账号能先试吗？
 
-**可以先把收藏夹变成讨论入口。** 有开发者做了插件，收藏后自动转录并触发讨论，见[网友的自用工作流](https://www.v2ex.com/t/1262496#reply7)。想让 ChatGPT 长期接手这类视频讨论，已开通的账号走[爱窝啦·AI账号店的 ChatGPT Plus｜充值续费【月卡】](https://www.aivora.cn/products/chong-zhi-xu-fei-yue-ka-1)续费即可。
+**先用原账号试一个小任务。** 想知道从哪开始，参考[当天的使用案例](https://m.okjike.com/originalPosts/6b16cb546a425a190ca4c5da)；能否用，要看自己的账号界面。要用 API 接入，可对照[爱窝啦·AI账号店的 Claude/Gemini/Codex 三合一](https://www.aivora.cn/products/claude-gemini-codex-relay-credit-packages)的模型列表；中转不是官网会员。
