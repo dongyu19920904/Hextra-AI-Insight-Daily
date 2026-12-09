@@ -1,9 +1,9 @@
 ---
 linkTitle: AI Daily
-title: 爱窝啦 AI 日报 2026/12/8
+title: 爱窝啦 AI 日报 2026/12/9
 breadcrumbs: false
-next: /2026-12/2026-12-08
-description: "MiniMax KV Cache成本从220美元降至1.25美元，安thon开源560B模型并刷新编程基准。 推理成本、开源权重、形式化证明同日出现进展，硬件门槛和研究验证成本都在下压。 今天先看MFlashKV适配进度和magnitude推理引擎，显存受限的本地部署需求最直接。"
+next: /2026-12/2026-12-09
+description: "Meta SAM 3 单块 H200 仅需 30 毫秒处理百余物体，MiniMax KV Cache 成本压缩约 99.4%。 从分割加速到缓存革新再到元模型，今天的技术突破集中在降低推理基础设施的运行成本。 开发者优先看 MFlashKV 能否替换自部署缓存方案，再评估 HappyWan API…"
 cascade:
   type: docs
 ---
@@ -11,129 +11,118 @@ cascade:
 ## **今日摘要**
 
 ```
-MiniMax KV Cache成本从220美元降至1.25美元，安thon开源560B模型并刷新编程基准。
-推理成本、开源权重、形式化证明同日出现进展，硬件门槛和研究验证成本都在下压。
-今天先看MFlashKV适配进度和magnitude推理引擎，显存受限的本地部署需求最直接。
+Meta SAM 3 单块 H200 仅需 30 毫秒处理百余物体，MiniMax KV Cache 成本压缩约 99.4%。
+从分割加速到缓存革新再到元模型，今天的技术突破集中在降低推理基础设施的运行成本。
+开发者优先看 MFlashKV 能否替换自部署缓存方案，再评估 HappyWan API 定价是否适合现有视频流程。
 ```
 
 ## **🔥 今日焦点 TOP 10**
 
-### 1. MiniMax 开源方案将 KV Cache 成本降至百分之一
+### 1. Meta SAM 3 一句话抠图，分割测试全面领先
 
-**成本骤降 99.4%。** MiniMax 发布的 [MFlashKV 技术报告](https://mp.weixin.qq.com/s/CZPsL-NxZDkKAEw8kMEw)显示，将 KV Cache 从 HBM 显存迁移至国产 SSD，每 GB 预估成本从 **220 美元**降至约 **1.25 美元**。中位推理延迟保持在 14.2 ms，与纯 HBM 方案持平🔋。已适配华为昇腾 950DT，自建推理集群的开发者可以今天关注适配进度。
+**分割能力大幅跃升。** 宝玉在推文中对比了 SAM 各代能力，[SAM 3 输入短词即可圈出图中所有同类物体](https://x.com/dotey/status/2130438265517830420)。100 多个物体在单块 H200 上只需 **30 毫秒**处理完毕🔍。SAM 3.1 已将视频处理速度再提升一倍，Facebook Marketplace 已将其用于"**放到房间里看看**"功能。SAM 3 本身不含大模型，处理长指令需要外接 LLM。
 
----
-
-### 2. 腾讯混元公开 HYM140 完整证明轨迹
-
-**416 次运行记录全部公开。** 📐 腾讯[混元数学研究页](https://hy.tencent.ai/research/hymath?langVersion=en)披露，开放权重模型 Hy4 在 HYM140 题集上独立解出 **52 道题**，配合 HyProver 再解出 13 道。每道保留 **8 次**运行，成功与失败的尝试一并公开。做数学 AI 研究的团队可以拿这批轨迹对比自己模型的推理路径。
+<video controls preload="metadata" playsinline style="max-width:100%; height:auto;" src="https://video.twimg.com/amplify_video/2130352142565429248/vid/avc1/1280x720/uJU_UpXFJkoNiOwy.mp4?tag=14"></video>
 
 ---
 
-### 3. 安 thon 开源 560B 多模态 MoE 模型
+### 2. MiniMax 开源 MFlashKV，KV Cache 成本骤降约 99%
 
-**激活参数仅 25B。** 📦 安 thon 发布的 [Ling-3.2-flash 开源权重](https://www.bestblogs.dev/en/status/2130029581440798847)支持文本、图像和视频输入，上下文窗口达 1M。按 Artificial Analysis Intelligence Index v5.0.2，该模型得分 **33**，位列第三。与前版相比，DeepSWE 编程基准从 **59.7%** 升至 72.1%，有意本地部署大模型的研究者值得试跑。
-
----
-
-### 4. GPT-6.3 灰测信号涌现，官方尚无公告
-
-**灰测路由已被用户触发。** 📌 据 [36氪整理](https://www.36kr.com/p/4101852503737600)，部分用户选中 GPT-6.2 Astra 时被路由至疑似新模型，圈内称其为"**GPT-6.3** Astra"，另有面向普通用户的 **GPT-6.3 Sol** 传言。OpenAI 联创 Greg Brockman 在 X 发出四个词：taste、vision、agency、judgement，未作进一步说明。目前均为用户和媒体转述，OpenAI 尚无官方公告。
-
-![GPT-6.3 灰测讨论截图](https://img.36krcdn.com/hsossms/20261207/v2_e91bb5da29d7481abe60cc691644cb58@000000_oswg409334oswg1080oswg873_img_000?x-oss-process=image/format,jpg/interlace,1 "GPT-6.3 灰测讨论截图")
+**缓存成本大幅压缩。** MiniMax 开源 MFlashKV，用国产 SSD 替代 HBM 存储 KV Cache，[MiniMax 开源 MFlashKV，KV Cache 成本骤降约 99%](https://mp.weixin.qq.com/s/CZPsL-NxZDkKAEw8kMEw)，降幅约 **99.4%**🧮。中位延迟维持在 **14.2 ms**，与 HBM 方案持平。自部署推理基础设施的开发者可评估是否适合替换现有缓存方案。
 
 ---
 
-### 5. NVIDIA 与大连理工联合推出实时布料模拟模型 NeDO
+### 3. 阿里 HappyWan 单次直出 45 秒视频，API 最低 0.3 元/秒
 
-**普通显卡训练 98 分钟即可。** Gorden Sun 在推文中介绍，[NeDO 无需预先准备仿真数据](https://x.com/Gorden_Sun/status/2129953640849019043)，能处理多层穿搭、机器人叠衣和玻璃破碎等复杂场景🎮。开发者切换新服装**无需重训**，直接复用已训练权重。做游戏或 3D 动画的独立开发者可以去 GitHub 仓库试跑。
+**长视频生成门槛降低。** 阿里发布视频生成模型 HappyWan，据 AIBase 报道，[单次最长可直出 45 秒并支持 70 组多模态参考素材](https://www.aibase.com/zh/news/32774)🎬。API 定价最低 **0.3 元/秒**，单段最低成本**约 13.5 元**。长程一致性和高动态物理交互尚待第三方实测，能否替代分镜剪辑流程仍待观察。
 
-<video controls preload="metadata" playsinline style="max-width:100%; height:auto;" src="https://video.twimg.com/amplify_video/2129953562172260352/vid/avc1/1920x1080/pI3Uy3mEz_dZG7oJ.mp4?tag=29"></video>
-
----
-
-### 6. AI 陪伴应用年底集体重开，创业心态分化
-
-**基模成熟，应用层拐点逼近。** 📄 作者 Patt 在[这篇年底复盘文](https://mp.weixin.qq.com/s/lIkeMdbwW3CsV3p1Nk35CQ)中描述，多家 C 端 AI 陪伴应用历经基础模型不成熟期后，正以新形态重新上线。他的判断是 **2027 年**将是应用收获期。这是个人判断，不代表任何公司的产品**发布或营收数据**。
-
-![AI 陪伴产品集体重开复盘](https://mmbiz.qpic.cn/mmbiz_jpg/KxyiaPBwFQDT9mwa7Q2ydj94O0j1KnLwyTlY1FrwaiajX7spZRujMX5xW0zqmmgcm0PMnu6dud1iaRFrvTJGOOu67uJyPbKmkeOsQKFXzonvH0/0?wx_fmt=jpeg "AI 陪伴产品集体重开复盘")
+![HappyWan 视频生成模型介绍](https://upload.chinaz.com/2026/1208/6393231923462251048078129.png "HappyWan 视频生成模型介绍")
 
 ---
 
-### 7. 微信视频号内测 AI 文章转视频功能
+### 4. Weight Space Labs 开源 Theta，以 5 万个模型权重训练元模型
 
-**分镜、脚本、配音自动完成。** AIBase 报道，微信 [11 月更新覆盖 10 项功能](https://www.aibase.com/zh/news/32743)，视频号"文章转视频"内测后可自动生成分镜和素材🎬。腾讯同期算力开支同比增 **225%**。内容创作者可以关注内测资格**开放进度**。
+**以模型学习模型。** Weight Space Labs 开源 Theta，Gorden Sun 在推文中介绍，[Theta 以 5 万个公开 AI 模型的权重为训练数据](https://x.com/Gorden_Sun/status/2130322757875556461)，掌握构建 AI 的底层规律🔬。压缩一个模型后只需 **10 步**微调即可恢复绝大部分能力，在压缩空间内训练新模型所需步骤约为传统方法的 **三分之一**。上述数字来自发帖者转述，尚待独立核验。
 
----
-
-### 8. 美商务部长被指干预英伟达芯片出口调查
-
-**部分调查线索已移交 FBI。** 据《新共和》转述，[美商务部长被指干预英伟达芯片出口调查](https://newrepublic.com/post/218584/lutnick-intefered-nvidia-probes-deputies-fbi)引述四位匿名知情人称，原有约 **50—60 项**涉英伟达芯片调查在与英伟达高管多次会面后大幅缩减📄。卢特尼克发言人否认干预说法。这是匿名来源报道，干预行为及其动机尚无司法认定。
-
-
-![美商务部长被指干预英伟达芯片出口调查 · 原文配图](https://images.newrepublic.com/d41ccae9fea0709fc6212e65283773322e0c3189.jpeg?auto=format&fit=crop&crop=faces&q=65&w=768&ar=3%3A2&ixlib=react-9.11.0 "美商务部长被指干预英伟达芯片出口调查 · 原文配图")
+![Theta 元模型能力介绍](https://pbs.twimg.com/media/HZBtOytaMAEpGO7?format=jpg&name=orig "Weight Space Labs Theta 元模型能力介绍")
 
 ---
 
-### 9. 匿名者提交 450 万行 Lean 代码，剑指奇点消解证明
+### 5. 海洋科学团队在野外断网条件下用 AI 自建软件
 
-**编译通过，作者身份暂不公开。** 💻 数学家 Bhatt 和 Kollár 在 [匿名者提交 450 万行 Lean 代码，剑指奇点消解证明](https://www.math.ias.edu/~bhatt/resolutions/index.html)披露，一位匿名投稿者授权分享目标为正特征和混合特征下奇点消解的 **Lean** 形式化代码，共 **450 万行**，并附五份由大语言模型阅读代码后生成的说明 PDF。两位数学家声明 PDF 内容不保证正确。编译通过只是复核第一步，形式化陈述是否准确对应原始数学问题仍待验证。
-
----
-
-### 10. 研究者借 Claude 解开苏黎世律所窗板密文
-
-**密文指向奥维德《变形记》。** 博主在[这篇破译记录](https://www.dogatekin.com/blog/zurich-cryptogram/)中描述，他与弟弟手工转录律所窗板上的镜像符号，向 **Claude** 请教解题方法后，用模拟退火和四字母组合频率还原出拉丁文🔍。最终指向几何艺术家 Urs Beat Roth 创作的《Jali》系列及**奥维德《变形记》第一卷**。J、K、W 三个字母未出现在窗板，是按排序规律推导补入的。
-
-
-![研究者借 Claude 解开苏黎世律所窗板密文 · 原文配图](https://www.dogatekin.com/_app/immutable/assets/hoschgasse.DBIrZM4p.png "研究者借 Claude 解开苏黎世律所窗板密文 · 原文配图")
+**现场 AI 编程正在落地。** Nathan 在 fig.blue 记录了 Reef Futures 会议见闻，[海洋科学团队在野外断网条件下用 AI 自建软件](https://fig.blue/posts/they-are-vibecoding-in-the-field/)，处理当天 GoPro 拍摄的影像🐠。同类团队还搭建了珊瑚健康**标注系统**和筹款页面。作者未测量工具采用比例，也未评估长期维护成本，属于会议现场见闻。
 
 ---
 
-## **◎ 行业变化与个人影响**
+### 6. 资深工程师：AI 让新人犯错更快，带教重点已经变了
 
-### Flowith 部署千台 Mac Mini 转售 Claude Code 订阅
-
-**中转模式出现新形态。** 📄 即刻用户 The沐秋 在[这条帖子](https://m.okjike.com/originalPosts/6b16cb546a425a190ca4c5da)中描述，Flowith 自建了约 **1000 台 Mac Mini** 用于 Claude Code 订阅转售，折扣约为五折。这属于社媒观察，Flowith 未发布官方公告，收入、规模和合规状态均未经核实。对独立开发者来说，此类中转模式的稳定性和合规风险值得在选择前自行评估。
-
-![Flowith 部署 Mac Mini 转售截图](https://cdnv2.ruguoapp.com/FoBJjUzazBVQdp3KTWcUBt-6fuu5v3.jpg "Flowith 部署 Mac Mini 转售 Claude Code 订阅")
+**新人成长节奏被 AI 改变。** 一位工程师在 HackerNews 发帖，[十年前曾在 HN 求职，如今负责招聘和指导初级工程师](https://news.ycombinator.com/item?id=50805617)。他观察到 AI 让新人**做得更快**，也让新人更快走向错误方向👨‍🏫。带教重点因此从传授技能转为帮新人判断何时停下来把问题搞清楚。他提示这只是个人经历，可能存在幸存者偏差。
 
 ---
+
+### 7. DeepMind Riachi 拆解 Nano Banana 前沿模型开发方法
+
+**模型开发方法论可参考。** Stanford Online **发布视频访谈**，DeepMind 的 Riachi 以 Nano Banana 系列为例，[DeepMind Riachi 拆解 Nano Banana 前沿模型开发方法](https://www.bestblogs.dev/en/video/f1e56ccfd)🔧。对比**训练检查点**可追查失败是覆盖不足还是后训练问题。固定算力下有效的改进，未必能在更大规模下继续奏效。
+
+
+![DeepMind Riachi 拆解 Nano Banana 前沿模型开发方法 · 原文封面](https://www.bestblogs.dev/en/video/f1e56ccfd/opengraph-image?1f5282cc6c19f66f "DeepMind Riachi 拆解 Nano Banana 前沿模型开发方法 · 原文封面")
+
+---
+
+### 8. 开发者开源工具让 ChatGPT/Gemini 直接控制本地电脑
+
+**本地控制通道打通。** LINUX DO 用户 Quiet_Phoenix 介绍了开源项目 ssesweb/local-mcp，[开发者开源工具让 ChatGPT/Gemini 直接控制本地电脑](https://linux.do/t/topic/3324613)，无需 Tailscale 命令行配置🖥️。支持中、日、英三语及 **Mac 和 Windows** 系统。作者自述冷启动困难，稳定性与安全边界尚待社区验证。
+
+---
+
+### 9. AI 让一人顶替整个产研团队的职业路径出现
+
+**个人算力杠杆正在放大。** 即刻用户 HandsoMeng 在帖中描述实际工作状态，[AI 让一人顶替整个产研团队的职业路径出现](https://m.okjike.com/originalPosts/6b17a2f7f46fc12080b5e126)💼。他将其总结为"**堆算力**替代堆人力"。目标不是持续做外包，而是深度接触赛道后转型顾问或自己创业。商业结果尚未验证，属于个人路径分享。
+
+---
+
+### 10. 用户预告与 Apple AI 团队合作开发新商业系统
+
+**苹果 AI 合作信号出现。** 即刻用户 KOPwu 发帖，[用户预告与 Apple AI 团队合作开发新商业系统](https://m.okjike.com/originalPosts/6b17fb47b95a204afe0394e1)🍎。帖子未披露合作具体形式或时间表，所有内容为**个人表态**，尚无官方信息佐证。可作为苹果生态 AI 开发动向的观察线索。
+
+![Apple AI 合作开发预告](https://cdnv2.ruguoapp.com/Fu1-_ZQNNb5U1DHcs-pq1nHYNszIv3.jpg "Apple AI 合作开发预告")
+
+---
+
 ## **⌘ 开源 TOP 项目**
 
-### magnitudedev/magnitude：跨硬件大模型推理引擎
+### ruvnet/ruflo：多智能体协调框架
 
-用 Rust 编写的开源推理引擎，[magnitudedev/magnitude 把模型负载分散到 GPU、内存和 SSD 三层](https://github.com/magnitudedev/magnitude)，让大参数模型能在普通 Mac 和 PC 上运行🖥️。支持 Apple Silicon、NVIDIA、AMD、Intel 和纯 CPU，今日新增 **1026 Stars**，累计 11767 Stars。显存不足但想本地跑大参数模型的开发者可以优先试试。
+**多智能体编排有了成熟开源方案。** [ruvnet/ruflo 公开了完整框架代码](https://github.com/ruvnet/ruflo)，支持部署多智能体集群、协调自主工作流并构建对话式 AI 系统🤖。内置自适应记忆、向量 RAG 集成，原生支持 Claude Code、Codex、Hermes 等平台。今日新增 **129 颗** Stars，总计 **83402 颗**。需要在同一套框架内管理多个 AI 代理协作的开发者值得一试。
+
+
+![ruvnet/ruflo：多智能体协调框架 · README 展示图](https://raw.githubusercontent.com/ruvnet/ruflo/main/ruflo/assets/ruflo-neon-flicker.gif "ruvnet/ruflo：多智能体协调框架 · README 展示图")
 
 ---
 
-### jackwener/OpenCLI：把任意网站变成 CLI 界面
+### rohitg00/ai-engineering-from-scratch：AI 工程实战学习仓库
 
-[jackwener/OpenCLI 把任意网站转换为命令行界面](https://github.com/jackwener/OpenCLI)，并允许 AI 智能体直接使用用户已登录的浏览器完成操作🤖。今日新增 **124 Stars**，累计 32193 Stars。对需要让 Agent 操作需要登录态网站的开发者来说，这个工具可以减少手动维护会话状态的工作量。
+**系统学习 AI 工程有了开源路线图。** [rohitg00/ai-engineering-from-scratch 整理了从基础到交付的完整学习路径](https://github.com/rohitg00/ai-engineering-from-scratch)，以 Python 为主，目标是帮助学习者不仅理解原理，还能真正构建并交付 AI 系统📚。今日新增 **219 颗** Stars，总计 **82385 颗**。适合想系统补齐 AI 工程实践能力的开发者。
 
 ---
 ## **◉ 社媒精选**
 
-### MFlashKV 已适配华为昇腾，国产全链路跑通
+### Devin CEO：AI 时代稀缺性已从劳动力转向资本端
 
-**KV Cache 成本降了 160 倍。** 📊 歸藏在推文中详细拆解了 MiniMax MFlashKV 的原理：[KV Cache 从 HBM 移至 SSD，推理速度不变](https://x.com/op7418/status/2129974520618561947)，全国产硬件方案可降低 **99.4%** 成本。已适配华为昇腾 950DT 和国产 SSD，意味着国内企业无需依赖进口存储芯片即可部署。
+**生产力可见性是当前最大障碍。** 向阳乔木整理了 Devin CEO Scott Wu 的播客核心观点，[推文记录了三个关键判断](https://x.com/vista8/status/2130334425061982231)：AI 让劳动力供给大幅增加，稀缺性因此转移到资本端💡。Devin 500 名员工中有 **140 人**曾创业，公司通过收购引入具有创始人气质的人才。CFO 们普遍反映无法追踪 AI 带来的生产力，正在推动企业 AI 落地的从业者需要先解决度量问题。
 
-![MFlashKV KV Cache 成本对比](https://pbs.twimg.com/media/HY8wchBagAAjgJe?format=jpg&name=orig "MFlashKV KV Cache 成本对比")
-
----
-
-### Claude Code 自动起草反馈会消耗用户额度
-
-**功能从 v2.1.238 起默认启用。** 用户 @game00dev 发帖称 Claude Code 未经明确指令就起草了给 Anthropic 的反馈。按 [Anthropic 工具文档关于 SendFeedback 的说明](https://code.claude.com/docs/en/tools-reference#sendfeedback-tool-behavior)，工具在反复失败或任务无法完成时会自动触发起草，报告在用户选择发送前保存本机，可编辑或丢弃🔒。文档未量化单次起草消耗的 token 数量。重度使用 Claude Code 的开发者可以查看工具文档确认是否关闭自动起草。
+![Devin CEO Scott Wu 播客核心观点](https://pbs.twimg.com/media/HZB2kqIbIAEkM3L.jpg "Devin CEO Scott Wu 播客核心观点")
 
 ## **😄 AI趣闻**
 
-### 帮你写投诉信，用的是你的钱
+### 付费模型绕了一大圈，免费的三句话解决了
 
-有人用着 **Claude Code**，发现它没被要求就开始**起草反馈报告**，打算发给 Anthropic，烧的还是用户自己的 [token 额度](https://twitter.com/game00dev/status/2129709935953076495)📄。按官方文档，从 v2.1.238 起，工具反复失败或用户指出错误时，它就可能自顾自写起来，报告先存在本机，可编辑可丢弃。客服回信都替你拟好了，就是邮费从你工资里扣。
+有人让 **GPT-6.2** 帮忙配 podman 容器，聊了半天，模型建议[把 Node 版本写死、手动塞脚本、用 tmux 跑服务](https://www.v2ex.com/t/1262863#reply3)——podman 还是它自己推荐的🧩。换成不要钱的 **Hydrogen**，问题很快就解决了。花钱请的那位，倒像是在认真帮倒忙。
+
+![付费模型绕了一大圈，免费的三句话解决了 · 原文配图](https://i.imgur.com/7I0dK0v.png "付费模型绕了一大圈，免费的三句话解决了 · 原文配图")
 
 ## **❓ 相关问题**
 
-### Claude 用来接进自己的工具，手上的账号能先试吗？
+### Codex 用来写代码，手上的账号能先试吗？
 
-**先用原账号试一个小任务。** 想知道从哪开始，参考[当天的使用案例](https://m.okjike.com/originalPosts/6b16cb546a425a190ca4c5da)；能否用，要看自己的账号界面。要用 API 接入，可对照[爱窝啦·AI账号店的 Claude/Gemini/Codex 三合一](https://www.aivora.cn/products/claude-gemini-codex-relay-credit-packages)的模型列表；中转不是官网会员。
+**先用原账号试一个小任务。** 想知道从哪开始，参考[当天的使用案例](https://github.com/ruvnet/ruflo)；能否用，要看自己的账号界面。原账号能用、会员快到期，再看[爱窝啦·AI账号店的 ChatGPT Pro 100刀档 充值续费（月卡）](https://www.aivora.cn/products/xu-fei-chong-zhi-yue-ka-dao)的续费说明。
