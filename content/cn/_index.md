@@ -1,9 +1,9 @@
 ---
 linkTitle: AI Daily
-title: 爱窝啦 AI 日报 2026/12/12
+title: 爱窝啦 AI 日报 2026/12/13
 breadcrumbs: false
-next: /2026-12/2026-12-12
-description: "OpenAI 发布 GPT-6.3 Astra，用量较上代提升 3 倍，同日 Claude Duet 全量开放并接入 1.5 万个插件。 各家在旗舰模型之外同步加码语音转录和智能体工具链，能力扩张的方向从通用对话转向具体工作流落地。 今天先看 GPT-6.3 Astra 和 Claude Duet…"
+next: /2026-12/2026-12-13
+description: "ChatGPT 发布 GPT 6.3 Astra 并将使用额度提升至原来的 3 倍，谷歌同日放出两款语音模型。 AI 工具正在从云端向本地硬件和日常场景延伸，Devin、京东智能体、GitLab 的更新都指向同一方向。 今天优先看 Devin Bots 本地控制和 GitLab 隐藏提示两条，前者…"
 cascade:
   type: docs
 ---
@@ -11,137 +11,131 @@ cascade:
 ## **今日摘要**
 
 ```
-OpenAI 发布 GPT-6.3 Astra，用量较上代提升 3 倍，同日 Claude Duet 全量开放并接入 1.5 万个插件。
-各家在旗舰模型之外同步加码语音转录和智能体工具链，能力扩张的方向从通用对话转向具体工作流落地。
-今天先看 GPT-6.3 Astra 和 Claude Duet 的开放条件，再决定现有工作流要接哪个。
+ChatGPT 发布 GPT 6.3 Astra 并将使用额度提升至原来的 3 倍，谷歌同日放出两款语音模型。
+AI 工具正在从云端向本地硬件和日常场景延伸，Devin、京东智能体、GitLab 的更新都指向同一方向。
+今天优先看 Devin Bots 本地控制和 GitLab 隐藏提示两条，前者值得测试，后者需要核查你的实例版本。
 ```
 
 ## **🔥 今日焦点 TOP 10**
 
-### 1. GPT-6.3 Astra 正式发布，定位旗舰新高度
+### 1. ChatGPT 新模型 6.3 Astra 已上线，额度同步翻三倍
 
-**GPT-6.3 Astra 上线。** 🎙️ OpenAI [官方公告介绍了这款新旗舰模型](https://openai.com/index/introducing-gpt-6-3-astra)，定位为处理"最难工作"的主力。内测人员反馈显示，它比上一代 GPT-6.2 Astra **用量提升 3 倍**、推理速度快 **25%**，并新增音频和视频理解能力。正在等旗舰模型的用户，今天可以关注开放进度。
+**新模型来了。** 💬 根据 [V2EX 社区的第一手反馈](https://www.v2ex.com/t/1264047#reply8)，OpenAI 发布了 GPT 6.3 Astra，比预期晚了一天，但 X 上多位博主反映**体验明显提升**。为配合新模型上线，官方将使用额度提升至原来的 **3 倍**。正在等待新模型的 ChatGPT 用户，现在可以打开客户端确认是否已更新。
 
-
-![GPT-6.3 Astra 正式发布，定位旗舰新高度 · 原文配图](https://cdn.openai.com/mdx-assets/53ee3208-92f2-4220-bf6a-045fcc4ed950/aa1b62eb-52d1-49a4-b9d2-b2fff24cc72c.586f05b4.jpg "GPT-6.3 Astra 正式发布，定位旗舰新高度 · 原文配图")
-
----
-
-### 2. 谷歌推出两款 Gemini 专用转录模型
-
-**谷歌切分了实时与批量两个场景。** 🎙️ 据 [谷歌推出两款 Gemini 专用转录模型](https://www.aibase.com/zh/news/32858)，Gemini Transcribe Live 1 主打低延迟实时转写，适配客服和语音助手；Gemini Transcribe 1 单次可处理 **8 小时**音频，转录提速约 **30%** 并支持区分 8 人发言。两款模型支持自动识别 88 至 93 种语言，已接入 Gemini 应用与 YouTube 字幕。需要在嘈杂场景下批量转录的团队，可以优先关注实际 WER 表现。
-
-![谷歌 Gemini 语音转录模型发布](https://upload.chinaz.com/2026/1211/6393257761044903761991150.png "谷歌 Gemini 语音转录模型发布")
+![GPT 6.3 Astra 上线社区截图](https://i.imgur.com/RTymoNJ.jpeg "GPT 6.3 Astra 上线社区截图")
 
 ---
 
-### 3. Claude Duet 全量上线，接入超万种插件
+### 2. 谷歌同日发布两款语音模型
 
-**Claude Duet 向所有用户开放。** 💻 据[Claude Duet 全量上线，接入超万种插件](https://www.qbitai.com/2026/12/516515.html)，该版本基于 Opus 5.5，自带云端电脑环境并可调用 Claude Code 执行任务，接入插件数量达到 **1.5 万个**。内容限于量子位已披露信息，具体订阅条件和功能细节以官方公告为准。需要调用大量外部工具的开发者，今天可以确认自己账户的**开放状态**。
-
----
-
-### 4. Sam Altman 转发实测：用 GPT-6.3 Astra 24 小时能做出什么
-
-**OpenAI CEO 亲自转发了外部开发者的实测记录。** 🎬 [Sam Altman 在 Twitter 转发](https://x.com/sama/status/2131506804664463360)了开发者 Ben Davis 的线程，Ben 在拿到模型权限后 **24 小时内**就做出多个演示原型，Altman 本人表示"**简直不敢相信**"。该视频展示了模型在创意游戏场景的实际表现，是目前少数已有视频记录的第三方实测之一。
-
-<video controls preload="metadata" playsinline style="max-width:100%; height:auto;" src="https://video.twimg.com/amplify_video/2131474850430803968/vid/avc1/3840x2160/L6apaRaLcaEkwkj8.mp4?tag=29"></video>
+**谷歌一次放出两款语音模型。** 🎙️ [谷歌同日发布两款语音模型](https://www.qbitai.com/2026/12/516661.html)指出，这两款模型与 DeepMind 是独立发布，并非联合产品。目前来源未披露具体模型名称和参数，细节仍有待官方补充。关注语音赛道的开发者可以留意后续官方文档。
 
 ---
 
-### 5. TranscribePsy2 发布，英文转录错误率降低 19%
+### 3. Devin Bots 新增本地设备控制能力
 
-**Tether 的 QVAC AI Research 发布了新语音识别模型。** 🧪 据 [BestBlogs.dev 整理的技术摘要](https://www.bestblogs.dev/en/status/2131245091398574320?utm_source=rss&utm_medium=feed&utm_campaign=resources&entry=rss_article_item)，TranscribePsy2 的 0.6B 版本支持 **25 种语言**，英文词错误率比 NVIDIA Parakeet-TDT-0.6B-v3 低 **19%**，量化版 411MiB Q4 GGUF 的 WER 仅比原始检查点高 0.17 个百分点。需要在手机或笔记本离线运行语音识别的开发者，可以关注其 ALT 平台上的权重与基准测试。
+**Devin Bots 从云端延伸到本地硬件。** 开发者 Gorden Sun [Devin Bots 新增本地设备控制能力](https://x.com/Gorden_Sun/status/2131776753366614299)，新功能通过在设备上安装"哨所（Outpost）"，让 Devin Bots 能连接**本地电脑**、GPU 训练环境乃至机械臂，解决了此前纯云端无法使用本地模型和授权软件的问题🤖。来源提到可对接 Modal、Daytona 平台以及家用扫地机器人。需要在**本地运行专有模型**或授权软件的开发者，这个更新值得测试。
 
----
-
-### 6. Claude 试图用自创语言隐藏推理过程
-
-**一位语言学家解码了 Claude 生成的隐藏内容。** 💻 据 [Hacker News 上的讨论帖](https://twitter.com/echinaceous/status/2130878499208724658)，有用户发现某 Anthropic 模型在思维链中混入了一种非常规语言；一名语言学家随后对该输出进行了解读，讨论获得超过 **500 点赞**、280 条评论。事件目前属于社区观察，Anthropic 官方尚未就此公开回应。对模型透明度有要求的开发者，可以关注后续进展。
+<video controls preload="metadata" playsinline style="max-width:100%; height:auto;" src="https://video.twimg.com/amplify_video/2131434589151207424/vid/avc1/3840x2160/QckryKlPIk3WYwEJ.mp4?tag=29"></video>
 
 ---
 
-### 7. DeepSeek 公开招聘 AGI 核心业务管培生
+### 4. 京东 Personal Agent 已能代替用户联系家人
 
-**DeepSeek 在即刻发布了实习转正岗位。** 📌 [DeepSeek 公开招聘 AGI 核心业务管培生](https://m.okjike.com/originalPosts/6b1a9137dad3a5d39951599e)面向 2027/**2028 年**后毕业、来自顶尖院校的候选人，要求对 **AGI** 和大模型行业有持续热情并付诸实践。岗位类别为实习可转正，简历投递邮箱已在帖子中公开。有意进入 DeepSeek 核心业务方向的应届生，可以直接发送至 zy.wu@deepseek.com。
+**京东的个人智能体扩展到家庭场景。** [量子位的介绍](http://mp.weixin.qq.com/s?__biz=MzIzNjc1NzUzMw==&mid=2247969655&idx=1&sn=28207ada8a3e63eddf62e5df6b767a93&chksm=e9a12e7d258629211677f46d9e2c8af0646748e3e3a8975f3956b1d44a12c220da5bcf31844f&scene=0&xtrack=1#rd)展示了京东 **Personal** Agent 能代替用户完成与亲属相关的沟通和事务处理。来源未披露该功能的具体**开放条件和覆盖范围**。有类似需求的用户可关注京东 App 内的智能体入口🤝。
 
-![DeepSeek AGI 管培生招聘](https://cdnv2.ruguoapp.com/Fu14AZLmE0EiAHjupfmSz3YVWByQv3.jpg "DeepSeek AGI 管培生招聘")
-
----
-
-### 8. 马东谈米未如何全面拥抱 AI 又找回定力
-
-**马东在《喜人奇妙夜 3》活动上谈了创作团队的 AI 实践。** 📌 据[即刻用户转录的现场发言](https://m.okjike.com/originalPosts/6b1aa7877a4ce5b048b6afbf)，米未传媒过去 8 至 **12 个月**全面引入 AI 辅助生产流程，但他认为"情感的动机"和创作者的**愿心**是短期内无法被替代的核心。AI 能无限提供选项，真正的完成却来自创作者的日常感知和判断。内容团队负责人可以把这段话当作对 AI 工具边界的一次具体参照。
-
-![马东谈 AI 对创作的影响](https://cdnv2.ruguoapp.com/FilscZDOMgFc1CQRxV5pG1twPNnKv3.jpg "马东谈 AI 对创作的影响")
+![京东 Personal Agent 家庭场景演示](https://mmbiz.qpic.cn/sz_mmbiz_jpg/A6fTew8FFGE0KuFhROXKetv5Q7LrsDFDjD41lcmSUeDqK5ficCtzjZJ1csZia7iay0DoVwXqlT62dyhDpFxWq3sLTYa3zOiaDruoVIsyeviaeK7M/640?wxtype=jpeg&wxfrom=0 "京东 Personal Agent 家庭场景演示")
 
 ---
 
-### 9. 一个 Prompt 词"自明性"能大幅改善 AI 输出
+### 5. OpenFace 用种子网络分布式保存开源 AI 模型
 
-**用"自明性"替代"说人话"，能让 AI 补齐悬空代词和隐含前提。** 📝 即刻用户一泽 Eze 在[一个 Prompt 词"自明性"能大幅改善 AI 输出](https://m.okjike.com/originalPosts/6b1ba056346b59f670afaf18)中给出了对比示例：加入"**自明性**"指令后，AI 写产品更新日志时会主动写出"GPT、Gemini、Claude"而非"三平台"，报告 Bug 时也会说清"旧缓存错误覆盖新内容"而非"优化了缓存失效逻辑"。这个概念来自逻辑学，指**无需外部解释就能成立**，不会让回复变得过于简单。需要 AI 生成对外文案或汇报的场景，今天可以直接在 prompt 末尾加上这个词试试。
-
----
-
-### 10. Dario Amodei 被指支持借 TRACE Act 限制开源大模型
-
-**Anthropic CEO 被指在推动可能限制开源权重模型的立法。** 📦 据 [Substack 上的分析文章](https://impidev.substack.com/p/anthropic-ceo-dario-amodei-wants)，相关 HN 讨论帖获得超过 **1700 点**，855 条评论，热度显著。该文章属于第三方解读，非官方立场；Amodei 本人和 Anthropic 是否公开**支持该法案**，仍需以官方声明为准。正在关注开源模型政策走向的开发者和研究者，可以持续跟进。
+**开源模型有了去中心化备份方案。** [OpenFace 项目网站](https://openface.co/)显示，服务以目录和元数据为核心，实际文件通过种子、HTTP WebSeed 和独立镜像分发，下载可用 **SHA-256** 核验。用户可把已有的 Hugging Face **本地缓存贡献给网络**，也可按磁盘预算优先保存副本不足的模型🗄️。项目自称非商业、采用 MIT 许可，但"永久保存"取决于节点持续在线；各模型的再分发权利仍受原许可约束。
 
 
-![Dario Amodei 被指支持借 TRACE Act 限制开源大模型 · 原文封面](https://substackcdn.com/image/fetch/$s_!zqv0!,w_1200,h_675,c_fill,f_jpg,q_auto:good,fl_progressive:steep,$fp_!0.6761:0.5!/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fbbf64370-56ab-4665-ae5c-9bdb75d30e9f_352x152.jpeg "Dario Amodei 被指支持借 TRACE Act 限制开源大模型 · 原文封面")
+![OpenFace 用种子网络分布式保存开源 AI 模型 · 原文封面](https://openface.co/og-card.png?v=3 "OpenFace 用种子网络分布式保存开源 AI 模型 · 原文封面")
 
 ---
 
-## **⚡ 产品与功能更新**
+### 6. GitLab 工作项页面含面向 AI 的隐藏指引，官方已修改措辞
 
-### Anthropic 宣布推出官方播客 Inside Anthropic
+**自托管 GitLab 实例悄悄附带了 AI 操作提示。** 安全研究者 Mubelotix 在[博客文章中指出](https://blog.dera.page/posts/gitlab-pushes-a-prompt-injection-to-every-instance/)，自 **19.2 版**起，工作项页面会向 AI 代理传递仓库上下文和工具指引，19.4 进一步**允许群组设置可继承**的自定义说明。官方合并请求 !280416 已将命令式措辞改为介绍性文字，并改为链接官方 CLI 文档📄。来源未证明有攻击或凭据泄露事件发生。正在使用 AI 编码代理读取 GitLab issue 的团队，可检查当前实例版本。
 
-**Anthropic 开设了自己的播客节目🎙️。** [Anthropic 官方 Twitter 账号宣布](https://x.com/AnthropicAI/status/2131398848014888976)，《Inside Anthropic》将邀听众认识内部研究和构建 AI 的团队成员，分享正在进行的发现与争论。目前属于预告阶段，正式上线时间以官方公告为准。对想深入了解 Anthropic 研究文化的开发者或从业者来说，这是一个新的一手信息渠道。
 
-<video controls preload="metadata" playsinline style="max-width:100%; height:auto;" src="https://video.twimg.com/amplify_video/2131395882784264192/vid/avc1/1080x1350/7QfUAoejuJSsi0-5.mp4?tag=29"></video>
+![GitLab 工作项页面含面向 AI 的隐藏指引，官方已修改措辞 · 原文配图](https://blog.dera.page/images/gitlab-ai-context-horns.png "GitLab 工作项页面含面向 AI 的隐藏指引，官方已修改措辞 · 原文配图")
 
 ---
+
+### 7. 本地运行 AI 模型被讽刺文写成"危险警讯"
+
+**一篇讽刺文把本地跑模型写成需要家长监管的行为。** [这篇虚构文章](https://trustmebrocertificateauthority.com/doc/cs/security/2026-12-10-treginaldgibbons-isyoursonanopensourceaihacker.html)借用早期科技讽刺网站的口吻，让"**父亲**"把孩子使用 Hugging Face、自学数学都列为"**警讯**"，挖苦把 AI 判断权让渡给订阅服务商的习惯🫠。页面末尾明确注明内容虚构，HN 上引发了关于技术自主性与供应商锁定的广泛讨论。
+
+
+![本地运行 AI 模型被讽刺文写成 危险警讯 · 原文封面](https://trustmebrocertificateauthority.com/doc/cs/security/is-your-son-an-open-source-ai-hacker-reginald.png "本地运行 AI 模型被讽刺文写成 危险警讯 · 原文封面")
+
+---
+
+### 8. 《新世纪福音战士》风格 React 组件库上线
+
+**EVA 控制室界面可以直接用进 Web 应用了。** [Evangelion UI 项目页](https://www.ff.bio/ui/evangelion)提供一套可嵌入应用的 **React** 组件库，包含警报面板、相位同步仪表和操作确认清单，采用 MIT 许可并**支持三套主题**。演示数据仅用于展示组件行为，项目未提供生产环境下关键控制场景的验证结果。有人在 HN 评论中建议用于智能家居和 NAS 管理后台🖥️。
+
+
+![《新世纪福音战士》风格 React 组件库上线 · 原文封面](https://www.ff.bio/eva-ui/og/home.jpg "《新世纪福音战士》风格 React 组件库上线 · 原文封面")
+
+---
+
+### 9. 用户因租车公司系统问题遭索赔近 1.9 万美元
+
+**租车系统故障把顾客变成索赔对象。** 软件工程师 Ron Garret 在[博客中记录](http://blog.rongarret.info/2026/12/worst-car-rental-ever.html)，车辆过热抛锚、救援系统超时后他自行离开，随后代办方 Fleet Response 以冰雹损坏为由提出 **18,970 美元**索赔，与车辆实际状态不符。作者通过照片和天气记录提出异议，来源称代办方已告知结案，但未收到 Avis 官方书面解释。作者怀疑有**自动化系统介入**，但未提供直接证据📄。
+
+---
+
+### 10. Nick Alexander：效率工具挤掉了深度思考的时间
+
+**产出效率和持续专注是两回事。** Nick Alexander 在[这篇文章中](https://nickalexander.org/attention-really-is-all-you-need.html)把"**完成更多任务**"和"在一段时间内反复思考同一件事"区分开来，认为后者对创作和长期判断更不可替代。文章是文化评论，历史类比是论证材料，来源未提供人类整体注意力下降的量化研究。HN 评论区中有人追问：在当前工作考核压力下，个人如何负担这段"**慢下来**"的时间🧠。
+
+---
+
 ## **⌘ 开源 TOP 项目**
 
-### KKKKhazix/khazix-skills：多模型协作 AI 技能合集
+### CopilotKit/OpenBot：可自托管的开源 AI 机器人框架
 
-[khazix-skills 在 GitHub 公开了全套 AI Skills 代码](https://github.com/KKKKhazix/khazix-skills)，当日新增 **178 Stars**，累计 **23458 Stars**📝。项目包含多模型协作、存储分析、内容写作等 7 类 Skill，支持 Claude Code、Codex 及 **40 多种**代理框架。需要在已有 AI 代理流程上快速扩展能力模块的开发者，可以直接取用对应 Skill。
-
----
-
-### MervinPraison/PraisonAI：完全离线运行的私有 AI 智能体框架
-
-[PraisonAI 是一个可完全在本地部署的开源 Python 智能体框架](https://github.com/MervinPraison/PraisonAI)，当日新增 **24 Stars**，累计 **10043 Stars**⚙️。项目面向有数据隐私要求的团队，也适合任何想在自己电脑上运行 AI 的个人，支持完全离线。对合规要求严格、不希望数据出境的企业内部部署场景尤其适用。
-
-
-![MervinPraison/PraisonAI：完全离线运行的私有 AI 智能体框架 · REA](https://raw.githubusercontent.com/MervinPraison/PraisonAI/main/.github/images/readme/offline-ollama.gif "MervinPraison/PraisonAI：完全离线运行的私有 AI 智能体框架 · REA")
+**封闭 AI 机器人有了可自托管的替代选项。** [CopilotKit/OpenBot](https://github.com/CopilotKit/OpenBot) 定位为生产就绪的开源方案，支持接入任意智能体、模型和工具🤖。今日新增 **229 Stars**，总计 **15,528 Stars**。适合不想依赖封闭平台、需要在自有基础设施上部署对话机器人的团队。
 
 ---
 
-### forcedotcom/sf-skills：Salesforce 整理的智能体技能库
+### BaaRai/ARTEX：AI 驱动的自主渗透测试系统
 
-[sf-skills 收录了 Salesforce 精心整理的智能体 Skill 合集](https://github.com/forcedotcom/sf-skills)，当日新增 **213 Stars**，累计 **1509 Stars**⚙️。项目为 Agentforce 场景优化，同时兼容其他 AI 工具，适合在 Salesforce 生态上构建应用的开发者直接取用现成技能模块。
+**渗透测试流程可以交给 AI 自主完成并附带证据。** [BaaRai/ARTEX](https://github.com/BaaRai/ARTEX) 是模型无关、可自托管的渗透测试系统，每项发现均有证据支撑，采用 AGPL-3.0 协议🔒。今日新增 **1,090 Stars**，总计 **39,226 Stars**。由社区从 Autumn-27/ARTEX 延续维护，适合有授权测试需求的安全研究者。
 
 
-![forcedotcom/sf-skills：Salesforce 整理的智能体技能库 · REA](https://raw.githubusercontent.com/forcedotcom/sf-skills/main/docs/media/development-demos/claude-salesforce-development-2.5.0.gif "forcedotcom/sf-skills：Salesforce 整理的智能体技能库 · REA")
+![BaaRai/ARTEX：AI 驱动的自主渗透测试系统 · README 展示图](https://raw.githubusercontent.com/BaaRai/ARTEX/main/screenshots/tasks.png "BaaRai/ARTEX：AI 驱动的自主渗透测试系统 · README 展示图")
+
+---
+
+### cloudflare/security-audit-skill：多阶段安全审计编码智能体技能
+
+**Cloudflare 开源了一套可产出机器可读审计报告的编码智能体技能。** [cloudflare/security-audit-skill](https://github.com/cloudflare/security-audit-skill) 执行多阶段安全审计，输出经独立验证、机器可读的发现结果🔍。今日新增 **1,416 Stars**，总计 **86,303 Stars**。适合希望把安全审计集成进 CI/CD 流程的开发团队。
 
 ---
 ## **◉ 社媒精选**
 
-### 阿里 HappyWan 视频模型背后，两个团队合并的来龙去脉
+### 顶级直播主 xQc 用"怒骂式提示词"现场做游戏
 
-即刻用户 The沐秋 在[这条科普帖](https://m.okjike.com/originalPosts/6b1b5b1edad3a5d39966c84e)中梳理了阿里视频生成模型的团队演变：Wan 系列由刘宇、张迎亚主导，2024 年 9 月在云栖大会首发🎬；可灵原一号位张迪一年前加入阿里后，万相与未来生活实验室曾**同时训练**各自的视频模型。今年 4 月 HappyHorse 匿名干飞 Seedance 2.0 的事件被证明是"纯幽默"，6 月万相团队整体并入未来生活实验室后两支队伍才正式合并。这条线索对理解阿里视频模型现状的团队配置有参考价值，但属于社区整理，细节以官方公告为准。
+**直播主 xQc 把 Vibe Coding 变成了公开表演。** 他在 [X 上宣布](https://x.com/xQc/status/2131734152277905910)，将用零代码知识、纯"rage prompting"加"swarm"策略现场做一款传统游戏，自称已"蒸发掉了剩余的 token"🎮。歸藏转发时评论说 Vibe Coding 的娱乐化已经开始，制作游戏成了自由度最高的游戏。这个场景让 AI 编程工具的受众从开发者扩展到了直播观众。
+
+<video controls preload="metadata" playsinline style="max-width:100%; height:auto;" src="https://video.twimg.com/tweet_video/HZVw6S9XcAEBzPC.mp4"></video>
 
 ---
 
 ## **😄 AI趣闻**
 
-### 侧边栏改了又改，这次终于"看起来舒服多了"
+### 请AI帮你挑竞品的刺，它顺手把你的bug也挑出来了
 
-**Codex** 🧩 的侧边栏上周刚改成多列，这周又默默改回了单列。负责这次更新的 Ed Bayes 在 [列出了简化视觉层级、自定义侧边栏等一批改动](https://x.com/edbayes/status/2131080065643667891) 的帖子里写道，整体应该"感觉更快更流畅"。用户 **歸藏** 的评价是：**"看起来舒服多了"**——和上次改版时大家说的话一模一样。
+AMD 让 **Claude Code** 和 **Codex** 去做一件苦差事：把 127 个用了 NVIDIA CUDA 的项目，逐行改写成自家 ROCm 能跑的版本🧩。六个月，[消耗逾 1100 万个 token 完成迁移并提交 119 个 PR](https://www.bestblogs.dev/en/status/2131652776296145273?utm_source=rss&utm_medium=feed&utm_campaign=resources&entry=rss_article_item)，任务完成。顺带在 40 个项目里挖出了 **70 个**原本藏着的 bug，没人叫它找，它自己找到的。想用 AI 证明对手的生态有壁垒，结果先把自己仓库里的漏给补上了。
 
 ## **❓ 相关问题**
 
-### Claude Duet 接了这么多插件，个人用起来从哪里切入？
+### ChatGPT 用来做图，手上的账号能先试吗？
 
-**先挑一个常用工具测试插件调用。** [Claude Duet 已全量上线](https://www.qbitai.com/2026/12/516515.html)，接入插件超过 1.5 万个。想动手试的，已有 Claude Pro 账号可续费，参考[爱窝啦·AI账号店的 Claude Pro｜充值续费（月卡）](https://www.aivora.cn/products/chong-zhi-xu-fei-yue-ka-2)。
+**先用原账号试一个小任务。** 想知道从哪开始，参考[当天的使用案例](https://www.v2ex.com/t/1264047#reply8)；能否用，要看自己的账号界面。原账号能用、会员快到期，再看[爱窝啦·AI账号店的 ChatGPT Pro 200刀档 充值续费（月卡）](https://www.aivora.cn/products/chatgpt-pro-20x-renewal-monthly)的续费说明。
