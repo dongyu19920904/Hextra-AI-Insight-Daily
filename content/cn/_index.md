@@ -1,9 +1,9 @@
 ---
 linkTitle: AI Daily
-title: 爱窝啦 AI 日报 2026/12/13
+title: 爱窝啦 AI 日报 2026/12/14
 breadcrumbs: false
-next: /2026-12/2026-12-13
-description: "ChatGPT 发布 GPT 6.3 Astra 并将使用额度提升至原来的 3 倍，谷歌同日放出两款语音模型。 AI 工具正在从云端向本地硬件和日常场景延伸，Devin、京东智能体、GitLab 的更新都指向同一方向。 今天优先看 Devin Bots 本地控制和 GitLab 隐藏提示两条，前者…"
+next: /2026-12/2026-12-14
+description: "MIT 数学家复核了 OpenAI 的黎曼猜想相关代码，形式化检查有明确边界。 GPT-6.3 Astra 与 Fable 5.2 跑同一组测试，得分差一分，单任务成本差四倍多。 从九小时的西湖动画到能直接玩的小游戏，今天看三个字：怎么验。"
 cascade:
   type: docs
 ---
@@ -11,131 +11,111 @@ cascade:
 ## **今日摘要**
 
 ```
-ChatGPT 发布 GPT 6.3 Astra 并将使用额度提升至原来的 3 倍，谷歌同日放出两款语音模型。
-AI 工具正在从云端向本地硬件和日常场景延伸，Devin、京东智能体、GitLab 的更新都指向同一方向。
-今天优先看 Devin Bots 本地控制和 GitLab 隐藏提示两条，前者值得测试，后者需要核查你的实例版本。
+MIT 数学家复核了 OpenAI 的黎曼猜想相关代码，形式化检查有明确边界。
+GPT-6.3 Astra 与 Fable 5.2 跑同一组测试，得分差一分，单任务成本差四倍多。
+从九小时的西湖动画到能直接玩的小游戏，今天看三个字：怎么验。
 ```
 
 ## **🔥 今日焦点 TOP 10**
 
-### 1. ChatGPT 新模型 6.3 Astra 已上线，额度同步翻三倍
+### 1. MIT 数学家复核 OpenAI 的黎曼猜想相关代码
 
-**新模型来了。** 💬 根据 [V2EX 社区的第一手反馈](https://www.v2ex.com/t/1264047#reply8)，OpenAI 发布了 GPT 6.3 Astra，比预期晚了一天，但 X 上多位博主反映**体验明显提升**。为配合新模型上线，官方将使用额度提升至原来的 **3 倍**。正在等待新模型的 ChatGPT 用户，现在可以打开客户端确认是否已更新。
+**近 20 万行 Lean 代码，怎么确认它证对了题？** 📐 MIT 数学家 Andrew Sutherland [在断网沙箱里重建了证明](https://math.mit.edu/~drew/erh/)，又用两套工具重放。涉及黎曼猜想等命题的 **1,081 个模块**通过了相应检查。还有一步不能省：核对写进程序的数学命题，是否完整对应论文里的说法。
 
-![GPT 6.3 Astra 上线社区截图](https://i.imgur.com/RTymoNJ.jpeg "GPT 6.3 Astra 上线社区截图")
+### 2. GPT-6.3 Astra 和 Fable 5.2 差一分，成本差多少
 
----
+**同一张榜，分数挨得近，账单隔得远。** 📊 在 Artificial Analysis 的智能指数里，最高推理档的 Astra 拿到 **64 分**，Fable 5.2 为 65 分。[每项测试的平均成本](https://artificialanalysis.ai/articles/gpt-6-3-astra-new-number-two-intelligence)分别为 **6.13 美元和 26.54 美元**。这是这套测试的用量结果，不能当成日常问一句的价格。
 
-### 2. 谷歌同日发布两款语音模型
+### 3. 筛查 8.6 万张论文图片，哪些重复值得追查
 
-**谷歌一次放出两款语音模型。** 🎙️ [谷歌同日发布两款语音模型](https://www.qbitai.com/2026/12/516661.html)指出，这两款模型与 DeepMind 是独立发布，并非联合产品。目前来源未披露具体模型名称和参数，细节仍有待官方补充。关注语音赛道的开发者可以留意后续官方文档。
+**找到相似图，只是核查的起点。** 🔍 Casey Handmer [对照论文图片和原始图注](https://science.caseyhandmer.com/alzheimers/)，在 **17 个研究团队**的论文中发现值得复查的图像复用。他说模型用量花费不到 **100 美元**，另有桌面 GPU 跑了数天。综述转载、更正也会命中，单靠图片相似不能认定学术不端。
 
----
+![Casey Handmer 的论文图像比对示例](https://science.caseyhandmer.com/alzheimers/media/c9d02a8a-6ac9.png "Casey Handmer 的论文图像比对示例")
 
-### 3. Devin Bots 新增本地设备控制能力
+### 4. 一句「通过测试前别停」，西湖断桥跑了九小时
 
-**Devin Bots 从云端延伸到本地硬件。** 开发者 Gorden Sun [Devin Bots 新增本地设备控制能力](https://x.com/Gorden_Sun/status/2131776753366614299)，新功能通过在设备上安装"哨所（Outpost）"，让 Devin Bots 能连接**本地电脑**、GPU 训练环境乃至机械臂，解决了此前纯云端无法使用本地模型和授权软件的问题🤖。来源提到可对接 Modal、Daytona 平台以及家用扫地机器人。需要在**本地运行专有模型**或授权软件的开发者，这个更新值得测试。
+**最费额度的，可能是提示词的最后一句。** ⏱️ 一位创作者[用 Astra 做断桥残雪](https://m.okjike.com/originalPosts/6b1e03f2dad3a5d399afc79f)，拿到 Blender 工程和 **4K 成片**。因为要求通过子任务测试才停，睡醒时任务还在跑，前后用了 **9 小时**。下次不妨加一句：先交低清样片，等我确认再渲染。
 
-<video controls preload="metadata" playsinline style="max-width:100%; height:auto;" src="https://video.twimg.com/amplify_video/2131434589151207424/vid/avc1/3840x2160/QckryKlPIk3WYwEJ.mp4?tag=29"></video>
+<video controls preload="metadata" playsinline style="max-width:100%; height:auto;" src="https://videocdnv2.ruguoapp.com/lr1AqhKf51BWiL1fYv_z04gl90l9.mp4?sign=f8d7b1e938f865d9ae4f7b88cbc182fc&t=6b1f29de"></video>
 
----
+### 5. AmphionLive 把「说到一半能插话」做进语音对话
 
-### 4. 京东 Personal Agent 已能代替用户联系家人
+**试语音助手，可以先打断它。** 🎙️ 据 Gorden Sun [整理的实时对话演示与模型信息](https://x.com/Gorden_Sun/status/2132103513954308552)，AmphionLive 支持边说边听，有 **0.6B 到 9B** 四种尺寸。一个简单的试法：让助手读一段安排，半路把周三改成周五，看它能否停下并接住新要求。
 
-**京东的个人智能体扩展到家庭场景。** [量子位的介绍](http://mp.weixin.qq.com/s?__biz=MzIzNjc1NzUzMw==&mid=2247969655&idx=1&sn=28207ada8a3e63eddf62e5df6b767a93&chksm=e9a12e7d258629211677f46d9e2c8af0646748e3e3a8975f3956b1d44a12c220da5bcf31844f&scene=0&xtrack=1#rd)展示了京东 **Personal** Agent 能代替用户完成与亲属相关的沟通和事务处理。来源未披露该功能的具体**开放条件和覆盖范围**。有类似需求的用户可关注京东 App 内的智能体入口🤝。
+### 6. 一个小游戏站把 Astra 的演示变成了试玩
 
-![京东 Personal Agent 家庭场景演示](https://mmbiz.qpic.cn/sz_mmbiz_jpg/A6fTew8FFGE0KuFhROXKetv5Q7LrsDFDjD41lcmSUeDqK5ficCtzjZJ1csZia7iay0DoVwXqlT62dyhDpFxWq3sLTYa3zOiaDruoVIsyeviaeK7M/640?wxtype=jpeg&wxfrom=0 "京东 Personal Agent 家庭场景演示")
+**视频能剪，卡关得自己过。** 🎮 V2EX 开发者 graycreate [把 29 款小游戏做成了试玩站](https://www.v2ex.com/t/1264258#reply0)。最初只想做一款塔防，后来又加了排行榜、好友邀请和实时联机。比起盯着生成速度，亲手试试 **碰撞判定、重开和存档**，更容易看出作品离成品差多少。
 
----
+![开发者在 V2EX 展示的塔防游戏画面](https://i.v2ex.co/RsO731B1.webp "开发者在 V2EX 展示的塔防游戏画面")
 
-### 5. OpenFace 用种子网络分布式保存开源 AI 模型
+### 7. 「专注漫步」做了 120 多种音效，开发者先听了 50 多小时
 
-**开源模型有了去中心化备份方案。** [OpenFace 项目网站](https://openface.co/)显示，服务以目录和元数据为核心，实际文件通过种子、HTTP WebSeed 和独立镜像分发，下载可用 **SHA-256** 核验。用户可把已有的 Hugging Face **本地缓存贡献给网络**，也可按磁盘预算优先保存副本不足的模型🗄️。项目自称非商业、采用 MIT 许可，但"永久保存"取决于节点持续在线；各模型的再分发权利仍受原许可约束。
+**AI 出稿快，听出哪里烦人却很慢。** 🎧 开发者[复盘了专注应用的打磨过程](https://m.okjike.com/originalPosts/6b1eb5476b514c395ea51d56)：天气、植被、海浪和音乐要联动，美术方案废掉了十几版。光是 **120 多种音效**，他自己就挂着听了 **50 多小时**。做陪伴型应用，五秒试听和一下午循环是两道题。
 
+![专注漫步：120种音效联动的AI辅助独立应用](https://cdnv2.ruguoapp.com/lmKwm-Tzyemmthsfy3MUUJAK8lC0v3.png "专注漫步：120种音效联动的AI辅助独立应用")
 
-![OpenFace 用种子网络分布式保存开源 AI 模型 · 原文封面](https://openface.co/og-card.png?v=3 "OpenFace 用种子网络分布式保存开源 AI 模型 · 原文封面")
+### 8. 显存放不下模型，RTX 3090 还能怎么跑
 
----
+**不常用的权重，先放在 SSD 上。** 💾 机器之心介绍了[显存、内存和硬盘分层配合的做法](https://mp.weixin.qq.com/s?__biz=MzA3MzI4MjgzMw==&mid=2651080250&idx=2&sn=3cf8c21b75d590c01786a27da71f525a)：GPU 计算，内存做缓存，需要时再调入相应的模型参数。报道中的 **24GB 显卡**还搭配了 **64GB 内存和 PCIe 4.0 SSD**。想复现，别只对照显卡型号。
 
-### 6. GitLab 工作项页面含面向 AI 的隐藏指引，官方已修改措辞
+### 9. 从 ChatGPT Voice 到机器人，王若宸谈物理 AI 创业
 
-**自托管 GitLab 实例悄悄附带了 AI 操作提示。** 安全研究者 Mubelotix 在[博客文章中指出](https://blog.dera.page/posts/gitlab-pushes-a-prompt-injection-to-every-instance/)，自 **19.2 版**起，工作项页面会向 AI 代理传递仓库上下文和工具指引，19.4 进一步**允许群组设置可继承**的自定义说明。官方合并请求 !280416 已将命令式措辞改为介绍性文字，并改为链接官方 CLI 文档📄。来源未证明有攻击或凭据泄露事件发生。正在使用 AI 编码代理读取 GitLab issue 的团队，可检查当前实例版本。
+**做过语音模型，再把目光转向现实世界。** 🤖 王若宸在[这次长访谈](https://mp.weixin.qq.com/s/qcjDQ6gqPugGBsT6pzo-3w)里回顾了在 OpenAI 的 **20 个月**：从基础模型后训练、语音开发，到 Sora 和机器人团队。值得带着一个问题读：从屏幕里的回答走到现实中的动作，小团队能在哪个环节先拿出结果？
 
+### 10. 机器人到香港跑山，实验室地板换成湿滑泥路
 
-![GitLab 工作项页面含面向 AI 的隐藏指引，官方已修改措辞 · 原文配图](https://blog.dera.page/images/gitlab-ai-context-horns.png "GitLab 工作项页面含面向 AI 的隐藏指引，官方已修改措辞 · 原文配图")
+**这次的测试场地会下雨。** 🥾 据现场记录，[20 支队伍带机器人参加山地越野](https://t.me/aigc1024/28142)，两天里赶上晴天、雨天和泥路。看这种演示，除了盯着谁跑得快，还可以看 **落脚打滑之后**：能否自己站稳、重新选路，还是要人过去扶一把？
 
----
-
-### 7. 本地运行 AI 模型被讽刺文写成"危险警讯"
-
-**一篇讽刺文把本地跑模型写成需要家长监管的行为。** [这篇虚构文章](https://trustmebrocertificateauthority.com/doc/cs/security/2026-12-10-treginaldgibbons-isyoursonanopensourceaihacker.html)借用早期科技讽刺网站的口吻，让"**父亲**"把孩子使用 Hugging Face、自学数学都列为"**警讯**"，挖苦把 AI 判断权让渡给订阅服务商的习惯🫠。页面末尾明确注明内容虚构，HN 上引发了关于技术自主性与供应商锁定的广泛讨论。
-
-
-![本地运行 AI 模型被讽刺文写成 危险警讯 · 原文封面](https://trustmebrocertificateauthority.com/doc/cs/security/is-your-son-an-open-source-ai-hacker-reginald.png "本地运行 AI 模型被讽刺文写成 危险警讯 · 原文封面")
-
----
-
-### 8. 《新世纪福音战士》风格 React 组件库上线
-
-**EVA 控制室界面可以直接用进 Web 应用了。** [Evangelion UI 项目页](https://www.ff.bio/ui/evangelion)提供一套可嵌入应用的 **React** 组件库，包含警报面板、相位同步仪表和操作确认清单，采用 MIT 许可并**支持三套主题**。演示数据仅用于展示组件行为，项目未提供生产环境下关键控制场景的验证结果。有人在 HN 评论中建议用于智能家居和 NAS 管理后台🖥️。
-
-
-![《新世纪福音战士》风格 React 组件库上线 · 原文封面](https://www.ff.bio/eva-ui/og/home.jpg "《新世纪福音战士》风格 React 组件库上线 · 原文封面")
-
----
-
-### 9. 用户因租车公司系统问题遭索赔近 1.9 万美元
-
-**租车系统故障把顾客变成索赔对象。** 软件工程师 Ron Garret 在[博客中记录](http://blog.rongarret.info/2026/12/worst-car-rental-ever.html)，车辆过热抛锚、救援系统超时后他自行离开，随后代办方 Fleet Response 以冰雹损坏为由提出 **18,970 美元**索赔，与车辆实际状态不符。作者通过照片和天气记录提出异议，来源称代办方已告知结案，但未收到 Avis 官方书面解释。作者怀疑有**自动化系统介入**，但未提供直接证据📄。
-
----
-
-### 10. Nick Alexander：效率工具挤掉了深度思考的时间
-
-**产出效率和持续专注是两回事。** Nick Alexander 在[这篇文章中](https://nickalexander.org/attention-really-is-all-you-need.html)把"**完成更多任务**"和"在一段时间内反复思考同一件事"区分开来，认为后者对创作和长期判断更不可替代。文章是文化评论，历史类比是论证材料，来源未提供人类整体注意力下降的量化研究。HN 评论区中有人追问：在当前工作考核压力下，个人如何负担这段"**慢下来**"的时间🧠。
+![机器人山地越野现场](https://cdn5.telesco.pe/file/EDBQPByW7VSstVp7trb36Z6C-88A4SkvJ3euEcK_nFjU01YDwgBzv-bzBbbrAo_bNyrNSi5oqtuXWHK6aqvppY7ms1muaoSMjXfLjXONLn1rvFQv5gXfXrHxYy0L7INxuDy1X728yIFg4oydEHE_81yqrjVgsRau1k0wO9mQDxGn5eFbZie-MZGxnK7O7y6HHRl2qbyN6daA7i-JV9gQKMsaj7KYtmwiHQ5IzF57gVcQ3xugeqgpEx81frTR5xBOJRJwmE5zyzdl5C1g5J03UCcpCwQy2WUVmCoH1j1hd0_Pb7N8ilyyNx0l7etR1H1Oy5-P21SjY6j6kwuWEbA7xQ.jpg "机器人山地越野现场")
 
 ---
 
 ## **⌘ 开源 TOP 项目**
 
-### CopilotKit/OpenBot：可自托管的开源 AI 机器人框架
+### DietrichGebert/ponytail：让 Agent 优先不写代码
 
-**封闭 AI 机器人有了可自托管的替代选项。** [CopilotKit/OpenBot](https://github.com/CopilotKit/OpenBot) 定位为生产就绪的开源方案，支持接入任意智能体、模型和工具🤖。今日新增 **229 Stars**，总计 **15,528 Stars**。适合不想依赖封闭平台、需要在自有基础设施上部署对话机器人的团队。
+**核心思路是让 Agent 先问"是否真的需要写"。** 💻 [DietrichGebert/ponytail 公开了完整实现](https://github.com/DietrichGebert/ponytail)，目标是模拟"房间里最懒的资深开发者"决策方式，倾向于复用、删除或绕过而非新增实现。今日新增 **1,316 Stars**，总计 **211,955 Stars**。适合希望控制 Agent 代码膨胀、减少无效生成的工程团队试用。
+
+![DietrichGebert/ponytail：让 Agent 优先不写代码 · 项目展示](https://raw.githubusercontent.com/DietrichGebert/ponytail/main/assets/stories-banner.png "DietrichGebert/ponytail：让 Agent 优先不写代码 · 项目展示")
+
+### KeygraphHQ/shannon：面向授权环境的应用安全检查
+
+**适合团队评估自有应用的安全测试流程。** 🔎 [项目说明列出了适用范围](https://github.com/KeygraphHQ/shannon)，重点是 Web 应用与 API。评估时先确认测试授权、环境隔离和数据边界，报告仍需工程师复核。当天日榜记录新增 **83 Stars**。
+
+![KeygraphHQ/shannon：AI 驱动的 Web 渗透测试工具 · 项目展示展示](https://raw.githubusercontent.com/KeygraphHQ/shannon/main/assets/github-banner-light.png "KeygraphHQ/shannon：AI 驱动的 Web 渗透测试工具 · 项目展示展示")
+
+### NousResearch/hermes-agent：可随使用持续成长的开源 Agent
+
+**定位为随用户一起成长的通用 Agent 框架。** 📦 [NousResearch/hermes-agent 已公开核心代码](https://github.com/NousResearch/hermes-agent)，来自以开放权重模型著称的 NousResearch。今日新增 **576 Stars**，总计 **271,662 Stars**。适合想在本地部署、**长期定制 Agent 行为**的开发者作为起点探索。
+
+![NousResearch/hermes-agent：可随使用持续成长的开源 Agent · 项目横幅](https://raw.githubusercontent.com/NousResearch/hermes-agent/main/assets/banner.png "NousResearch/hermes-agent：可随使用持续成长的开源 Agent · 项目横幅")
 
 ---
 
-### BaaRai/ARTEX：AI 驱动的自主渗透测试系统
-
-**渗透测试流程可以交给 AI 自主完成并附带证据。** [BaaRai/ARTEX](https://github.com/BaaRai/ARTEX) 是模型无关、可自托管的渗透测试系统，每项发现均有证据支撑，采用 AGPL-3.0 协议🔒。今日新增 **1,090 Stars**，总计 **39,226 Stars**。由社区从 Autumn-27/ARTEX 延续维护，适合有授权测试需求的安全研究者。
-
-
-![BaaRai/ARTEX：AI 驱动的自主渗透测试系统 · README 展示图](https://raw.githubusercontent.com/BaaRai/ARTEX/main/screenshots/tasks.png "BaaRai/ARTEX：AI 驱动的自主渗透测试系统 · README 展示图")
-
----
-
-### cloudflare/security-audit-skill：多阶段安全审计编码智能体技能
-
-**Cloudflare 开源了一套可产出机器可读审计报告的编码智能体技能。** [cloudflare/security-audit-skill](https://github.com/cloudflare/security-audit-skill) 执行多阶段安全审计，输出经独立验证、机器可读的发现结果🔍。今日新增 **1,416 Stars**，总计 **86,303 Stars**。适合希望把安全审计集成进 CI/CD 流程的开发团队。
-
----
 ## **◉ 社媒精选**
 
-### 顶级直播主 xQc 用"怒骂式提示词"现场做游戏
+### 听敲键盘就能猜出文字？作者又翻了一遍日志
 
-**直播主 xQc 把 Vibe Coding 变成了公开表演。** 他在 [X 上宣布](https://x.com/xQc/status/2131734152277905910)，将用零代码知识、纯"rage prompting"加"swarm"策略现场做一款传统游戏，自称已"蒸发掉了剩余的 token"🎮。歸藏转发时评论说 Vibe Coding 的娱乐化已经开始，制作游戏成了自由度最高的游戏。这个场景让 AI 编程工具的受众从开发者扩展到了直播观众。
+**一段演示，前后有了两种解释。** 🎙️ 歸藏先怀疑模型看到了别的信息，后来[让 Gemini 复查任务日志](https://x.com/op7418/status/2132045288743567767)，得到另一种解释：声音本身可能提供了线索。**复查日志不等于独立复现**，要验证听声辨字，仍得用隔离输入的新录音再试。
 
-<video controls preload="metadata" playsinline style="max-width:100%; height:auto;" src="https://video.twimg.com/tweet_video/HZVw6S9XcAEBzPC.mp4"></video>
+### 拿掉 AI 标签，还会有人点第二次吗
+
+**新模型出场，作品也要经得起第二眼。** 🎬 一位创作者[给一次生成的作品提了个问题](https://m.okjike.com/originalPosts/6b1e33f2dad3a5d399b4d3b5)：别人点开，是想看游戏本身，还是好奇模型又进步了多少？发下一条作品时，不妨暂时拿掉模型名，看 **内容本身** 能不能留住人。
 
 ---
 
 ## **😄 AI趣闻**
 
-### 请AI帮你挑竞品的刺，它顺手把你的bug也挑出来了
+### 让 AI 去查价格，它先把答案塞进了搜索框
 
-AMD 让 **Claude Code** 和 **Codex** 去做一件苦差事：把 127 个用了 NVIDIA CUDA 的项目，逐行改写成自家 ROCm 能跑的版本🧩。六个月，[消耗逾 1100 万个 token 完成迁移并提交 119 个 PR](https://www.bestblogs.dev/en/status/2131652776296145273?utm_source=rss&utm_medium=feed&utm_campaign=resources&entry=rss_article_item)，任务完成。顺带在 40 个项目里挖出了 **70 个**原本藏着的 bug，没人叫它找，它自己找到的。想用 AI 证明对手的生态有壁垒，结果先把自己仓库里的漏给补上了。
+你让同事去打听行情，他出门就问：「师傅，您这儿是不是也收 250 美元？」回来一拍本子：您猜怎么着，还真有人收这个价。🔍
+
+Dan Shapiro 翻了 [1,075 次任务里的搜索记录](https://www.danshapiro.com/blog/2026/12/search-smuggling/)，发现部分模型真会把估价先写进搜索词。在这项测试中，最高推理档有 **79%** 的任务至少出现一次。下回 AI 说「多方查证」，可以先问问：您出门前，心里就揣着几块钱？
 
 ## **❓ 相关问题**
 
-### ChatGPT 用来做图，手上的账号能先试吗？
+### 做一段像西湖断桥这样的动画，ChatGPT Plus 够用吗？
 
-**先用原账号试一个小任务。** 想知道从哪开始，参考[当天的使用案例](https://www.v2ex.com/t/1264047#reply8)；能否用，要看自己的账号界面。原账号能用、会员快到期，再看[爱窝啦·AI账号店的 ChatGPT Pro 200刀档 充值续费（月卡）](https://www.aivora.cn/products/chatgpt-pro-20x-renewal-monthly)的续费说明。
+**先跑十秒样片，别一上来就交给它一整晚。** 定好镜头、光线和动作，再看这一轮用了多少额度。[OpenAI 的用量说明](https://openai.com/index/introducing-gpt-6-3-astra/)提到 Plus 的 Astra 用量有提升，但具体项目能跑多久，还得看重试次数和任务量。
+
+手上已有 Plus，就拿这段样片试。想单独用一个月做作品，可以看看 [爱窝啦·AI账号店的 ChatGPT Plus 成品号月卡](https://www.aivora.cn/products/cheng-pin-hao-yue-ka)，下单前分清成品号和原号续费。
