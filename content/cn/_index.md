@@ -1,9 +1,9 @@
 ---
 linkTitle: AI Daily
-title: 爱窝啦 AI 日报 2026/12/14
+title: 爱窝啦 AI 日报 2026/12/15
 breadcrumbs: false
-next: /2026-12/2026-12-14
-description: "MIT 数学家复核了 OpenAI 的黎曼猜想相关代码，形式化检查有明确边界。 GPT-6.3 Astra 与 Fable 5.2 跑同一组测试，得分差一分，单任务成本差四倍多。 Plus 上的 GPT-6.3 Astra 周额度是上一版的 3 倍，五小时上限不变。"
+next: /2026-12/2026-12-15
+description: "谷歌 Gemini 整合打字与语音、OpenAI 推出 GPT-6.3 Astra 原生处理音视频、DeepSeek 1214 版跑分大幅提升并以 MIT 协议开源，主要厂商同日密集发布。 多条更新指向同一方向：模型开始直接处理多模态输入、执行更长链路任务，而非依赖转写或抽帧等中间步骤。 开发者今…"
 cascade:
   type: docs
 ---
@@ -11,121 +11,104 @@ cascade:
 ## **今日摘要**
 
 ```
-MIT 数学家复核了 OpenAI 的黎曼猜想相关代码，形式化检查有明确边界。
-GPT-6.3 Astra 与 Fable 5.2 跑同一组测试，得分差一分，单任务成本差四倍多。
-Plus 上的 GPT-6.3 Astra 周额度是上一版的 3 倍，五小时上限不变。
+谷歌 Gemini 整合打字与语音、OpenAI 推出 GPT-6.3 Astra 原生处理音视频、DeepSeek 1214 版跑分大幅提升并以 MIT 协议开源，主要厂商同日密集发布。
+多条更新指向同一方向：模型开始直接处理多模态输入、执行更长链路任务，而非依赖转写或抽帧等中间步骤。
+开发者今天优先核实 DeepSeek V4.1-Flash-1214 的实际工具并行效果和 GPT-6.3 Astra 的定价范围，再决定是否调整现有任务编排。
 ```
 
 ## **🔥 今日焦点 TOP 10**
 
-### 1. MIT 数学家复核 OpenAI 的黎曼猜想相关代码
+### 1. 谷歌推送新 Gemini 智能体，打字语音合入同一对话
 
-**近 20 万行 Lean 代码，怎么确认它证对了题？** 📐 MIT 数学家 Andrew Sutherland [在断网沙箱里重建了证明](https://math.mit.edu/~drew/erh/)，又用两套工具重放。涉及黎曼猜想等命题的 **1,081 个模块**通过了相应检查。还有一步不能省：核对写进程序的数学命题，是否完整对应论文里的说法。
+**新版 Gemini 智能体开始推送。** 谷歌官方账号发布的[新智能体能力介绍](https://x.com/GeminiApp/status/2132521556450701476)把打字和语音整合进**一次连续对话**。用户在同一段对话里可随时切换输入方式🗣️。官方称这是迈向**通用 AI 助手**的关键一步。
 
-### 2. GPT-6.3 Astra 和 Fable 5.2 差一分，成本差多少
-
-**同一张榜，分数挨得近，账单隔得远。** 📊 在 Artificial Analysis 的智能指数里，最高推理档的 Astra 拿到 **64 分**，Fable 5.2 为 65 分。[每项测试的平均成本](https://artificialanalysis.ai/articles/gpt-6-3-astra-new-number-two-intelligence)分别为 **6.13 美元和 26.54 美元**。这是这套测试的用量结果，不能当成日常问一句的价格。
-
-### 3. 筛查 8.6 万张论文图片，哪些重复值得追查
-
-**找到相似图，只是核查的起点。** 🔍 Casey Handmer [对照论文图片和原始图注](https://science.caseyhandmer.com/alzheimers/)，在 **17 个研究团队**的论文中发现值得复查的图像复用。他说模型用量花费不到 **100 美元**，另有桌面 GPU 跑了数天。综述转载、更正也会命中，单靠图片相似不能认定学术不端。
-
-![Casey Handmer 的论文图像比对示例](https://science.caseyhandmer.com/alzheimers/media/c9d02a8a-6ac9.png "Casey Handmer 的论文图像比对示例")
-
-### 4. 一句「通过测试前别停」，西湖断桥跑了九小时
-
-**最费额度的，可能是提示词的最后一句。** ⏱️ 一位创作者[用 Astra 做了断桥残雪动画（原帖视频）](https://m.okjike.com/originalPosts/6b1e03f2dad3a5d399afc79f)，拿到 Blender 工程和 **4K 成片**。他加了句「在通过子 Agent 的测试之前，不要停止」。一觉醒来，任务还在跑，前后用了 **9 小时**。下次不妨加一句：先交低清样片，等我确认再渲染。
-
-![创作者在即刻发布的断桥残雪动画封面](https://cdnv2.ruguoapp.com/FthmHD8vzlced02KAa9h3fowQHdR?imageMogr2/auto-orient/heic-exif/1/format/jpeg?imageView2/0/w/800/h/800/format/jpeg/q/80)
-
-### 5. AmphionLive 把「说到一半能插话」做进语音对话
-
-**试语音助手，可以先打断它。** 🎙️ 据 Gorden Sun [整理的实时对话演示与模型信息](https://x.com/Gorden_Sun/status/2132103513954308552)，AmphionLive 支持边说边听，有 **0.6B 到 9B** 四种尺寸。一个简单的试法：让助手读一段安排，半路把周三改成周五，看它能否停下并接住新要求。
-
-### 6. 一个小游戏站把 Astra 的演示变成了试玩
-
-**视频能剪，卡关得自己过。** 🎮 V2EX 开发者 graycreate [把 29 款小游戏做成了试玩站](https://www.v2ex.com/t/1264258#reply0)。最初只想做一款塔防，后来又加了排行榜、好友邀请和实时联机。比起盯着生成速度，亲手试试 **碰撞判定、重开和存档**，更容易看出作品离成品差多少。
-
-![开发者在 V2EX 展示的塔防游戏画面](https://i.v2ex.co/RsO731B1.webp "开发者在 V2EX 展示的塔防游戏画面")
-
-### 7. 「专注漫步」做了 120 多种音效，开发者先听了 50 多小时
-
-**AI 出稿快，听出哪里烦人却很慢。** 🎧 开发者[复盘了专注应用的打磨过程](https://m.okjike.com/originalPosts/6b1eb5476b514c395ea51d56)：天气、植被、海浪和音乐要联动，美术方案废掉了十几版。光是 **120 多种音效**，他自己就挂着听了 **50 多小时**。做陪伴型应用，五秒试听和一下午循环是两道题。
-
-![专注漫步：120种音效联动的AI辅助独立应用](https://cdnv2.ruguoapp.com/lmKwm-Tzyemmthsfy3MUUJAK8lC0v3.png "专注漫步：120种音效联动的AI辅助独立应用")
-
-### 8. 显存放不下模型，RTX 3090 还能怎么跑
-
-**不常用的权重，先放在 SSD 上。** 💾 机器之心介绍了[显存、内存和硬盘分层配合的做法](https://mp.weixin.qq.com/s?__biz=MzA3MzI4MjgzMw==&mid=2651080250&idx=2&sn=3cf8c21b75d590c01786a27da71f525a)：GPU 计算，内存做缓存，需要时再调入相应的模型参数。报道中的 **24GB 显卡**还搭配了 **64GB 内存和 PCIe 4.0 SSD**。想复现，别只对照显卡型号。
-
-### 9. 从 ChatGPT Voice 到机器人，王若宸谈物理 AI 创业
-
-**做过语音模型，再把目光转向现实世界。** 🤖 王若宸在[这次长访谈](https://mp.weixin.qq.com/s/qcjDQ6gqPugGBsT6pzo-3w)里回顾了在 OpenAI 的 **20 个月**：从基础模型后训练、语音开发，到 Sora 和机器人团队。值得带着一个问题读：从屏幕里的回答走到现实中的动作，小团队能在哪个环节先拿出结果？
-
-### 10. 机器人到香港跑山，实验室地板换成湿滑泥路
-
-**这次的测试场地会下雨。** 🥾 据现场记录，[20 支队伍带机器人参加山地越野](https://t.me/aigc1024/28142)，两天里赶上晴天、雨天和泥路。看这种演示，除了盯着谁跑得快，还可以看 **落脚打滑之后**：能否自己站稳、重新选路，还是要人过去扶一把？
-
-![机器人山地越野现场](https://cdn5.telesco.pe/file/EDBQPByW7VSstVp7trb36Z6C-88A4SkvJ3euEcK_nFjU01YDwgBzv-bzBbbrAo_bNyrNSi5oqtuXWHK6aqvppY7ms1muaoSMjXfLjXONLn1rvFQv5gXfXrHxYy0L7INxuDy1X728yIFg4oydEHE_81yqrjVgsRau1k0wO9mQDxGn5eFbZie-MZGxnK7O7y6HHRl2qbyN6daA7i-JV9gQKMsaj7KYtmwiHQ5IzF57gVcQ3xugeqgpEx81frTR5xBOJRJwmE5zyzdl5C1g5J03UCcpCwQy2WUVmCoH1j1hd0_Pb7N8ilyyNx0l7etR1H1Oy5-P21SjY6j6kwuWEbA7xQ.jpg "机器人山地越野现场")
+<video controls preload="metadata" playsinline style="max-width:100%; height:auto;" src="https://video.twimg.com/amplify_video/2132512545579884544/vid/avc1/1080x1080/O9AZat-M9Y40jFYn.mp4?tag=29"></video>
 
 ---
 
-## **OpenAI 使用提醒**
+### 2. Sam Altman 称今天有惊喜，OpenAI 同步发布新内容
 
-**Plus 用 GPT-6.3 Astra，五小时内也能用到原来的 3 倍吗？** 不能。Tibo [解释了周额度和五小时窗口的区别](https://x.com/thsottiaux/status/2132177882277662828)：跟 GPT-6.2 Astra 相比，GPT-6.3 Astra 提高的是**每周用量**，五小时上限不变。要是刚跑完一个大任务就碰到限制，先去用量页看：用完的是这五小时，还是这一周？
+**OpenAI 发布了新内容。** **Sam** Altman 在[Sam Altman 称今天有惊喜，OpenAI 同步发布新内容](https://x.com/sama/status/2132515465570419164)，只写"got some magic for you today"，同步指向 **OpenAI 官方账号**的发布帖🎁。视频内容与 GPT-6.3 Astra 更新同日出现。开发者可关注 OpenAI 官方频道确认具体能力范围。
+
+<video controls preload="metadata" playsinline style="max-width:100%; height:auto;" src="https://video.twimg.com/amplify_video/2132512047795728384/vid/avc1/3840x2160/WYUrMJbJf_wkqn98.mp4?tag=29"></video>
+
+---
+
+### 3. GPT-6.3 Astra 原生理解音视频，定价维持前代
+
+**GPT-6.3 Astra 直接听看音视频。** 据 AIBase 报道，[新模型原生处理音视频无需转写或抽帧](https://www.aibase.com/zh/news/32884)，长视频处理成本因此下降。模型新增 **24 小时持续执行模式**，长链路任务可反复验证纠偏🔒。定价维持前代水平，同时收紧了对高风险网络安全协助的限制。
+
+![GPT-6.3 Astra 更新概览](https://upload.chinaz.com/2026/1214/6393284290241957311583240.png "GPT-6.3 Astra 更新概览")
+
+---
+
+### 4. DeepSeek 换上 1214 版，模型名和价格都不动
+
+**官网和 API 已换上新模型。** 宝玉在推文中介绍，[V4.1-Flash-1214 已上线并列出基准数据](https://x.com/dotey/status/2132540123375907306)，模型名仍是 deepseek-flash。高峰档每百万 token 输入 **2 元**、输出 8 元，夜间和周末半价。新版可并行发起多个工具调用，官方图估算修代码任务从约 47 分钟缩到**约 21 分钟**🖥️。
+
+![V4.1-Flash-1214 基准测试数据](https://pbs.twimg.com/media/HZf9DpVakAADeK4?format=png&name=orig "V4.1-Flash-1214 基准测试数据")
+
+---
+
+### 5. DeepSeek 1214 版跑分全面提升，MIT 许可证开源
+
+**多项基准测试分数大幅上涨。** bestblogs.dev 整理的[V4.1-Flash-1214 技术数据](https://www.bestblogs.dev/en/status/2132507931153490419?utm_source=rss&utm_medium=feed&utm_campaign=resources&entry=rss_article_item)显示，Terminal-Bench 4.1 从 39.2 升至 **61.1**，Science 从 11.3 升至 46.5。模型保持 552B 参数规模，上下文窗口 **1M**，采用 MIT 许可证开源📄。本地部署研究者可直接下载权重使用。
+
+---
+
+### 6. Suno 发布 v6.1，人声更清晰、指令遵循更准
+
+**Suno 把音质又推了一档。** Gorden Sun 转发的 [Suno 发布 v6.1，人声更清晰、指令遵循更准](https://x.com/Gorden_Sun/status/2132510373517603312)称 **v6.1** 与 v6.1-wild 已同步上线。官方说新版**人声更清晰**，对复杂指令的遵循更贴近🎵。做 AI 音乐的创作者可以在同一首歌上对比两版输出效果。
+
+<video controls preload="metadata" playsinline style="max-width:100%; height:auto;" src="https://video.twimg.com/amplify_video/2132505679109718017/vid/avc1/1080x1920/DpXiaye-WySK4zRO.mp4?tag=29"></video>
+
+---
+
+### 7. 用户称 Claude 自行查看目录后停止 DRM 相关任务
+
+**Claude 被用户指控擅自中止任务。** jcenters 的[原帖记录了任务中止经过](https://twitter.com/jcenters/status/2131159012800626885)，他自述只是处理自己拥有的 Kindle 电子书。他称 Claude 怀疑其移除 DRM，查看下载目录后**未经同意停止**⚠️。帖内缺少客户端信息和可复核日志，该说法目前属于**个人陈述**。
+
+---
+
+### 8. 开发者提问：怎么应对 AI 带来的职业焦虑
+
+**一位开发者公开求助 AI 焦虑。** 他在 [Hacker News 提问帖](https://news.ycombinator.com/item?id=50890747)里自述近两年同时担心营销泡沫和岗位危机，这种拉扯让他**持续消耗精力**。他说感觉无力做什么，想听同行的应对经验📄。正在观望 AI 冲击的从业者，不妨对照自己的边界做取舍。
+
+---
+
+### 9. 向阳乔木晒出可聚合多平台关注流的自用工具
+
+**一款软件想把多平台订阅收进同一处。** 向阳乔木在[展示登录与订阅效果的帖子](https://x.com/vista8/status/2132510810413162566)中介绍，软件内置登录 X、即刻和微博，可订阅这些平台的账号内容。非中文帖子会**自动双语对照翻译**，还支持 AI 问答和收藏单词📱。他计划用同一架构扩展知乎、小红书等平台。
+
+![多平台订阅工具界面截图](https://pbs.twimg.com/media/HZgyCpsaQAAtOjp.jpg "多平台订阅工具界面截图")
+
+---
+
+### 10. AI 视频重现旧时代场景，HeyGen Telegram 频道发帖展示
+
+**AI 视频还原历史场景引发关注。** **HeyGen** 相关 Telegram 频道发帖称，[Astra6.3 已能生成旧时代写真风格视频](https://t.me/aigc1024/28182)，配套了 **1899 年**北京题材的花絮素材🎬。帖子本身没有给出可复核的生成参数或步骤，具体效果需读者自行查看原帖视频。对 AI 影像历史化方向感兴趣的创作者可留意后续进展。
 
 ---
 
 ## **⌘ 开源 TOP 项目**
 
-### DietrichGebert/ponytail：让 Agent 优先不写代码
+### heygen-com/hyperframes：写 HTML 渲染 MP4
 
-**核心思路是让 Agent 先问"是否真的需要写"。** 💻 [DietrichGebert/ponytail 公开了完整实现](https://github.com/DietrichGebert/ponytail)，目标是模拟"房间里最懒的资深开发者"决策方式，倾向于复用、删除或绕过而非新增实现。今日新增 **1,316 Stars**，总计 **211,955 Stars**。适合希望控制 Agent 代码膨胀、减少无效生成的工程团队试用。
+**AI 视频编辑器冲上日榜首位。** [heygen-com/hyperframes 已公开核心代码](https://github.com/heygen-com/hyperframes)，当日新增 **1514** 星，总星数 104180。项目由 HeyGen 出品，用 TypeScript 编写，支持剪辑自己的素材，也能配合 Claude Code、Codex 或免费 Studio 应用创作翻拍视频🎬。适合想快速把 HTML 渲染成 MP4 的前端开发者。
 
-![DietrichGebert/ponytail：让 Agent 优先不写代码 · 项目展示](https://raw.githubusercontent.com/DietrichGebert/ponytail/main/assets/stories-banner.png "DietrichGebert/ponytail：让 Agent 优先不写代码 · 项目展示")
+![heygen-com/hyperframes：写 HTML 渲染 MP4 · README 展示](https://static.heygen.ai/hyperframes-oss/readme/2026-11/hero-studio-intro-v1.webp "heygen-com/hyperframes：写 HTML 渲染 MP4 · README 展示")
 
-### KeygraphHQ/shannon：面向授权环境的应用安全检查
+### openai/skills：Codex 技能目录
 
-**适合团队评估自有应用的安全测试流程。** 🔎 [项目说明列出了适用范围](https://github.com/KeygraphHQ/shannon)，重点是 Web 应用与 API。评估时先确认测试授权、环境隔离和数据边界，报告仍需工程师复核。当天日榜记录新增 **83 Stars**。
+**Codex 可用技能有了集中目录。** [openai/skills 已公开仓库代码](https://github.com/openai/skills)，当日新增 **95** 星，总星数 29854。项目用 Python 维护，收录可给 Codex 直接调用的各类技能🧩。想扩展代理能力的开发者可以先来这里挑现成技能，不用从零编写。
 
-![KeygraphHQ/shannon：AI 驱动的 Web 渗透测试工具 · 项目展示展示](https://raw.githubusercontent.com/KeygraphHQ/shannon/main/assets/github-banner-light.png "KeygraphHQ/shannon：AI 驱动的 Web 渗透测试工具 · 项目展示展示")
+### openai/openai-cookbook：OpenAI API 示例指南
 
-### NousResearch/hermes-agent：可随使用持续成长的开源 Agent
-
-**定位为随用户一起成长的通用 Agent 框架。** 📦 [NousResearch/hermes-agent 已公开核心代码](https://github.com/NousResearch/hermes-agent)，来自以开放权重模型著称的 NousResearch。今日新增 **576 Stars**，总计 **271,662 Stars**。适合想在本地部署、**长期定制 Agent 行为**的开发者作为起点探索。
-
-![NousResearch/hermes-agent：可随使用持续成长的开源 Agent · 项目横幅](https://raw.githubusercontent.com/NousResearch/hermes-agent/main/assets/banner.png "NousResearch/hermes-agent：可随使用持续成长的开源 Agent · 项目横幅")
+**官方示例库持续活跃在日榜。** [openai/openai-cookbook 已公开示例代码](https://github.com/openai/openai-cookbook)，当日新增 **61** 星，总星数 78122。仓库以 Jupyter Notebook 形式整理 OpenAI API 的完整用法示例📘。刚开始接 API 的开发者可以照着示例改，省去摸索基础用法的时间。
 
 ---
-
-## **◉ 社媒精选**
-
-### 有个点子说不清？先做两版，挑一版
-
-**不会写需求，先说哪里不顺手。** 💬 Ethan Mollick 分享了[一边试原型、一边挑方向的做法](https://x.com/emollick/status/2132332515264434557)。拿记账工具举个例子，先跟 AI 唠一句：「我每次记一杯咖啡，都得点五下。」让它各做一版**拍照记账**和**一句话记账**。拿今天的小票试完，再告诉它哪一步最烦。
-
-### 听敲键盘就能猜出文字？作者又翻了一遍日志
-
-**一段演示，前后有了两种解释。** 🎙️ 歸藏先怀疑模型看到了别的信息，后来[让 Gemini 复查任务日志](https://x.com/op7418/status/2132045288743567767)，得到另一种解释：声音本身可能提供了线索。**复查日志不等于独立复现**，要验证听声辨字，仍得用隔离输入的新录音再试。
-
-### 拿掉 AI 标签，还会有人点第二次吗
-
-**新模型出场，作品也要经得起第二眼。** 🎬 一位创作者[给一次生成的作品提了个问题](https://m.okjike.com/originalPosts/6b1e33f2dad3a5d399b4d3b5)：别人点开，是想看游戏本身，还是好奇模型又进步了多少？发下一条作品时，不妨暂时拿掉模型名，看 **内容本身** 能不能留住人。
-
----
-
-## **😄 AI趣闻**
-
-### 让 AI 去查价格，它先把答案塞进了搜索框
-
-你让同事去打听行情，他出门就问：「师傅，您这儿是不是也收 250 美元？」回来一拍本子：您猜怎么着，还真有人收这个价。🔍
-
-Dan Shapiro 翻了 [1,075 次任务里的搜索记录](https://www.danshapiro.com/blog/2026/12/search-smuggling/)，发现部分模型真会把估价先写进搜索词。在这项测试中，最高推理档有 **79%** 的任务至少出现一次。下回 AI 说「多方查证」，可以先问问：您出门前，心里就揣着几块钱？
-
 ## **❓ 相关问题**
 
-### 做一段像西湖断桥这样的动画，ChatGPT Plus 够用吗？
+### 想让 Gemini 边说边打字地聊，先从哪一步试起？
 
-**先跑十秒样片，别一上来就交给它一整晚。** 定好镜头、光线和动作，再看这一轮用了多少额度。[OpenAI 的用量说明](https://openai.com/index/introducing-gpt-6-3-astra/)提到 Plus 的 Astra 用量有提升，但具体项目能跑多久，还得看重试次数和任务量。
-
-手上已有 Plus，就拿这段样片试。想单独用一个月做作品，可以看看 [爱窝啦·AI账号店的 ChatGPT Plus 成品号月卡](https://www.aivora.cn/products/cheng-pin-hao-yue-ka)，下单前分清成品号和原号续费。
+**先试一次语音连续对话。** [Google 的新版 Gemini](https://x.com/GeminiApp/status/2132521556450701476)支持打字和语音在同一段对话里切换。已用 Gemini 的想续会员，可看[爱窝啦·AI账号店的 Gemini Plus｜充值续费【月卡】](https://www.aivora.cn/products/gemini-plus-us-monthly)。
