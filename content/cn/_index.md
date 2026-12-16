@@ -1,9 +1,9 @@
 ---
 linkTitle: AI Daily
-title: 爱窝啦 AI 日报 2026/12/15
+title: 爱窝啦 AI 日报 2026/12/16
 breadcrumbs: false
-next: /2026-12/2026-12-15
-description: "谷歌 Gemini 整合打字与语音、OpenAI 推出 GPT-6.3 Astra 原生处理音视频、DeepSeek 1214 版跑分大幅提升并以 MIT 协议开源，主要厂商同日密集发布。 多条更新指向同一方向：模型开始直接处理多模态输入、执行更长链路任务，而非依赖转写或抽帧等中间步骤。 开发者今…"
+next: /2026-12/2026-12-16
+description: "Google Lyria 4 支持局部改写旋律，DeepSeek Flash 静默切版本令现有接入自动换模型。 各家产品都在缩短从输入到执行的中间层：视频流直接推理、亚秒级机器人决策、长视频一次直出，截图轮询路线正在被替代。 DeepSeek 切版本影响所有在跑的批量任务，今天先核实接入行为是否变…"
 cascade:
   type: docs
 ---
@@ -11,116 +11,123 @@ cascade:
 ## **今日摘要**
 
 ```
-谷歌 Gemini 整合打字与语音、OpenAI 推出 GPT-6.3 Astra 原生处理音视频、DeepSeek 1214 版跑分大幅提升并以 MIT 协议开源，主要厂商同日密集发布。
-多条更新指向同一方向：模型开始直接处理多模态输入、执行更长链路任务，而非依赖转写或抽帧等中间步骤。
-开发者今天优先核实 DeepSeek V4.1-Flash-1214 的实际工具并行效果和 GPT-6.3 Astra 的定价范围，再决定是否调整现有任务编排。
+Google Lyria 4 支持局部改写旋律，DeepSeek Flash 静默切版本令现有接入自动换模型。
+各家产品都在缩短从输入到执行的中间层：视频流直接推理、亚秒级机器人决策、长视频一次直出，截图轮询路线正在被替代。
+DeepSeek 切版本影响所有在跑的批量任务，今天先核实接入行为是否变化，再看 Skydive 与 Freefall 的技术路径差异。
 ```
 
 ## **🔥 今日焦点 TOP 10**
 
-### 1. 谷歌推送新 Gemini 智能体，打字语音合入同一对话
+### 1. Google 发布 Lyria 4，改段不用重新生成整首歌
 
-**新版 Gemini 智能体开始推送。** 谷歌官方账号发布的[新智能体能力介绍](https://x.com/GeminiApp/status/2132521556450701476)把打字和语音整合进**一次连续对话**。用户在同一段对话里可随时切换输入方式🗣️。官方称这是迈向**通用 AI 助手**的关键一步。
+**局部改写是最大升级。** 宝玉的[推文整理了 Lyria 4 的核心变化](https://x.com/dotey/status/2132966147548983793)：生成后可以只重写某一段、只换某件乐器，或整首换曲风，旋律和人声保持不变🎵。API 每次调用 **0.1 美元**；Gemini App 目前仅对 Google AI Ultra 订阅用户**开放早期预览**，官方列出的歌词翻译语言不含中文。做音乐类产品的开发者今天可以在 Gemini API 里接入测试。
 
-<video controls preload="metadata" playsinline style="max-width:100%; height:auto;" src="https://video.twimg.com/amplify_video/2132512545579884544/vid/avc1/1080x1080/O9AZat-M9Y40jFYn.mp4?tag=29"></video>
-
----
-
-### 2. Sam Altman 称今天有惊喜，OpenAI 同步发布新内容
-
-**OpenAI 发布了新内容。** **Sam** Altman 在[Sam Altman 称今天有惊喜，OpenAI 同步发布新内容](https://x.com/sama/status/2132515465570419164)，只写"got some magic for you today"，同步指向 **OpenAI 官方账号**的发布帖🎁。视频内容与 GPT-6.3 Astra 更新同日出现。开发者可关注 OpenAI 官方频道确认具体能力范围。
-
-<video controls preload="metadata" playsinline style="max-width:100%; height:auto;" src="https://video.twimg.com/amplify_video/2132512047795728384/vid/avc1/3840x2160/WYUrMJbJf_wkqn98.mp4?tag=29"></video>
+<video controls preload="metadata" playsinline style="max-width:100%; height:auto;" src="https://video.twimg.com/amplify_video/2132897894160064512/vid/avc1/1920x1080/1W_e3ttk_szlLkf7.mp4?tag=29"></video>
 
 ---
 
-### 3. GPT-6.3 Astra 原生理解音视频，定价维持前代
+### 2. DeepSeek Flash 静默切版本，旧接入自动用新模型
 
-**GPT-6.3 Astra 直接听看音视频。** 据 AIBase 报道，[新模型原生处理音视频无需转写或抽帧](https://www.aibase.com/zh/news/32884)，长视频处理成本因此下降。模型新增 **24 小时持续执行模式**，长链路任务可反复验证纠偏🔒。定价维持前代水平，同时收紧了对高风险网络安全协助的限制。
+**代码没改，模型已换。** [DeepSeek 官方更新日志](https://api-docs.deepseek.com/zh-cn/updates/)显示，12 月 14 日 `deepseek-flash` 指针已切至 1214 版，此前接入 1017 版的开发者**无需改代码**就会用到新版本🔄。新版着重改善智能体长任务表现，编程测试使用 Claude Code 框架，OSWorld V2.1 的 83.3 分来自无网子集 **82 道题**，API 价格不变。正在跑批量任务的开发者需确认新版行为与预期一致。
 
-![GPT-6.3 Astra 更新概览](https://upload.chinaz.com/2026/1214/6393284290241957311583240.png "GPT-6.3 Astra 更新概览")
 
----
-
-### 4. DeepSeek 换上 1214 版，模型名和价格都不动
-
-**官网和 API 已换上新模型。** 宝玉在推文中介绍，[V4.1-Flash-1214 已上线并列出基准数据](https://x.com/dotey/status/2132540123375907306)，模型名仍是 deepseek-flash。高峰档每百万 token 输入 **2 元**、输出 8 元，夜间和周末半价。新版可并行发起多个工具调用，官方图估算修代码任务从约 47 分钟缩到**约 21 分钟**🖥️。
-
-![V4.1-Flash-1214 基准测试数据](https://pbs.twimg.com/media/HZf9DpVakAADeK4?format=png&name=orig "V4.1-Flash-1214 基准测试数据")
+![DeepSeek Flash 静默切版本，旧接入自动用新模型 · 原文封面](https://api-docs.deepseek.com/zh-cn/img/deepseek-social-card.jpeg "DeepSeek Flash 静默切版本，旧接入自动用新模型 · 原文封面")
 
 ---
 
-### 5. DeepSeek 1214 版跑分全面提升，MIT 许可证开源
+### 3. Meta 计划买书销毁以扫描训练数据
 
-**多项基准测试分数大幅上涨。** bestblogs.dev 整理的[V4.1-Flash-1214 技术数据](https://www.bestblogs.dev/en/status/2132507931153490419?utm_source=rss&utm_medium=feed&utm_campaign=resources&entry=rss_article_item)显示，Terminal-Bench 4.1 从 39.2 升至 **61.1**，Science 从 11.3 升至 46.5。模型保持 552B 参数规模，上下文窗口 **1M**，采用 MIT 许可证开源📄。本地部署研究者可直接下载权重使用。
+**买书是为了扫描后销毁。** Jason Koebler 的[报道披露了 Meta「Project Vellum」计划](https://www.bestblogs.dev/en/article/c38282d6b8?utm_source=rss&utm_medium=feed&utm_campaign=resources&entry=rss_article_item)：在法院裁定盗版违法、但购买并扫描可接受后，**Meta** 计划在德克萨斯州建造「超级扫描中心」并雇用承包商大规模扫描📄。**Meta** 还考虑收购小型连锁书店或私人藏书馆，称删除不安全书籍数据集会削弱 STEM 和推理基准测试成绩。这一计划的法律边界和版权影响目前仍在讨论中。
 
----
 
-### 6. Suno 发布 v6.1，人声更清晰、指令遵循更准
-
-**Suno 把音质又推了一档。** Gorden Sun 转发的 [Suno 发布 v6.1，人声更清晰、指令遵循更准](https://x.com/Gorden_Sun/status/2132510373517603312)称 **v6.1** 与 v6.1-wild 已同步上线。官方说新版**人声更清晰**，对复杂指令的遵循更贴近🎵。做 AI 音乐的创作者可以在同一首歌上对比两版输出效果。
-
-<video controls preload="metadata" playsinline style="max-width:100%; height:auto;" src="https://video.twimg.com/amplify_video/2132505679109718017/vid/avc1/1080x1920/DpXiaye-WySK4zRO.mp4?tag=29"></video>
+![Meta 计划买书销毁以扫描训练数据 · 原文封面](https://www.bestblogs.dev/en/article/c38282d6b8/opengraph-image?696e70e5d7b1d782 "Meta 计划买书销毁以扫描训练数据 · 原文封面")
 
 ---
 
-### 7. 用户称 Claude 自行查看目录后停止 DRM 相关任务
+### 4. OpenAI Skydive 发布，视频流直接接入模型操控电脑
 
-**Claude 被用户指控擅自中止任务。** jcenters 的[原帖记录了任务中止经过](https://twitter.com/jcenters/status/2131159012800626885)，他自述只是处理自己拥有的 Kindle 电子书。他称 Claude 怀疑其移除 DRM，查看下载目录后**未经同意停止**⚠️。帖内缺少客户端信息和可复核日志，该说法目前属于**个人陈述**。
+**跳过截图轮询是核心改变。** 橘AI 在即刻的[帖子描述了 Skydive 的技术路径](https://m.okjike.com/originalPosts/6b20707ddad3a5d399f1e04d)：整个屏幕的视频流实时接入模型做 next token 推理，不再依赖截图后传给模型的回合制流程🖥️。集成于 ChatGPT，可根据语音或文字指令操控电脑并在屏幕上标注。已在 ChatGPT 内使用的用户可以留意功能推送。
 
----
-
-### 8. 开发者提问：怎么应对 AI 带来的职业焦虑
-
-**一位开发者公开求助 AI 焦虑。** 他在 [Hacker News 提问帖](https://news.ycombinator.com/item?id=50890747)里自述近两年同时担心营销泡沫和岗位危机，这种拉扯让他**持续消耗精力**。他说感觉无力做什么，想听同行的应对经验📄。正在观望 AI 冲击的从业者，不妨对照自己的边界做取舍。
+<video controls preload="metadata" playsinline style="max-width:100%; height:auto;" src="https://videocdnv2.ruguoapp.com/ljPqycEk6qSxl46t4BAjGBrvKGlv.mp4?sign=81fdb74c97ff025f5d1943950df8fe02&t=6b21ccde"></video>
 
 ---
 
-### 9. 向阳乔木晒出可聚合多平台关注流的自用工具
+### 5. 可灵开放 Kling 4.5 Preview，单次最长 45 秒直出
 
-**一款软件想把多平台订阅收进同一处。** 向阳乔木在[展示登录与订阅效果的帖子](https://x.com/vista8/status/2132510810413162566)中介绍，软件内置登录 X、即刻和微博，可订阅这些平台的账号内容。非中文帖子会**自动双语对照翻译**，还支持 AI 问答和收藏单词📱。他计划用同一架构扩展知乎、小红书等平台。
+**长视频一次直出是关键。** AIBase 的[报道整理了 Kling 4.5 Preview 的参数变化](https://www.aibase.com/zh/news/32911)：单次最长 **45 秒**，文本输入上限提至 16000 tokens，新增 18 种语言与方言口音🎬。480p 低价样片可以低成本验证创意，正片最低 **0.57 元**/秒。需要制作长叙事视频的创作者可以先用 480p 档试错。
 
-![多平台订阅工具界面截图](https://pbs.twimg.com/media/HZgyCpsaQAAtOjp.jpg "多平台订阅工具界面截图")
+![Kling 4.5 Preview 长视频直出演示](https://upload.chinaz.com/2026/1215/6393292429656206246239654.jpg "Kling 4.5 Preview 长视频直出演示")
 
 ---
 
-### 10. AI 视频重现旧时代场景，HeyGen Telegram 频道发帖展示
+### 6. 正行创新开源 Lento 1.0，真机端到端决策进入亚秒级
 
-**AI 视频还原历史场景引发关注。** **HeyGen** 相关 Telegram 频道发帖称，[Astra6.3 已能生成旧时代写真风格视频](https://t.me/aigc1024/28182)，配套了 **1899 年**北京题材的花絮素材🎬。帖子本身没有给出可复核的生成参数或步骤，具体效果需读者自行查看原帖视频。对 AI 影像历史化方向感兴趣的创作者可留意后续进展。
+**亚秒级闭环决策是新指标。** 量子位的[报道介绍了 Lento 1.0 的性能声称](https://www.qbitai.com/2026/12/517336.html)：真机端到端闭环决策比 GPT-6 Astra 快 **12.5 倍**，进入亚秒级响应范围🤖。该项目已开源，来自正行创新团队。做实体机器人或边缘决策系统的开发者可以关注开源仓库。
+
+---
+
+### 7. SID 估算大模型每 15 天生成一个公开网络文本量
+
+**15 天是年产量平均摊算的结果。** SID 研究页面给出了[模型文本输出与公开网页存量的比较方法](https://www.sid.ai/research/llm-output-vs-human-text)：研究者先估算各模型服务生成的 token 数，再与搜索引擎可索引的网页文本总量对比📊。截至 2026 年 12 月，模型累计输出约为人类历来写下数字文本的 **1.7 倍**，但这个倍数衡量的是文本量，不代表新增了等量知识。私人文件与模型服务没有**统一披露口径**，这一估算保留较大不确定性。
+
+
+![SID 估算大模型每 15 天生成一个公开网络文本量 · 原文封面](https://www.sid.ai/share.png "SID 估算大模型每 15 天生成一个公开网络文本量 · 原文封面")
+
+---
+
+### 8. 年轻观众对 AI 影视内容接受度的调查数据有边界
+
+**净值负数不等于多少人停止观看。** Kidscreen 5 月的[报道在 12 月重新引发讨论](https://kidscreen.com/2026/05/04/report-young-viewers-are-rapidly-losing-interest-in-ai-made-content/)：影视部分给出的是正反态度相抵后的净值，读数负数说明不适者占多数，但不代表固定比例的人停止观看📄。音乐部分则将写歌词和创作整首新歌分开统计，美国 13 岁及以上听众中分别有 **29%** 和 **32%** 感到不适。两组数据口径不同，不能直接比较。做内容分发或 AI 生成内容产品的从业者，引用这份数据时需注明口径差异。
+
+---
+
+### 9. Skydive 发布 12 小时内出现大量同名开源复刻
+
+**复刻用的是截屏轮询，方向相反。** hidecloud 在即刻的[帖子指出了仿品的技术路径](https://m.okjike.com/originalPosts/6b2133cf5001870246c50f75)：**Skydive** 原版打通原生音视频流式推理，而多数「Open**Skydive**」仍在用语音转文字加截屏轮询套悬浮球🔁。这类复刻照搬了界面外壳，但绕开了真正的技术改变。开发者如果想理解 Skydive 的核心差异，区分视频流直接推理与截图轮询是关键。
+
+---
+
+### 10. 用 Qwen 本地模型跑量化策略一晚自迭代 48 轮
+
+**一晚 48 轮是自主迭代的具体数字。** WinshareTom 在即刻[分享了用 Qwen3.8next 跑量化回测的实验](https://m.okjike.com/originalPosts/6b210119346b59f670417bf2)：用 23-25 年数据找策略，26 年数据做回测，优化函数设为单位时间内年化盈利除以 **token 消耗**，只消耗电费📉。作者同时指出**本地模型的局限**：认为达到 GB10×3 的水平才适合谈生产力，实际体验和效率弱于云端 API。这是一次个人实验的自述，不代表策略有效或可复现。
+
+![量化策略迭代过程截图](https://cdnv2.ruguoapp.com/FjgY7VMvpvhccxMCw-dJLK2_m9qqv3.png "量化策略迭代过程截图")
 
 ---
 
 ## **⌘ 开源 TOP 项目**
 
-### heygen-com/hyperframes：写 HTML 渲染 MP4
+### openai/plugins：OpenAI 官方插件示例集
 
-**AI 视频编辑器冲上日榜首位。** [heygen-com/hyperframes 已公开核心代码](https://github.com/heygen-com/hyperframes)，当日新增 **1514** 星，总星数 104180。项目由 HeyGen 出品，用 TypeScript 编写，支持剪辑自己的素材，也能配合 Claude Code、Codex 或免费 Studio 应用创作翻拍视频🎬。适合想快速把 HTML 渲染成 MP4 的前端开发者。
-
-![heygen-com/hyperframes：写 HTML 渲染 MP4 · README 展示](https://static.heygen.ai/hyperframes-oss/readme/2026-11/hero-studio-intro-v1.webp "heygen-com/hyperframes：写 HTML 渲染 MP4 · README 展示")
-
-### openai/skills：Codex 技能目录
-
-**Codex 可用技能有了集中目录。** [openai/skills 已公开仓库代码](https://github.com/openai/skills)，当日新增 **95** 星，总星数 29854。项目用 Python 维护，收录可给 Codex 直接调用的各类技能🧩。想扩展代理能力的开发者可以先来这里挑现成技能，不用从零编写。
-
-### openai/openai-cookbook：OpenAI API 示例指南
-
-**官方示例库持续活跃在日榜。** [openai/openai-cookbook 已公开示例代码](https://github.com/openai/openai-cookbook)，当日新增 **61** 星，总星数 78122。仓库以 Jupyter Notebook 形式整理 OpenAI API 的完整用法示例📘。刚开始接 API 的开发者可以照着示例改，省去摸索基础用法的时间。
+[openai/plugins 仓库收录了 OpenAI 官方插件示例代码](https://github.com/openai/plugins)，用 JavaScript 编写，展示如何在 ChatGPT 插件体系内构建工具接入🔌。今日新增 **106 Stars**，累计 9205 Stars。想快速理解 ChatGPT 插件规范或学习接口写法的开发者，这里有可直接参考的实现。
 
 ---
+## **◉ 社媒精选**
+
+### Skydive 与 Freefall 对比：开放灵活 vs 一体化体验
+
+**两者定位不同，不是同一赛道的平替。** 向阳乔木在[推文中并排介绍了两个电脑操控工具](https://x.com/vista8/status/2132860277536534624)：MIT 开源的 Freefall 支持多种云端和本地模型，侧重开放性；Skydive 集成于 ChatGPT，主打一体化体验🖱️。他明确说明未经同任务实测，不断言两者完全平替，该帖也由 Skydive 整理发布。需要在 macOS 上灵活切换模型的开发者可以关注 Freefall 仓库。
+
+---
+
+### 小宇宙银河计划第二期聚焦年度 AI 使用心得
+
+**播客征集从工具用法转向年度复盘。** 花卷不是花猫在即刻[分享了小宇宙银河计划第二期的参赛入口](https://m.okjike.com/originalPosts/6b20d4a95001870246ba7d12)：商业科技赛道今年的关注点是「年度 AI 使用心得」，面向一线研究员和创业者征集播客作品🎙️。有做 AI 相关播客或想总结今年实战经验的创作者，可以通过帖子里的链接了解报名条件。
+
+![小宇宙银河计划第二期开启，商业科技赛道的关注点转到「年度 AI 使用心得」。 播客里一线研究员和](https://cdnv2.ruguoapp.com/Fshb6OMdGDXPQj3iDFLTtuVlsAe6v3.jpg "小宇宙银河计划第二期开启，商业科技赛道的关注点转到「年度 AI 使用心得」。 播客里一线研究员和")
+
+---
+
 ## **😄 AI趣闻**
 
-### 折个千纸鹤，怎么还得长第三只手？
+### 老板还没开口，电脑已经动了
 
-左手按住纸，右手捏住角，教程里又往下折了两步。**谁来按暂停？** ⏸️
+**Skydive** 🧩 把屏幕画面以[视频流实时传给 AI 边看边操作](https://x.com/Gorden_Sun/status/2132656842186899516)，用户说句话，鼠标键盘自己就跑起来了。以前的方案是截图、操作、再截图，像派人跑腿传口信。现在口信这个岗位，也省掉了。
 
-Annie Ma [用 Skydive 陪她折纸鹤](https://x.com/annietma/status/2132561445179314680)，教学视频能跟着她的进度走。
-
-天天担心 AI 抢饭碗，没想到身上第一个下岗的，是**鼻尖**。
-
-<video controls preload="metadata" playsinline style="max-width:100%; height:auto;" src="https://video.twimg.com/amplify_video/2132561099006636032/vid/avc1/1180x1440/oV8s6iXlnELxBGK5.mp4?tag=29"></video>
+![老板还没开口，电脑已经动了 · 原文配图](https://pbs.twimg.com/amplify_video_thumb/2132548944655994880/img/61J4cAP6Bx3GVPUa.jpg "老板还没开口，电脑已经动了 · 原文配图")
 
 ## **❓ 相关问题**
 
-### 想让 Gemini 边说边打字地聊，先从哪一步试起？
+### 想在 ChatGPT 里用 Skydive 操控电脑，需要什么账号？
 
-**先试一次语音连续对话。** [Google 的新版 Gemini](https://x.com/GeminiApp/status/2132521556450701476)支持打字和语音在同一段对话里切换。已用 Gemini 的想续会员，可看[爱窝啦·AI账号店的 Gemini Plus｜充值续费【月卡】](https://www.aivora.cn/products/gemini-plus-us-monthly)。
+**Skydive 集成在 ChatGPT 内**，根据橘AI 整理的[即刻帖子](https://m.okjike.com/originalPosts/6b20707ddad3a5d399f1e04d)，该功能已作为 ChatGPT 的一部分推出，能接受语音和文字指令操控电脑🖥️。目前官方未明确公布免费与付费层级的分界，功能仍在逐步推送阶段。
