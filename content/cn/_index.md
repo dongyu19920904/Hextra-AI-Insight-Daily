@@ -130,4 +130,6 @@ DeepSeek 切版本影响所有在跑的批量任务，今天先核实接入行�
 
 ### 想在 ChatGPT 里用 Skydive 操控电脑，需要什么账号？
 
-**Skydive 集成在 ChatGPT 内**，根据橘AI 整理的[即刻帖子](https://m.okjike.com/originalPosts/6b20707ddad3a5d399f1e04d)，该功能已作为 ChatGPT 的一部分推出，能接受语音和文字指令操控电脑🖥️。目前官方未明确公布免费与付费层级的分界，功能仍在逐步推送阶段。
+**个人用户用 Mac，Pro 100 就能起步。** 想试[演示里的屏幕操作](https://m.okjike.com/originalPosts/6b20707ddad3a5d399f1e04d)，不用直上最高档。按[OpenAI 首发说明](https://openai.com/index/meet-skydive/)，入口在 Mac 版 ChatGPT，个人 Pro 支持 100、200、500 三档，欧洲经济区、英国和瑞士暂不在首发范围内。
+
+Pro 500 多了 Fastest 模式，跑得快，额度也用得快。已经在用 Pro 500，快到期了？可以在[爱窝啦·AI账号店查看原号续费](https://www.aivora.cn/products/chatgpt-pro-500-25x-renewal-monthly)。
