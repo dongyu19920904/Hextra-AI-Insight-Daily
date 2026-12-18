@@ -1,9 +1,9 @@
 ---
 linkTitle: AI Daily
-title: 爱窝啦 AI 日报 2026/12/17
+title: 爱窝啦 AI 日报 2026/12/18
 breadcrumbs: false
-next: /2026-12/2026-12-17
-description: "Google 发布安全专属模型 Gemini Titanium，字节 Seedance 2.6 本周上线，GitHub 企业团队上限扩至 15000 人。 AI 工具正从通用能力向特定场景收窄：安全攻防、Agent 决策、桌面控制各走专项路线。 今天先看 Nemotron 3.5 决策模型和 Ag…"
+next: /2026-12/2026-12-18
+description: "Google 限量开放安全模型 Gemini Titanium，接入 Chrome 自动修复流程且准确率达 85.2%。 产品更新与开源项目正从多角度强化智能体嵌入工作流的能力与稳定性。 今天先看 Gemini Titanium 的真实场景指标和 Claude Code 的三步防错流程。"
 cascade:
   type: docs
 ---
@@ -11,143 +11,106 @@ cascade:
 ## **今日摘要**
 
 ```
-Google 发布安全专属模型 Gemini Titanium，字节 Seedance 2.6 本周上线，GitHub 企业团队上限扩至 15000 人。
-AI 工具正从通用能力向特定场景收窄：安全攻防、Agent 决策、桌面控制各走专项路线。
-今天先看 Nemotron 3.5 决策模型和 Agent 循环工程那篇，再评估现有工作流要不要拆分推理节点。
+Google 限量开放安全模型 Gemini Titanium，接入 Chrome 自动修复流程且准确率达 85.2%。
+产品更新与开源项目正从多角度强化智能体嵌入工作流的能力与稳定性。
+今天先看 Gemini Titanium 的真实场景指标和 Claude Code 的三步防错流程。
 ```
 
 ## **🔥 今日焦点 TOP 10**
 
-### 1. Google 发布专属网络安全前沿模型
+### 1. Google 限量开放安全模型 Gemini Titanium
 
-**Gemini Titanium 开始小范围试用。** **Google** 官方账号宣布，[Google 发布专属网络安全前沿模型](https://x.com/GoogleAI/status/2133231268032651678)，定位防御与双重用途安全场景🔒。目前正在向 Google 内部安全与基础设施团队分批推送，同时向部分外部顶级防御者**开放早期访问**。这不是面向所有 Gemini 用户的更新。
+**安全模型内部试用中。** 🧪 Google DeepMind 官方发布，[Google 限量开放安全模型 Gemini Titanium](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/)。模型在真实客户告警基准上准确率达 **85.2%**，根因分析为 **79.9%**。外部合作方需通过比普通项目更严格的审查才能接入。
 
-<video controls preload="metadata" playsinline style="max-width:100%; height:auto;" src="https://video.twimg.com/amplify_video/2133231090470895616/vid/avc1/3840x2160/5GJfGAJQQny4fqC3.mp4?tag=29"></video>
+![Google 限量开放安全模型 Gemini Titanium · 原文配图](https://storage.googleapis.com/gweb-uniblog-publish-prod/original_images/gemini-titanium__benchmarks-table.gif "Google 限量开放安全模型 Gemini Titanium · 原文配图")
 
----
+### 2. GitHub Copilot 配置可同步至云端
 
-### 2. Skydive 实时桌面控制能力及限制梳理
+**个性化技能终于随身带。** 📌 官方 changelog 明确，[用户可通过 dotfiles 同步技能与指令](https://blog.github.com/changelog/2026-12-17-sync-your-copilot-customizations-to-the-cloud-with-dotfiles/)。配置目录结构与本地 `.copilot` 保持一致。此前这些设置仅限本地，无法在 Codespaces 或移动版中保留。
 
-**Skydive 在 macOS 操作电脑。** 这篇[对 Skydive 功能与限制的整理](https://juejin.cn/post/7719435503519891471)显示，它于 **12 月 14 日**随 ChatGPT macOS 客户端上线，能够实时读取整个桌面并执行点击、输入、切换操作🖥️。与旧式 computer use 逐张截图不同，它采用实时桌面流方式，速度有所提升。需要 **macOS 26** 及以上系统，Intel 芯片 Mac 目前不满足条件。
+![GitHub Copilot 配置可同步至云端 · 原文配图](https://blog.github.com/media/changelog/sync-your-copilot-customizations-to-the-cloud-with-dotfiles/header.jpg "GitHub Copilot 配置可同步至云端 · 原文配图")
 
-![OpenAI 官方公告页顶部](https://p9-xtjj-sign.byteimg.com/tos-cn-i-73owjymdk6/7975292cb4104e99b4aa1113d6165bc5~tplv-73owjymdk6-jj-mark-v1:0:0:0:0:5o6Y6YeR5oqA5pyv56S-5Yy6IEAg6J2O5a2Q6I6x6I6x54ix5omT5oCq:q75.awebp?rk3s=f64ab15b&x-expires=1797995461&x-signature=%2BmU4UhtIrR73wuD5fw3Hdt8hfac%3D "OpenAI 官方公告页顶部")
+### 3. 腾讯混元Hy Image3.5开放商用 API
 
----
+**专业生图进入新价格带。** 📊 官方公告显示，[Hy Image3.5 支持透明生成与多轮一致编辑](https://www.aibase.com/zh/news/32965)，2K 图 API 定价 **0.20 元/张**，同梯队最低。盲测综合能力较 preview 阶段提升超 **30%**，多轮一致性提升近 **50%**。
 
-### 3. GitHub Enterprise 团队成员上限三倍扩容
+![腾讯混元发布Hy Image3.5:综合能力较preview提升超30%，2K图0.20元/张](https://upload.chinaz.com/2026/1217/6393310248714346046003627.jpg "腾讯混元Hy Image3.5综合能力提升与定价")
 
-**企业团队上限从 5000 升至 15000。** [GitHub 官方更新日志](https://blog.github.com/changelog/2026-12-16-enterprise-teams-now-support-up-to-15000-members/)显示，GitHub Enterprise Cloud 上所有企业团队**无需申请例外**，直接享受新上限👥。每个团队仍可分配至多 **1000 个**组织，这一限制未变。同时官方预告，未来公开预览阶段将提供更高成员上限的团队，代价是可分配组织数量减少。大型企业现在可以将原本分散的多个团队合并管理 Copilot 席位。
+### 4. GPT-6.3 Astra 引发读唇能力实测潮
 
-![GitHub Enterprise 团队成员上限三倍扩容 · 原文封面](https://blog.github.com/changelog-social/improvements.jpg "GitHub Enterprise 团队成员上限三倍扩容 · 原文封面")
+**部分 claimed 能力经得起验证。** 🎬 The Verge 实测发现，[视频无声场景下的唇读与纸面字迹还原可行](https://www.theverge.com/ai-artificial-intelligence/1058449/openai-gpt-astra-surveillance-machine)。许多热门视频来源不明，但个别案例确能复现，引发对隐私边界的关注。
 
----
+![GPT-6.3 Astra 引发读唇能力实测潮 · 原文配图](https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/Screenshot-2026-12-17-at-1.45.23-PM.png?quality=90&strip=all&crop=0%2C5.4078014184397%2C100%2C89.184397163121&w=640 "GPT-6.3 Astra 引发读唇能力实测潮 · 原文配图")
 
-### 4. Seedance 2.6 旗舰版和 Flash 版本周上线
+### 5. comma.ai 推出 openpilot 1.0 统一控制模型
 
-**视频生成占比小，不等于每条视频都便宜。** [AIBase 整理的发布信息](https://www.aibase.com/zh/news/32938)提到，Seedance 2.6 重点改善动态一致性和提示词遵循🎬。其中 **1.4%** 指的是视频生成占字节整体推理 Token 的比例，不是降价幅度。做短片的团队可以拿同一个运镜提示对比两版，看看人物转身后，手里的道具还在不在。
+**驾驶控制首次统一建模。** 📌 官方博客介绍，[模型端到端处理转向、加速与制动](https://blog.comma.ai/openpilot1.0/)。兼容丰田、现代等 **26 个品牌共 335 款车型**。驾驶员监测功能不再依赖辅助驾驶开关，始终运行。
 
-![Seedance 2.6 旗舰版与 Flash 版 · 原文配图](https://upload.chinaz.com/2026/1216/6393303276308746104318127.jpg "Seedance 2.6 旗舰版与 Flash 版 · 原文配图")
+![comma.ai 推出 openpilot 1.0 统一控制模型 · 原文封面](https://blog.comma.ai/img/3e0ba8938c14de00/launch/cover.jpg "comma.ai 推出 openpilot 1.0 统一控制模型 · 原文封面")
 
----
+### 6. Claude Code 官方更新安全实践建议
 
-### 5. NVIDIA Nemotron 3.5 Decision 专为 Agent 决策优化
+**防用户掉线的 three-step 方法。** 📌 官方文档建议，[先让 AI 编写验收测试](https://claude.dev/)，人工锁定测试文件，再启用**自动检查机制**。若测试未通过，AI 将继续修正。这是对 AI 主动修改已登录用户状态等风险的应对。
 
-**8B 模型直接给选项打分。** 根据[这篇模型介绍](https://www.bestblogs.dev/en/article/747eb87bb4?utm_source=rss&utm_medium=feed&utm_campaign=resources&entry=rss_article_item)，NVIDIA Nemotron 3.5 Decision 不生成文字，直接返回各选项概率，支持**快速与准确**两种运行模式⚡。据报道，在 RTX PRO 6000 上测得的中位延迟为 **18 毫秒**。CrowdStrike、SAP、ServiceNow 等企业已将其用于安全检查与路由决策。正在构建 Agent 工作流的开发者，可以考虑用它替代通用语言模型来处理选择分支。
+### 7. 开源基金会呼吁国会保护开放模型
 
-![NVIDIA Nemotron 3.5 Decision 专为 Agent 决策优化 · 原文封面](https://www.bestblogs.dev/en/article/747eb87bb4/opengraph-image?696e70e5d7b1d782 "NVIDIA Nemotron 3.5 Decision 专为 Agent 决策优化 · 原文封面")
+**政策风险正在上升。** 📦 公开信指出，[H.R. 11301 提案要求记录用户与模型的对应关系](https://openintelligence.foundation/protect-open-models/)。研究者担忧这会迫使实验前就必须披露兴趣方向。基金会希望国会保留修改与**本地运行模型的自由**。
 
----
+### 8. ChatGPT Plus 前 6 个月半价 10 美元
 
-### 6. AI 循环工程：让 Agent 知道何时停手
+**新用户成本大幅降低。** 📊 官方活动页面显示，[PayPal 用户可享前半年半价](https://www.v2ex.com/t/1265530#reply0)。月费 **10 美元**，低于多数地区常规定价。仅限美国地区 PayPal 用户，需在结算页确认活动状态。
 
-**Agent 反复修改代码需要停止条件。** [这篇文章](https://jonathannen.com/principles-of-loop-engineering/)的作者从"**500 个** PR 积压"的假设场景出发，指出反馈传递越慢、Agent 走偏后需撤回的工作越多🔄。他建议把测试和评估工具放进代码仓库，并预先设定触发暂停的阈值，同时保留人工随时叫停的手段。执行任务的 Agent 不应能自行修改约束自身的规则，规则调整应交由另一套流程处理。正在搭建 AI **自动化流水线的团队**，可以参考这份清单检查自己的中止条件。
+![ChatGPT plus 每月月半价 10 刀，这不碾压土区账号](https://imgs.lenovomm.cn/ali/img/app-img-lestore/9972-2026-12-17062123-1797502883982.jpg "ChatGPT Plus 前半年半价活动截图")
 
----
+### 9. DeepSeek 开源昇腾推理后端
 
-### 7. Anthropic 把一个问题交给科学家：百年科研能缩到十年吗？
+**国产芯片适配进一步完善。** 📦 项目更新说明称，[昇腾推理后端已开源](https://www.qbitai.com/2026/12/517805.html)，可与国产大模型配合。目前社区尚未披露完整性能对比数据，但表明国产算力生态进入双向优化阶段。
 
-**这是播客的提问，不是已经兑现的十倍提速。** Anthropic 在[本期节目预告](https://x.com/AnthropicAI/status/2133219165183918547)里请研究人员讲他们的尝试和一项初步发现🔬。听的时候不妨分开看两件事：AI 是更快地提出了猜想，还是也缩短了**验证猜想**的时间？
+### 10. OpenCode 桌面端切换原生架构
 
-<video controls preload="metadata" playsinline style="max-width:100%; height:auto;" src="https://video.twimg.com/amplify_video/2133218632163315713/vid/avc1/1080x1350/e87oueJsYv_MO5Af.mp4?tag=29"></video>
-
----
-
-### 8. TakuOS 想让用户开口定制 Android 系统
-
-**不只换桌面，还想改系统行为。** [AI 探索指南介绍的 TakuOS](https://t.me/aigc1024/28256) 试图让用户直接用自然语言描述想要的 Android 系统📱。它和调整一块桌面小组件的区别，在于改动能深入到哪一层。原帖作者还在计划找备用机测试，**兼容哪些设备、能改到什么程度**，这条帖子没给出实测。
+**资源占用显著下降。** 📌 更新日志称，[新桌面端内存低至 40 MB CPU + 90 MB GPU](https://opencode.ai/changelog/v2.6.0)，比 Electron 前身大幅降低。插件系统改为 JS 文件 + 清单定义，**支持热重载**，但提速 **100 倍** 的宣称缺乏测量条件说明。
 
 ---
 
-### 9. Windows 上按 Alt+G 就能叫出 Gemini
-
-**不用切走手头的窗口了。** Google 正在给 Windows 版 Gemini 推送[迷你聊天和单窗口共享](https://x.com/GeminiApp/status/2133248076739661946)。看表格时按 **Alt+G**，就能把小窗调到前面，选中要分享的窗口再问问题🪟。连接本地文件夹是另一项功能，面向年满 18 岁的个人账号，欧洲经济区、英国、瑞士和尼日利亚暂不开放。
-
-<video controls preload="metadata" playsinline style="max-width:100%; height:auto;" src="https://video.twimg.com/amplify_video/2133240783935520772/vid/avc1/2784x1566/SSME3A--pk5QTmD7.mp4?tag=29"></video>
-
----
-
-### 10. ChatGPT 聊天记录的隐私风险引发讨论
-
-**用户意识到 ChatGPT 记录堪比私密日记。** 一位 V2EX 用户在[这篇帖子](https://www.v2ex.com/t/1265304#reply0)中自述，翻查过往聊天记录后发现已无意间向 **ChatGPT** 透露了存款、家庭事件、身体状况等高度私密信息🔒。单看每次提问，不过是请它帮个忙。把这些问答串在一起，作者打趣说，都够写本**自传**了。
-
----
-
-## **⚡ 产品与功能更新**
-
-### Oxide 技术评审提案讨论 AI 代写注释的代价
-
-**AI 代写代码注释会让作者少一次自我检验。** 这份[Oxide 内部技术评审提案](https://rfd.shared.oxide.computer/rfd/0801)指出，开发者在写注释时往往能发现自己未理清的逻辑；若交由模型在实现完成后反推说明，读者看到的文字流畅，但作者的判断没有经过检验📄。提案还说明评审深度应与交付风险匹配，内部调试工具和客户硬件的评审标准不同。该提案仍处于讨论阶段，尚未成为 Oxide 正式规范。
-
----
 ## **⌘ 开源 TOP 项目**
 
-### Zaneris/passenger：内置 MCP 服务器的跨平台 .NET IDE
+### google-gemini/gemini-skills：Gemini 技能与 SDK 支持
 
-[Zaneris/passenger 已在 GitHub 公开](https://github.com/Zaneris/passenger)，是一款用 C# 和 Avalonia 构建的开源 IDE，支持 Windows、macOS 和 Linux🖥️。内置 Roslyn 编辑器、自有调试器（含热重载）、CPU 和内存分析器，以及为编码 Agent 设计的 MCP 服务器。今日新增 **523 Stars**，累计 1891 Stars。适合正在探索 Agent 辅助开发工作流、且主要使用 .NET 技术栈的开发者。
+**模型交互标准化更进一步。** 💻 项目已在 GitHub Trending 日榜获得 **265 星标**，总星标 **5952**。[已公开核心代码与技能定义方式](https://github.com/google-gemini/gemini-skills)，开发者能用 Python 快速接入 Gemini API。适合希望统一管理技能调用的团队。
 
-![Zaneris/passenger：内置 MCP 服务器的跨平台 .NET IDE · 项目截图](https://raw.githubusercontent.com/Zaneris/passenger/main/site/images/step-back-dark.webp "Zaneris/passenger：内置 MCP 服务器的跨平台 .NET IDE · 项目截图")
+### obra/superpowers：智能体技能开发框架
 
----
-
-### shanraisshan/claude-code-best-practice：Claude 编码智能体工程实践指南
-
-[shanraisshan/claude-code-best-practice](https://github.com/shanraisshan/claude-code-best-practice) 收录了从氛围编程到 Agent 工程的 Claude 使用实践📋。今日新增 **753 Stars**，累计 71288 Stars，热度表现突出。内容以 HTML 形式整理，适合已在用 Claude Code 写代码、想系统提升 Agent 任务完成质量的开发者。
-
----
-
-### BitterSecurity/Decepticon：面向红队的自主黑客 Agent
-
-[BitterSecurity/Decepticon](https://github.com/BitterSecurity/Decepticon) 是一个用 Python 构建的自主渗透测试 Agent，定位红队场景🔐。今日新增 **2614 Stars**，累计 17940 Stars。评估这类工具，要先明确授权范围和人工复核环节。
+**一套面向智能体的软件工程方法论。** 💻 项目当日新增 **571 星标**，总星标超 **33 万**。[框架与开发文档已开源](https://github.com/obra/superpowers)，强调“切实有效”，适合正在构建多 Agent 协作系统的团队试用。
 
 ---
 ## **◉ 社媒精选**
 
-### Skydive 现阶段更像领航员辅助而非自动驾驶
+### Gorden Sun：Cognition 收购安全公司 Zellic
 
-敖特在[这条即刻帖子](https://m.okjike.com/originalPosts/6b211085346b59f670431c6a)中写道，他看到的多数 Skydive 录屏，用户仍需持续口头指引每一步，更像"你说方向车来动"，而不是"告诉目的地后自动到达"🚗。他认为这不是唱衰，Skydive 在交互层面的突破不亚于多点触控的成熟，但当前 Agent 工程处于"青黄不接"阶段，业界思路正快速收敛到现有模型能力下的最优范式。
+**顶尖安全研究团队转守为攻。** 📄 Gorden Sun 引述官方消息，[Cognition 收购 Zellic 及其 V12 系统](https://x.com/Gorden_Sun/status/2133607468953751953)。Zellic 创始团队为全球顶级黑客赛冠军，曾在加密货币高危环境中持续攻防。收购后技术将整合进 Devin Security。
 
-![Skydive 交互层分析配图](https://cdnv2.ruguoapp.com/lnvezAzsNUhELovMHdl1BeXW9tMTv3.png "Skydive 交互层分析配图")
+<video controls preload="metadata" playsinline style="max-width:100%; height:auto;" src="https://video.twimg.com/amplify_video/2133258998551859200/vid/avc1/1920x1080/tNgWSH0mo1s46KaJ.mp4?tag=29"></video>
+
+### 宝玉：张涛北大演讲推荐
+
+**AI 产品方法论值得深度消化。** 🎬 宝玉推荐张涛在北大演讲《AI 时代的产品创新》，[强调不要轻信自媒体总结](https://x.com/dotey/status/2133664125670875445)。听众 DinoDeer 已反复观看 5 次仍感未完全消化。完整视频 2 小时，文字稿也超过万字。
+
+![张涛在北大的演讲《AI 时代的产品创新：Manus 诞生的幕后、四大法则与新一代创业指南》，值得](https://pbs.twimg.com/media/HZxMIBtXkAAg7Da?format=jpg&name=orig "张涛在北大的演讲《AI 时代的产品创新：Manus 诞生的幕后、四大法则与新一代创业指南》，值得")
+
+### ShawnPang：TakuOS 一句话定制手机系统
+
+**安卓底层系统可被一句话重构。** 📦 即刻用户实测称，[TakuOS 允许直接一句话定制 OS](https://m.okjike.com/originalPosts/6b2285c9346b59f6706b9e7a)，比 Anthropic 的 Home Screen widgets 更深入系统层。项目为开源 agent-native Android，GitHub 地址已同步给出。用户计划用备用机刷机体验。
 
 ---
 
-### 当年画了三天的毕设镜头，交给 Astra 试了一次
-
-**同一个镜头，两种做法。** 少楠在[毕业设计的前后对照](https://m.okjike.com/originalPosts/6b2149f1b95a204afe02fea1)里回忆，原来的 2D 手绘花了两天，后面的火车又建模渲染了一天。这次拿旧稿让 Astra 试做 3D 版，他说大约用了 **5 分钟**🚂。有现成画稿再做改编，和从一张白纸开始，省下的可不只是画火车的工夫。
-
----
 ## **😄 AI趣闻**
 
-### 一只虾被 AI 追着跑遍了中国画史
+### 为分子生物实验点开 Claude 的人，结果收到了 100 万美元支票
 
-**跑得过筷子，没跑出画框。** 等风来给一只虾安排了一场逃亡：怕被吃掉，逃着逃着，竟把[中国美术史跑了个遍](https://x.com/splucksp/status/2133142294559944797)🎨。作者说，做这段视频花了一周，用了约 **3 亿 Token**。咱们点虾论斤，人家这盘，论算力。
+一位研究员随手让 Claude 生成了一个“可能治糖尿病的蛋白质结构”，顺手提交进实验室数据库🧪。几周后，机构回信说：这个 **Claude Conjecture** 被选中资助，最高可领 **$100m** 实验经费 [实测首批放出的数百条候选发现](https://x.com/AnthropicAI/status/2133613460378243115)
 
-<video controls preload="metadata" playsinline style="max-width:100%; height:auto;" src="https://video.twimg.com/amplify_video/2133141971829235712/vid/avc1/1888x1072/o2LYdcQEm3WAg-Lk.mp4?tag=29"></video>
-
----
 ## **❓ 相关问题**
 
-### Gemini 能弹出小窗，却连不上文件夹，要买 Pro 吗？
+**Claude Code 的安全实践建议具体怎么操作？**
 
-**先别为了这个按钮花钱。** [Google 给 Windows 用户列出的条件](https://x.com/GeminiApp/status/2133248076739661946)里，小窗和共享窗口也覆盖 Workspace，连接文件夹却要看年龄、账号类型和地区。能按 Alt+G，不代表能连硬盘；升级会员也不能替你改变这些条件。
-
-如果本来就想给自己的 Google 账号开 Pro，先看[爱窝啦·AI账号店的 Gemini Pro 月卡](https://www.aivora.cn/products/gemini-pro-ios-monthly)怎么充。这款走 iOS 渠道，要求账号当前是 Free，且没开过零元购会员。已有订阅的别直接叠买。
+**Claude 官方推荐三步防误操作。** 官方文档明确要求，[先让 AI 编写验收测试](https://claude.dev/)，再人工锁定测试文件，最后启用自动检查机制。若测试未通过，AI 将继续修正。适合频繁交付变更的团队。
