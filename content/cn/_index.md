@@ -1,9 +1,9 @@
 ---
 linkTitle: AI Daily
-title: 爱窝啦 AI 日报 2026/12/18
+title: 爱窝啦 AI 日报 2026/12/19
 breadcrumbs: false
-next: /2026-12/2026-12-18
-description: "Google 限量开放安全模型 Gemini Titanium，接入 Chrome 自动修复流程且准确率达 85.2%。 产品更新与开源项目正从多角度强化智能体嵌入工作流的能力与稳定性。 今天先看 Gemini Titanium 的真实场景指标和 Claude Code 的三步防错流程。"
+next: /2026-12/2026-12-19
+description: "Anthropic 公开数百条生物学猜想目录，资助最高一亿美元，入选先得12万美元现金。 从 Gemini Helium 省token到 Mistral 开放权重，厂商都在压低智能体的调用与部署门槛。 今天先看猜想目录与开放权重两栏，Grok 1.7T 参数只是传闻，别当排期事实。"
 cascade:
   type: docs
 ---
@@ -11,106 +11,137 @@ cascade:
 ## **今日摘要**
 
 ```
-Google 限量开放安全模型 Gemini Titanium，接入 Chrome 自动修复流程且准确率达 85.2%。
-产品更新与开源项目正从多角度强化智能体嵌入工作流的能力与稳定性。
-今天先看 Gemini Titanium 的真实场景指标和 Claude Code 的三步防错流程。
+Anthropic 公开数百条生物学猜想目录，资助最高一亿美元，入选先得12万美元现金。
+从 Gemini Helium 省token到 Mistral 开放权重，厂商都在压低智能体的调用与部署门槛。
+今天先看猜想目录与开放权重两栏，Grok 1.7T 参数只是传闻，别当排期事实。
 ```
 
 ## **🔥 今日焦点 TOP 10**
 
-### 1. Google 限量开放安全模型 Gemini Titanium
+### 1. Anthropic 公开数百条生物学猜想目录
 
-**安全模型内部试用中。** 🧪 Google DeepMind 官方发布，[Google 限量开放安全模型 Gemini Titanium](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/)。模型在真实客户告警基准上准确率达 **85.2%**，根因分析为 **79.9%**。外部合作方需通过比普通项目更严格的审查才能接入。
+**猜想目录放出来了。**🧬 [Anthropic 的猜想目录页](https://www.anthropic.com/conjectures) 收录了数百条待验证条目。官方说明称，多组 Claude 智能体用两个月分析公开基因组数据后筛出它们。每条猜想附有证据，独立检验仍需研究人员动手。资助总额最高 **1 亿美元**，入选项目首笔 **12 万美元** 现金，另配 10 万美元 Claude 额度。
 
-![Google 限量开放安全模型 Gemini Titanium · 原文配图](https://storage.googleapis.com/gweb-uniblog-publish-prod/original_images/gemini-titanium__benchmarks-table.gif "Google 限量开放安全模型 Gemini Titanium · 原文配图")
 
-### 2. GitHub Copilot 配置可同步至云端
-
-**个性化技能终于随身带。** 📌 官方 changelog 明确，[用户可通过 dotfiles 同步技能与指令](https://blog.github.com/changelog/2026-12-17-sync-your-copilot-customizations-to-the-cloud-with-dotfiles/)。配置目录结构与本地 `.copilot` 保持一致。此前这些设置仅限本地，无法在 Codespaces 或移动版中保留。
-
-![GitHub Copilot 配置可同步至云端 · 原文配图](https://blog.github.com/media/changelog/sync-your-copilot-customizations-to-the-cloud-with-dotfiles/header.jpg "GitHub Copilot 配置可同步至云端 · 原文配图")
-
-### 3. 腾讯混元Hy Image3.5开放商用 API
-
-**专业生图进入新价格带。** 📊 官方公告显示，[Hy Image3.5 支持透明生成与多轮一致编辑](https://www.aibase.com/zh/news/32965)，2K 图 API 定价 **0.20 元/张**，同梯队最低。盲测综合能力较 preview 阶段提升超 **30%**，多轮一致性提升近 **50%**。
-
-![腾讯混元发布Hy Image3.5:综合能力较preview提升超30%，2K图0.20元/张](https://upload.chinaz.com/2026/1217/6393310248714346046003627.jpg "腾讯混元Hy Image3.5综合能力提升与定价")
-
-### 4. GPT-6.3 Astra 引发读唇能力实测潮
-
-**部分 claimed 能力经得起验证。** 🎬 The Verge 实测发现，[视频无声场景下的唇读与纸面字迹还原可行](https://www.theverge.com/ai-artificial-intelligence/1058449/openai-gpt-astra-surveillance-machine)。许多热门视频来源不明，但个别案例确能复现，引发对隐私边界的关注。
-
-![GPT-6.3 Astra 引发读唇能力实测潮 · 原文配图](https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/Screenshot-2026-12-17-at-1.45.23-PM.png?quality=90&strip=all&crop=0%2C5.4078014184397%2C100%2C89.184397163121&w=640 "GPT-6.3 Astra 引发读唇能力实测潮 · 原文配图")
-
-### 5. comma.ai 推出 openpilot 1.0 统一控制模型
-
-**驾驶控制首次统一建模。** 📌 官方博客介绍，[模型端到端处理转向、加速与制动](https://blog.comma.ai/openpilot1.0/)。兼容丰田、现代等 **26 个品牌共 335 款车型**。驾驶员监测功能不再依赖辅助驾驶开关，始终运行。
-
-![comma.ai 推出 openpilot 1.0 统一控制模型 · 原文封面](https://blog.comma.ai/img/3e0ba8938c14de00/launch/cover.jpg "comma.ai 推出 openpilot 1.0 统一控制模型 · 原文封面")
-
-### 6. Claude Code 官方更新安全实践建议
-
-**防用户掉线的 three-step 方法。** 📌 官方文档建议，[先让 AI 编写验收测试](https://claude.dev/)，人工锁定测试文件，再启用**自动检查机制**。若测试未通过，AI 将继续修正。这是对 AI 主动修改已登录用户状态等风险的应对。
-
-### 7. 开源基金会呼吁国会保护开放模型
-
-**政策风险正在上升。** 📦 公开信指出，[H.R. 11301 提案要求记录用户与模型的对应关系](https://openintelligence.foundation/protect-open-models/)。研究者担忧这会迫使实验前就必须披露兴趣方向。基金会希望国会保留修改与**本地运行模型的自由**。
-
-### 8. ChatGPT Plus 前 6 个月半价 10 美元
-
-**新用户成本大幅降低。** 📊 官方活动页面显示，[PayPal 用户可享前半年半价](https://www.v2ex.com/t/1265530#reply0)。月费 **10 美元**，低于多数地区常规定价。仅限美国地区 PayPal 用户，需在结算页确认活动状态。
-
-![ChatGPT plus 每月月半价 10 刀，这不碾压土区账号](https://imgs.lenovomm.cn/ali/img/app-img-lestore/9972-2026-12-17062123-1797502883982.jpg "ChatGPT Plus 前半年半价活动截图")
-
-### 9. DeepSeek 开源昇腾推理后端
-
-**国产芯片适配进一步完善。** 📦 项目更新说明称，[昇腾推理后端已开源](https://www.qbitai.com/2026/12/517805.html)，可与国产大模型配合。目前社区尚未披露完整性能对比数据，但表明国产算力生态进入双向优化阶段。
-
-### 10. OpenCode 桌面端切换原生架构
-
-**资源占用显著下降。** 📌 更新日志称，[新桌面端内存低至 40 MB CPU + 90 MB GPU](https://opencode.ai/changelog/v2.6.0)，比 Electron 前身大幅降低。插件系统改为 JS 文件 + 清单定义，**支持热重载**，但提速 **100 倍** 的宣称缺乏测量条件说明。
+![Anthropic 公开数百条生物学猜想目录 · 原文配图](https://assets.claude.com/f92ff1b49a10ebb02f90cbc6bcc7b1e2c2db6ddd.webp?w=1440&q=70&fm=webp&fit=max "Anthropic 公开数百条生物学猜想目录 · 原文配图")
 
 ---
 
+### 2. Copilot 用量报表新增应用版本字段
+
+**版本追踪变容易了。**📊 [官方更新日志说明的字段](https://blog.github.com/changelog/2026-12-17-copilot-app-versions-now-available-in-the-usage-metrics-api-ga/) 新增了 last_known_app_version。它记录用户当天见到的最新 Copilot 应用版本和采样时间。字段只进按用户的报表，**聚合报表不含**。历史数据也 **不做回填**，排查升级问题要从现在开始攒记录。
+
+---
+
+### 3. Gemini Helium 主打省 token 的高频调用
+
+**新模型在分批铺开。**⚡ [Gemini 官方账号的发布帖](https://x.com/GeminiApp/status/2133967641941553477) 转发了 Demis Hassabis 的介绍。帖子称 Gemini Helium 智能、速度快且 **token 高效**，适合高吞吐任务与并行子智能体。官方写明 rolling out，即在 Gemini App、Antigravity 等渠道 **分批推出**。跑批处理和编码任务的开发者可以先盯住它。
+
+![Gemini Helium 发布配图](https://pbs.twimg.com/media/HZ1V85FXwAAxy-9?format=png&name=orig "Gemini Helium 发布配图")
+
+---
+
+### 4. GPT-Live-1.2 把全双工视频带进 ChatGPT
+
+**边看边答成现实了。**🎥 [GPT-Live-1.2 把全双工视频带进 ChatGPT](https://openai.com/index/introducing-gpt-live-1-2) 介绍了 GPT-Live-1.2。它为 ChatGPT 和 OpenAI API 带来 **全双工视频**。模型能一边看你共享的内容，一边实时聆听并回答。摘要未说明**开放范围与档位**，推送节奏以官方后续为准。
+
+---
+
+### 5. 改写 AGENTS.md 后 GPT-6.3 回答更简洁
+
+**提示词救回了体验。**🛠️ 有用户在 [AGENTS.md 提示词调整记录](https://www.v2ex.com/t/1265789#reply1) 里自述效果。楼主称 GPT-6.3 Astra 的好评撑不过一周，额度消耗过快、废话增多。在 AGENTS.md 加提示词后有好转，要求 **结论先行**、禁用默认分节和套话。这是 **个例自述**，额度与体验未必人人复现。
+
+![GPT-6.3 Astra 本机回答质量分析](https://i.postimg.cc/SNwH0sm9/codex-clipboard-46eb3c52-a87d-4b74-9c56-12f21403da30.png "GPT-6.3 Astra 本机回答质量分析")
+
+---
+
+### 6. Mistral 5 两款开放权重模型进预览
+
+**权重开放可自部署。**🧠 [Mistral 的模型发布页](https://mistral.ai/news/mistral-5/) 介绍了 Nano 与 Flash 两款模型。它们与 NVIDIA 等合作开发，代号 NemoChonks，当前均为预览版。Nano 共 **950 亿** 参数，单次激活约 70 亿，官方称可在单张 Hopper GPU 上运行，也提供 API。Flash 共 4220 亿参数，激活约 **240 亿**，智能指数拿到 40.4 分。
+
+---
+
+### 7. 传 Grok 4.8 下周露面，参数 1.7T
+
+**又一条参数传闻。**📄 [传 Grok 4.8 下周露面，参数 1.7T](https://m.okjike.com/originalPosts/6b24a659b95a204afe5f24eb) 转述了 xAI 的后续节奏。发帖人称 **Grok** 4.8 大小 **1.7T**，同样用了 Loop Transformer。1.8T 版本据称四周后以 Grok 4.9 名义发布。这些都无官方确认，排期和规模都可能变。
+
+![发布了: Grok 4.8 下周要来了，大小是 1.7T，也用了 Loop Transforme](https://cdnv2.ruguoapp.com/FkpibBRj2zbk3W93B8399cRgYHWWv3.png?imageMogr2/meta-keep-list/ZXhpZixVc2VyQ29tbWVudA==/auto-orient "发布了: Grok 4.8 下周要来了，大小是 1.7T，也用了 Loop Transforme")
+
+---
+
+### 8. 阮一峰判断 Awesome 仓库正在失效
+
+**精选清单不好用了。**📚 [第 424 期周刊的论述](http://www.ruanyifeng.com/blog/2026/12/weekly-issue-424.html) 给出个人判断。作者认为 **Awesome** 类仓库 **更新不及时**，收录项目很快过时。在他看来这类仓库已不重要，可能也没用了。入门选型时别再只信一份清单。
+
+![科技爱好者周刊第 424 期配图](https://cdn.beekka.com/blogimg/asset/202612/bg2026121719.webp "科技爱好者周刊第 424 期配图")
+
+---
+
+### 9. 创作者撰文谈失去 Anna's Archive 之后
+
+**数字馆藏悬而未决。**📄 [这篇使用回顾长文](https://murugappan.com/long-live-annas-archive/) 来自一位创作者的自述。作者称该站在自己书签栏顶端待了至少三年，手头紧时靠它读到买不起的书。文中把站点据称失去服务器访问权与 Anthropic 的 **Project Panama** 并置讨论。他宁可拮据读者免费读，也不愿作品 **无署名无报酬** 地进商业训练。
+
+---
+
+### 10. Meta 的实时语音模型 API 开放调用
+
+**语音接口商品化了。**🎙️ [Meta 的实时语音模型 API 开放调用](https://www.aibase.com/zh/news/32987) 介绍了 Muse Realtime Voice。报道称 Meta 把语音到语音能力开放为 API，支持异步任务委派。覆盖 **200 多种** 语音和 **70 多种** 语言，报道另提 87 分的评测表现。做语音智能体的团队可先去官方研究页核对细节。
+
+![Muse Realtime Voice 报道配图](https://upload.chinaz.com/2026/1218/6393318713182611477882822.jpg "Muse Realtime Voice 报道配图")
+
+---
+
+## **◎ 行业变化与个人影响**
+
+### 个人智能体的胜负手在模型与生态
+
+**作者点了两个要素。**🔍 [这篇 Personal Agent 观察笔记](https://mp.weixin.qq.com/s/uxUDsrklSE_5NrTik0rh-w) 是一份数据有限的判断。作者认为 **模型和生态** 是个人智能体最重要的竞争要素。创业团队还可借对手优势带来的劣势，寻找 Snapchat 式机会。做入口产品的团队可先补生态短板。
+
+![写一些 PA 观察。感觉模型和生态还是 Personal agent 最重要的两个竞争要素。但 ](https://mmbiz.qpic.cn/sz_mmbiz_jpg/QUs3kaltEh0EHAwQmTiby8jzzvQHgG10X3t6m9NluaLu8551x4o1btiandiazXTsLH6fOtqHf5QLPCUA3JmNtSMYwTKHj12X8GibTS0bknzOJ9o/0?wx_fmt=jpeg "写一些 PA 观察。感觉模型和生态还是 Personal agent 最重要的两个竞争要素。但 ")
+
+### 欧盟请愿草案想保住刷机后的应用可用
+
+**请愿还在起草。**📄 [倡议官网列出的目标](https://www.ownyourphone.org/) 说明其诉求。用户改装仍有人维护的系统时，不应先获厂商批准或失去保修。银行、支付类应用可能借 **Play Integrity** 拒绝非原厂系统。倡议称机器学习降低开发门槛，实验性软件更需空间，征集百万签名尚未开始。
+
+---
 ## **⌘ 开源 TOP 项目**
 
-### google-gemini/gemini-skills：Gemini 技能与 SDK 支持
+### fastrepl/anarlog：本地优先的会议 AI 记事本
 
-**模型交互标准化更进一步。** 💻 项目已在 GitHub Trending 日榜获得 **265 星标**，总星标 **5952**。[已公开核心代码与技能定义方式](https://github.com/google-gemini/gemini-skills)，开发者能用 Python 快速接入 Gemini API。适合希望统一管理技能调用的团队。
+**隐私记事有新选。**🔒 [fastrepl/anarlog 已公开源码](https://github.com/fastrepl/anarlog)。项目用 Rust 和 GPUI 构建，数据落在本地 SQLite，自带密钥。它面向私密会议记录，定位为 Granola 的替代品。当日新增 **24** 星，总星数 **10568**。常做机密会议纪要的人可以一试。
 
-### obra/superpowers：智能体技能开发框架
+![fastrepl/anarlog：本地优先的会议 AI 记事本 · README 展示图](https://raw.githubusercontent.com/fastrepl/anarlog/main/assets/readme/anarlog-2.0-demo.gif "fastrepl/anarlog：本地优先的会议 AI 记事本 · README 展示图")
 
-**一套面向智能体的软件工程方法论。** 💻 项目当日新增 **571 星标**，总星标超 **33 万**。[框架与开发文档已开源](https://github.com/obra/superpowers)，强调“切实有效”，适合正在构建多 Agent 协作系统的团队试用。
+### NVIDIA/physicsnemo：物理 AI 模型的训练框架
+
+**物理模型有了框架。**🧪 [NVIDIA/physicsnemo 已公开源码](https://github.com/NVIDIA/physicsnemo)。它用于研究、训练和部署物理 AI 模型，主要语言是 Python。当日新增 **38** 星，总星数 **3820**。做物理仿真的团队值得一试。
+
+![NVIDIA/physicsnemo：物理 AI 模型的训练框架 · README 展示图](https://raw.githubusercontent.com/NVIDIA/physicsnemo/main/docs/img/al_shiftsuv_field_predictions.png "NVIDIA/physicsnemo：物理 AI 模型的训练框架 · README 展示图")
+
+### Leonxlnx/cinetic：让编程智能体生成启动影片
+
+**代码变开场片。**🎬 [Leonxlnx/cinetic 已公开源码](https://github.com/Leonxlnx/cinetic)。它由编程智能体导演，从代码生成电影级启动影片与动态设计。当日新增 **677** 星，总星数 **4018**。想低成本做产品发布的团队可以试。
+
+
+![Leonxlnx/cinetic：让编程智能体生成启动影片 · README 展示图](https://raw.githubusercontent.com/Leonxlnx/cinetic/media/cinetic-v3-launch.gif "Leonxlnx/cinetic：让编程智能体生成启动影片 · README 展示图")
 
 ---
 ## **◉ 社媒精选**
 
-### Gorden Sun：Cognition 收购安全公司 Zellic
+### 火山总裁想先拿一家奶茶店验证 AI
 
-**顶尖安全研究团队转守为攻。** 📄 Gorden Sun 引述官方消息，[Cognition 收购 Zellic 及其 V12 系统](https://x.com/Gorden_Sun/status/2133607468953751953)。Zellic 创始团队为全球顶级黑客赛冠军，曾在加密货币高危环境中持续攻防。收购后技术将整合进 Devin Security。
-
-<video controls preload="metadata" playsinline style="max-width:100%; height:auto;" src="https://video.twimg.com/amplify_video/2133258998551859200/vid/avc1/1920x1080/tNgWSH0mo1s46KaJ.mp4?tag=29"></video>
-
-### 宝玉：张涛北大演讲推荐
-
-**AI 产品方法论值得深度消化。** 🎬 宝玉推荐张涛在北大演讲《AI 时代的产品创新》，[强调不要轻信自媒体总结](https://x.com/dotey/status/2133664125670875445)。听众 DinoDeer 已反复观看 5 次仍感未完全消化。完整视频 2 小时，文字稿也超过万字。
-
-![张涛在北大的演讲《AI 时代的产品创新：Manus 诞生的幕后、四大法则与新一代创业指南》，值得](https://pbs.twimg.com/media/HZxMIBtXkAAg7Da?format=jpg&name=orig "张涛在北大的演讲《AI 时代的产品创新：Manus 诞生的幕后、四大法则与新一代创业指南》，值得")
-
-### ShawnPang：TakuOS 一句话定制手机系统
-
-**安卓底层系统可被一句话重构。** 📦 即刻用户实测称，[TakuOS 允许直接一句话定制 OS](https://m.okjike.com/originalPosts/6b2285c9346b59f6706b9e7a)，比 Anthropic 的 Home Screen widgets 更深入系统层。项目为开源 agent-native Android，GitHub 地址已同步给出。用户计划用备用机刷机体验。
+**先拿奶茶店试水。**🍹 [Louiscard 整理的访谈要点](https://m.okjike.com/originalPosts/6b24db54b95a204afe64d005) 转述了晚点对谭待的采访。他设想让店长尽情用 AI，看营业额能否超过同行。为做豆包座舱助手，字节给上汽项目投入 **一两百人**。作者还记下人效年涨约 **65%** 仍要招人。
 
 ---
 
 ## **😄 AI趣闻**
 
-### 为分子生物实验点开 Claude 的人，结果收到了 100 万美元支票
+### 有人嫌翻译太麻烦，丢了个链接进去就收工
 
-一位研究员随手让 Claude 生成了一个“可能治糖尿病的蛋白质结构”，顺手提交进实验室数据库🧪。几周后，机构回信说：这个 **Claude Conjecture** 被选中资助，最高可领 **$100m** 实验经费 [实测首批放出的数百条候选发现](https://x.com/AnthropicAI/status/2133613460378243115)
+宝玉发现 [Gemini Helium 配合 Open Artifacts 直接吃 URL 吐译文](https://x.com/dotey/status/2134018767328100826)，省掉了复制原文这一步📝。又便宜又快，质量还说得过去。这下翻译工作流的最后一道手续，也不用人碰了。
 
 ## **❓ 相关问题**
 
-**Claude Code 的安全实践建议具体怎么操作？**
+### ChatGPT 的实时视频对话要怎么用上？
 
-**Claude 官方推荐三步防误操作。** 官方文档明确要求，[先让 AI 编写验收测试](https://claude.dev/)，再人工锁定测试文件，最后启用自动检查机制。若测试未通过，AI 将继续修正。适合频繁交付变更的团队。
+**先确认账号能跟进官方推送。** [OpenAI 的发布公告](https://openai.com/index/introducing-gpt-live-1-2) 说明 GPT-Live-1.2 为 ChatGPT 带来全双工视频，能边看共享画面边实时应答。摘要没有给出分档与地区细节，能否用上以应用内实际推送为准。
