@@ -144,4 +144,4 @@ Anthropic 公开数百条生物学猜想目录，资助最高一亿美元，入�
 
 ### ChatGPT 的实时视频对话要怎么用上？
 
-**先确认账号能跟进官方推送。** [OpenAI 的发布公告](https://openai.com/index/introducing-gpt-live-1-2) 说明 GPT-Live-1.2 为 ChatGPT 带来全双工视频，能边看共享画面边实时应答。摘要没有给出分档与地区细节，能否用上以应用内实际推送为准。
+**手机上先开语音，再点右上角的视频图标。** [OpenAI 的使用说明](https://openai.com/index/introducing-gpt-live-1-2)写明，iOS 和安卓端的 Plus、Pro、Business 和 Enterprise 用户都能用。已有 Plus 不用再买，想保留原账号，等到期再看[爱窝啦·AI账号店的 ChatGPT Plus｜充值续费【月卡】](https://www.aivora.cn/products/chong-zhi-xu-fei-yue-ka-1)。
