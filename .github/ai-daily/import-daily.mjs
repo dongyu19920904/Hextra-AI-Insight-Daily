@@ -24,6 +24,35 @@ function dayValid(day) {
   return Number.isFinite(dt.valueOf()) && dt.toISOString().slice(0, 10) === day;
 }
 
+// appendOpportunityReplayMetadata emits a final block for the generator only.
+// Check the original Git blob first. Never pass comments through to Hugo.
+function withoutOpportunityReplay(bytes, path) {
+  const text = new TextDecoder('utf-8', { fatal: true }).decode(bytes);
+  const start = text.indexOf('<!-- opportunity-replay: ');
+  if (start < 0) return bytes;
+  const invalid = `Invalid opportunity replay metadata: ${path}`;
+  const body = text.slice(0, start);
+  requireValue(/\r?\n\r?\n$/.test(body), invalid);
+  const seen = new Set();
+  for (const line of text.slice(start).replace(/\r?\n$/, '').split(/\r?\n/)) {
+    const match = /^<!-- opportunity-replay: (\{[^<>]*\}) -->$/.exec(line);
+    requireValue(match && !match[1].includes('--') && !seen.has(line), invalid);
+    seen.add(line);
+    const { entity, businessModel, deliveryType, commercialSignature, offerFamily, preferredLane } = JSON.parse(match[1]);
+    const record = { entity, businessModel, deliveryType, commercialSignature, offerFamily, preferredLane };
+    requireValue(JSON.stringify(record) === match[1] && Object.values(record).every(value => typeof value === 'string')
+      && /^(?:github|name|host|title|topic|rule):[\p{L}\p{N}._/-][\p{L}\p{N}._/ -]{0,255}$/u.test(entity)
+      && ['service', 'bundle', 'account'].includes(preferredLane)
+      && ['productized-service', 'result-delivery', 'recurring-service', 'access-resale', 'digital-product'].includes(businessModel)
+      && ['result-service', 'migration', 'monitoring', 'integration', 'deployment-setup', 'automation-workflow',
+        'content-production', 'data-research', 'training-guidance', 'template-pack', 'account-access'].includes(deliveryType)
+      && ['account-access', 'migration-service', 'monitoring-service', 'content-production', 'data-research',
+        'training-guidance', 'reusable-digital-delivery', 'developer-tool-setup', 'workflow-automation', 'result-delivery'].includes(offerFamily)
+      && commercialSignature === `${businessModel}:${deliveryType}`, invalid);
+  }
+  return Buffer.from(body.replace(/\r?\n$/, ''));
+}
+
 function unpack(bytes, path, keys) {
   const text = new TextDecoder('utf-8', { fatal: true }).decode(bytes);
   const block = requireValue(/^---\r?\n([\s\S]*?)\r?\n---\r?\n/.exec(text), `Missing front matter: ${path}`);
@@ -98,6 +127,7 @@ export async function planImport({ entries, readBlob, today }) {
     let article;
     try {
       bytes = await load(entry.path);
+      if (lang === 'cn' && section === 'opportunity') bytes = withoutOpportunityReplay(bytes, entry.path);
       article = unpack(bytes, entry.path, pageKeys);
       requireValue(article.fields.get('date') === `${day}T00:00:00+08:00`, `Mismatched article date: ${entry.path}`);
     } catch (error) {
