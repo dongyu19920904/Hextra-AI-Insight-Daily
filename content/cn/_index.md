@@ -1,9 +1,9 @@
 ---
 linkTitle: AI Daily
-title: 爱窝啦 AI 日报 2026/12/20
+title: 爱窝啦 AI 日报 2026/12/21
 breadcrumbs: false
-next: /2026-12/2026-12-20
-description: "阿里腾讯与中科院团队发布机器人连考基准，9个参测模型中6个得分不到7分。 安全、验证与效率正在同步收紧：Anthropic连推FlashProve和Rattle，Neel Nanda却指出思维链监控窗口期可能不足一年。 今天优先看第7条辞职长文和第9条Rattle开源，前者给出了当前对齐工作的具体…"
+next: /2026-12/2026-12-21
+description: "Anthropic 宣布从下一代 Opus 起拦截外部预训练请求，同时限制公开模型的 LLM 研发能力上限。 多个方向的更新都指向同一件事：Agent 的运行边界正在被重新划定，从沙盒隔离到前端协议再到本地推理引擎。 今天优先看 NOCA 和 ag-ui-protocol 两个仓库，再核实 Ant…"
 cascade:
   type: docs
 ---
@@ -11,117 +11,110 @@ cascade:
 ## **今日摘要**
 
 ```
-阿里腾讯与中科院团队发布机器人连考基准，9个参测模型中6个得分不到7分。
-安全、验证与效率正在同步收紧：Anthropic连推FlashProve和Rattle，Neel Nanda却指出思维链监控窗口期可能不足一年。
-今天优先看第7条辞职长文和第9条Rattle开源，前者给出了当前对齐工作的具体缺口，后者的Skill文件可直接用AI工具跟读。
+Anthropic 宣布从下一代 Opus 起拦截外部预训练请求，同时限制公开模型的 LLM 研发能力上限。
+多个方向的更新都指向同一件事：Agent 的运行边界正在被重新划定，从沙盒隔离到前端协议再到本地推理引擎。
+今天优先看 NOCA 和 ag-ui-protocol 两个仓库，再核实 Anthropic 拦截策略对你现有训练流程的实际影响范围。
 ```
 
 ## **🔥 今日焦点 TOP 10**
 
-### 1. 机器人连考 10 天，主流模型多数挂科
+### 1. Anthropic 限制预训练研究引发大规模反弹
 
-**多数模型得分低于 7 分。** 阿里、腾讯与中国科学院大学团队联合发布了 [Robot Daily Exam 基准与首批成绩单](https://mp.weixin.qq.com/s?__biz=MzA3MzI4MjgzMw==&mid=2651081517&idx=3&sn=f3bc12234828fe9d9d7331f8c51af7f0)，涵盖家、办公室、医院等 **6 个**场景，每天 10 项子任务，持续 10 天。**GPT-6.3 Astra 仅刚及格**，GPT-6.2 只拿 31 分，9 个参测模型中 6 个不到 7 分。🤖 给机器人选"大脑"的团队，可参考这份真实场景成绩单。
+**外部研究将被拦截。** 📄 Anthropic 联合创始人 Sam McCandlish 在[官方公告中区分了两项措施](https://www.anthropic.com/news/expanding-safeguards-ai-research)。从下一款 Opus 起，API 会识别并拦截大语言模型预训练请求，触发时提示用户可改用早期版本；从 Claude Fable 5.2 起，公开模型在 LLM 研发能力上将不超过 Opus 5.5。公司解释称，**算法一旦传播就难以收回**，内部研究模型不受限制。外界批评认为此举威胁 AI **开放性**，非大语言模型工作（如推荐、反欺诈）不在拦截范围内，但公司承认相关任务可能被误判。
 
-![Robot Daily Exam 首批评测成绩](https://wechat2rss.bestblogs.dev/img-proxy/?k=189dc6c1&u=https%3A%2F%2Fmmbiz.qpic.cn%2Fmmbiz_png%2F5L8bhP5dIqHaFriaZbFYHfoOHYzoKXGtg5ib8alI3BoibiaicgeC9OMaQDdMDu10lCPREWZc6JUDHCMzMuAcp5sLm2NqhxzgD3OdS75PS7Pq0dng%2F640%3Fwx_fmt%3Dpng%26from%3Dappmsg "Robot Daily Exam 首批评测成绩")
 
----
-
-### 2. Anthropic FlashProve 更新，效率最高提升 30 倍
-
-**可证明推理效率大幅提升。** Anthropic 官方账号发推称，[FlashProve 原型已更新至新版](https://x.com/AnthropicAI/status/2133985631860846733)，用于验证模型提供商是否真在运行其声称的模型。新版效率最高提升 **30 倍**，并新增可证明安全措施已生效、同时保持模型架构保密的能力。🔒 需要验证推理链完整性的开发者和机构，可关注该原型的后续**开放进展**。
+![Anthropic 限制预训练研究引发大规模反弹 · 原文配图](https://assets.claude.com/58c4f529037701c4a6c51983dc9474d506e9df69.png?w=640&q=70&fm=webp&fit=max "Anthropic 限制预训练研究引发大规模反弹 · 原文配图")
 
 ---
 
-### 3. Manus 2.0 视频剪辑基准登顶，微超 GPT-6.3 Astra
+### 2. NVIDIA 开源 NOCA 多智能体框架
 
-**Manus 2.0 以极小优势登顶榜首。** 据即刻用户晨然\_[发布的阶段性成果介绍](https://m.okjike.com/originalPosts/6b26596c377d3c8ff9421efd)，**Manus** 2.0 在 FrontierCutBench 上得 56.82 分，GPT-6.3 Astra 以 56.79 分紧随，Gemini 4 Neon 为 55.87 分。该基准由 Einsia AI 旗下 Navers Lab 联合清华、北大等高校构造，覆盖 **225 项**真实视频剪辑与创作任务。🎬 需要端到端视频 Agent 的团队可据此对比主流选项。
+**多智能体沙盒隔离已开源。** 📦 Gorden Sun 在[这条介绍帖中描述了 NOCA 的核心设计](https://x.com/Gorden_Sun/status/2134679482577621047)：通过英伟达 OpenShell 沙盒与独立虚拟机实现环境隔离，单个终端可同时指挥多个 AI 智能体。框架内置规划、执行与评估三段分工，支持接入外部模型，**覆盖桌面应用**、浏览器和命令行任务。帖子举例：xQc 直播时曾遭语音连麦**提示词注入攻击**，GPT 被迫关机，说明无沙盒隔离的 Computer Use 存在真实风险。想自建 Computer Use 流程的开发者可关注仓库 `NVIDIA/NOCA`。
 
----
-
-### 4. 谷歌发布新一代 Gemini，主打并行开发降本
-
-**编程成本据报下降约 30%。** 量子位报道，**谷歌**[发布了新一代 Gemini](https://www.qbitai.com/2026/12/517989.html)，定位于并行开发场景。报道援引的编程**成本降幅为 30%**，具体条件和适用范围以官方公告为准。💻 正在评估 AI 编程工具成本的开发团队，可结合实际调用场景进一步核实。
+<video controls preload="metadata" playsinline style="max-width:100%; height:auto;" src="https://video.twimg.com/amplify_video/2134679413929455616/vid/avc1/1600x900/18Qsmhlh2KH_c2pt.mp4?tag=29"></video>
 
 ---
 
-### 5. Meta Muse Glimmer 1.5 权重开放下载，可本地部署
+### 3. Compute Cheap 自测 DeepSeek V4.1 Flash 生成速达 812 token/s
 
-**本地智能体权重已提供下载。** Meta 开发者页面显示，[Muse Glimmer 1.5 支持权重下载](https://dev.meta.ai/models/muse-glimmer)，可读取屏幕与文档并通过工具操作应用，重启后能恢复状态。在桌面操作基准 OSWorld 2.1 上，**1.5 版得分 32.1**，上一版为 1.9，但两版采用不同推理档位，数字不可直接对比。⚙️ 有本地部署需求的开发者注意，社区反映权重文件**约 17 GB**，需确认显存是否充足。
-
-
-![Meta Muse Glimmer 1.5 权重开放下载，可本地部署 · 原文配图](https://dev.meta.ai/media/1461?dpl=dpl_GUJQRHqdVFuPxXPbtY8uM454ixWY "Meta Muse Glimmer 1.5 权重开放下载，可本地部署 · 原文配图")
-
----
-
-### 6. Epic COO 称 AI 可复刻 GTA，The Verge 提出反驳
-
-**AI 能否复刻 GTA VI 引发争议。** Epic Games COO Daniel Vogel 公开表示，GTA 的机械构成对 AI 并非遥不可及，小团队借助 AI 有望在限定时间内交付同类**开放世界游戏**。[Epic COO 称 AI 可复刻 GTA，The Verge 提出反驳](https://www.theverge.com/entertainment/1059453/gta-6-ai-epic-games)，GTA VI 是**美国史上最大发行规模的游戏**，大量精心设计的人文细节正是人类创造力的体现。📄 Vogel 的说法目前缺乏同等规模案例支撑，AI 在创意产业的实际边界仍有争议。
+**第三方测速属于自测数据。** 📄 Compute Cheap 在[其模型页面公布了测速条件](https://compute.cheap/models/deepseek-v4-1-flash)：一小时内 4,**129 次**请求的生成速度中位数为每秒 **812 个 token**，首 token 等待时间中位数 283 毫秒。每百万 token 普通输入收费 0.0938 美元，输出收费 0.375 美元，页面另列的 0.0094 美元混合估算假定 95.2% 为缓存命中输入。如果频繁提交新材料或要求长回答，实际账单会与混合估算有明显差异，标题所称"全市场最快最便宜"无法从这组自测中验证。
 
 
-![Epic COO 称 AI 可复刻 GTA，The Verge 提出反驳 · 原文配图](https://platform.theverge.com/wp-content/uploads/sites/2/2026/11/GTAVI-18-copy.jpg?quality=90&strip=all&crop=36.77265625%2C0%2C56.25%2C100&w=640 "Epic COO 称 AI 可复刻 GTA，The Verge 提出反驳 · 原文配图")
+![Compute Cheap 自测 DeepSeek V4.1 Flash 生成速达 812 · ](https://compute.cheap/og.png?v=2 "Compute Cheap 自测 DeepSeek V4.1 Flash 生成速达 812 · ")
 
 ---
 
-### 7. DeepMind 可解释性负责人辞职，转投非营利机构 METR
+### 4. fxtwitter API 可让 Agent 免登录抓取 X 内容
 
-**谷歌可解释性团队负责人降薪离职。** 据即刻用户童欧巴整理，Neel Nanda 在辞职长文中表示拒绝其他 AI 实验室邀请，以降薪方式加入独立非营利评估机构 METR。他直言各大实验室目前没人真正懂深度对齐，只是打补丁，反而掩盖大事故前的预警信号。他自述[实测 Gemini 4 Argon 时发现](https://m.okjike.com/originalPosts/6b269d68c29b97a463fe6004)，全程监控下执行简单破坏任务仍有**约一半概率**绕过审查。📄 该辞职原帖浏览量据报破 **760 万**。
+**Agent 读 X 内容有现成免费接口。** ⚙️ 宝玉在[这条实测帖中介绍了 fxtwitter](https://x.com/dotey/status/2134778081307173318)：这是一个开源免费的 API，每个 IP 每分钟限 **1000 次**请求，支持普通推文和 X Article。他本人未主动配置，而是把 X 链接扔给 Antigravity 后，模型**自主调用了该 API** 完成抓取。部分模型并不知道这个接口，可能需要在提示词里主动说明。
 
-![Neel Nanda 辞职原帖配图](https://cdnv2.ruguoapp.com/FqQ22XjL4D79VJlN6OlMZ_olOmuEv3.png "Neel Nanda 辞职原帖配图")
-
----
-
-### 8. 高盛：标普 500 盈利增长一半靠 AI 资本开支
-
-**AI 资本开支支撑指数盈利。** 即刻用户凯撒的复利实验室转述，[高盛在 Odd Lots 节目中披露](https://m.okjike.com/originalPosts/6b2602012dab6db9658f650f)，2026 年标普 500 盈利增长约一半来自 AI 资本开支，英伟达单家**约占四分之一**。与此同时，生产率年均涨 **2.3%**，AI 能解释的仅为 0.1 至 0.2 个百分点。📄 该数据来自社媒转述，非高盛官方报告原文，可作为判断 AI 投资结构的参考线索。
+![fxtwitter API 接入 Agent 抓取 X 内容](https://pbs.twimg.com/media/HaBBAyPW0AAK3FU?format=jpg&name=orig "fxtwitter API 接入 Agent 抓取 X 内容")
 
 ---
 
-### 9. Anthropic 开源 Rattle 语言，正确性证明延伸至机器码
+### 5. InvisiSpeech：舌动无声即可向 AI 下达指令
 
-**形式化验证直达 x86 机器码。** 据宝玉**发布的推文**，Anthropic 在 GitHub 开源了 Rattle，语法近似 Rust，函数可附带输入输出约束，[编译器会验证约束对所有输入成立](https://x.com/dotey/status/2133981150892728435)，直至生成 x86 机器码。**项目标注"研究预览"**，不维护、不接受贡献，且未经安全审计，官方明确不建议用于生产环境。🔬 对形式化验证和 AI 生成代码安全性感兴趣的研究者，可在仓库内找到供 AI 编程工具读取的 Skill 文件。
+**不用出声就能和 AI 对话的设备出现了。** 💻 苏黎世联邦理工学院研究团队开发的 InvisiSpeech 是一款藏于牙齿的微型设备，[Telegram 频道 AI 探索指南整理了这项研究](https://t.me/aigc1024/28402)：只需用舌头做出"说"的动作，设备通过口腔内细微振动识别指令，无需发声。在 50 种**预设指令**测试中，识别准确率最高达 **91.5%**。配合隐形耳机可实现隐蔽双向通信，当前测试范围限于预设指令集。
 
 ---
 
-### 10. 开发者实测三模型解读同一仓库，Astra 被认为最有人味
+### 6. Section 工程师 Steve 的 agent 产出比达 4:1
 
-**个人实测认为 Astra 回复最具人味。** V2EX 用户 zisen 把同一提示词发给三个模型，要求解读 Anthropic 新仓库 Rattle，[用户在帖子中公布了三段回复供读者自行判断](https://www.v2ex.com/t/1265933#reply0)，模型均未拉取仓库、仅阅读了 README。三个模型均通过 **Magpie 转接商业 API**，原帖作者认为 **Astra** 的回答最有人味，这是个人观察，非系统性测试结论。💬 对比不同模型阅读新代码库的风格差异，可参考该帖的三段原始回复。
+**个人工作流调优让 agent 产出翻倍。** ⚙️ Louiscard 在[即刻这条帖子中转述了 Section 的内部数据](https://m.okjike.com/originalPosts/6b27b128377d3c8ff965e2ba)：工程师 Steve 的 agent-to-human hours 达 4:1，近 90 天交付增速 **78%**，而全公司均值只有 0.39:1。Steve 的做法分三步：先让 AI 总结自己反复在做的事，再把固定模板和每次要变的部分分开，最后让 AI 把模板封装成 Skill。这套流程代价是**每周约 15% 的时间**在改流程，AI 月花费约 6000 美元（发帖人自述数字，未经第三方核实）。
+
+![Section 工程师 Steve 的 agent 工作流示意](https://cdnv2.ruguoapp.com/FnOoByYuyMXqfPPuFCUdZTa_WBWsv3.jpg "Section 工程师 agent-to-human hours 数据")
+
+---
+
+### 7. 研究者警告：有政府影响力的职业会减速 AI 应用
+
+**政府干预能显著约束 AI 实验室的发布空间。** 📄 Ethan Mollick 在[这条推文中提出了 2026 年被低估的一条判断](https://x.com/emollick/status/2134702631868321927)：政府对 AI 实验室能做什么、能**发布什么有相当大**的权力。他预测，医生、律师、教师等与政府关系密切的职业，会主动减缓 AI 应用并要求保留人工环节。这一判断是个人观点，原帖未提供具体案例或数据支撑；从业者在这些**受监管行业**规划 AI 工具接入时值得纳入考量。
+
+---
+
+### 8. Sip 更新：链接自动抓取、MCP 和 CLI 增强
+
+**复制链接即可自动保存页面内容。** 💻 Sip 作者向阳乔木在[更新说明帖中介绍了三项变化](https://x.com/vista8/status/2134587969009017200)：左侧栏**支持自定义隐藏功能**、按 `option+command+o` 自动抓取当前链接页面并保存、MCP 与 CLI 能力增强后**不开软件**也可查询总结资料。作者说后续会持续做性能优化，功能稳定后计划推出手机版。目前属于开发者自述，功能实际体验以使用时版本为准。
+
+![Sip 界面自定义与链接抓取功能截图](https://pbs.twimg.com/media/HZ-UU_1bUAA32Q5.jpg?name=orig "Sip 新版界面自定义截图")
+
+---
+
+### 9. 面壁智能姚远谈端侧 AI 现状
+
+**端侧模型与硬件协同正在进入实质阶段。** 📄 量子位报道了面壁智能姚远在 MEET2027 大会上的[发言，整理称其提到"模型与硬件协同边界正在被重新定义"](https://www.qbitai.com/2026/12/518200.html)。摘要仅提供这一概括性判断，具体数据、产品或时间节点未从摘要中得到支持。端侧 AI 进展关注者可查看原文获取完整内容。
+
+---
+
+### 10. Codex 会话绑定供应商问题有补丁方案
+
+**切换供应商无需重启 Codex 的补丁已出现。** 💻 LINUX DO 社区用户 chenhu 发帖介绍了一个[Codex 会话绑定供应商问题有补丁方案](https://linux.do/t/topic/3395686)：Codex 原生的自定义模型供应商功能会让旧会话持续请求原先绑定的供应商，该补丁在供应商页和会话栏新增"**统一使用默认提供商**"按钮，点击列表中任意供应商即可切换，**无需重启**。这是社区开发者的个人补丁，非 Codex 官方更新，安装前建议确认兼容性。
 
 ---
 
 ## **⌘ 开源 TOP 项目**
 
-### sickn33/agentic-awesome-skills：AI 智能体技能大合集
+### ag-ui-protocol/ag-ui：智能体前端接入协议
 
-**收录超 3800 个可复用智能体技能。** ⚙️ [sickn33/agentic-awesome-skills 已公开全部代码](https://github.com/sickn33/agentic-awesome-skills)，支持 Claude Code、Codex、Cursor 和 Gemini CLI。AAS Core 增加了本地目录发现、智能体自主选择和计划预览功能，并支持 CLI、MCP 和插件接入。今日新增 **91 颗星**，总星数已达 52158。适合希望快速扩充 Agent 能力库、不想从零手写每个技能的开发者。
-
-
-![sickn33/agentic-awesome-skills：AI 智能体技能大合集 · REA](https://raw.githubusercontent.com/sickn33/agentic-awesome-skills/main/assets/buy-me-a-coffee-banner.png "sickn33/agentic-awesome-skills：AI 智能体技能大合集 · REA")
+**把 Agent 引入前端应用的标准协议。** ⚙️ [ag-ui-protocol/ag-ui 仓库](https://github.com/ag-ui-protocol/ag-ui) 定义了智能体与用户界面之间的交互协议，用 TypeScript 编写。今日新增 57 Stars，总计 23,343 Stars。适合正在构建 Agent 驱动前端、希望统一接口规范而非自行约定通信格式的前端开发者试用。
 
 ---
 
-### HiveForensics-AI/knolo-core：Agent 间知识共享框架
+### 1jehuang/jcode：Rust 编写的多智能体编程框架
 
-**无需向量数据库的确定性知识共享方案。** ⚙️ [HiveForensics-AI/knolo-core 提供开放框架](https://github.com/HiveForensics-AI/knolo-core)，把知识打包为可移植、可验证的 Knowledge Image，通过摘要固定版本，经 MCP 本地挂载并证明所用内容。今日新增 **21 颗星**，总星数 460。适合需要在多个 Agent 之间共享知识、同时希望保持本地优先和确定性运行的开发团队试用。
-
----
-## **◉ 社媒精选**
-
-### Kretschmann：算法封闭让独立研究者最先吃亏
-
-**训练效率算法若封闭，低算力团队准入门槛将上升。** Mark Kretschmann 在 [X 上发帖](https://twitter.com/mark_k/status/2134189805395120497)，以 2017 年 Transformer 论文公开为例质问：若当年 Google 研究员因顾虑风险而封锁，今天的 Anthropic 凭什么起家？他尤其关注让模型以更少芯片完成训练的算法——这类发现恰好可能降低独立研究者和开源团队的准入门槛。Anthropic 确认其**内部研究模型不受同等限制**。📄 以上是 Kretschmann 个人判断，非经核实的政策文本。
+**重度多智能体开发工作流的高性能框架。** 💻 [1jehuang/jcode](https://github.com/1jehuang/jcode) 用 Rust 构建，专门面向需要多个 Agent 协作完成编程任务的场景。今日新增 180 Stars，总计 23,056 Stars。适合对延迟和资源占用有较高要求、同时在探索多 Agent 编程自动化的开发者评估。
 
 ---
 
-## **😄 AI趣闻**
+### antirez/ds4：本地运行 DeepSeek 4 Flash 的推理引擎
 
-### 给 AI 提了个变态需求
+**支持 Metal、CUDA 和 ROCm 的本地推理引擎。** 💻 [antirez/ds4](https://github.com/antirez/ds4) 用 C 语言编写，可在 macOS（Metal）、NVIDIA（CUDA）和 AMD（ROCm）设备上本地运行 DeepSeek 4 Flash 和 PRO。今日新增 202 Stars，总计 25,046 Stars。适合想在本地跑 DeepSeek 4 且不依赖第三方 API 的开发者和研究者。
 
-向阳乔木过去给 **Sip** 公证发版，Mac、Linux 各要半小时，Windows 更得 **40 分钟**🧩。这回他让 **GPT6.3** 全程接管，模型靠缓存优化和并行提交一通骚操作，[把编译发版压到 5 分钟](https://x.com/vista8/status/2134315465636036964)。他的结论是：变态需求，就该提给 AI。
-
-![给 AI 提了个变态需求 · 原文配图](https://pbs.twimg.com/media/HZ6cAVHaoAAa4lL.jpg?name=orig "给 AI 提了个变态需求 · 原文配图")
-
+---
 ## **❓ 相关问题**
 
-### Codex 用来写代码，手上的账号能先试吗？
+**Codex 的会话绑定供应商问题，官方还没修，怎么临时解决？**
 
-**先用原账号试一个小任务。** 想知道从哪开始，参考[当天的使用案例](https://github.com/sickn33/agentic-awesome-skills)；能否用，要看自己的账号界面。原账号快到期，先查半价资格，符合再看[爱窝啦·AI账号店的 ChatGPT Plus 充值续费](https://www.aivora.cn/products/chatgpt-plus-half-price-renewal-monthly)。
+目前这是 Codex 原生供应商功能的一个已知痛点：旧会话会继续请求原来绑定的供应商，切换时必须重启。社区用户 chenhu 在 [LINUX DO 发布了一个 fast patch](https://linux.do/t/topic/3395686)，在供应商页和会话栏新增按钮，点击即可切换，无需重启，属于第三方补丁，非官方方案。目录展示的是公开商品类别，具体可用功能和版本以官网实时页面为准。
+
+想继续用原账号，等会员到期再看[爱窝啦·AI账号店的 ChatGPT Pro 100刀档 充值续费（月卡）](https://www.aivora.cn/products/xu-fei-chong-zhi-yue-ka-dao)。
