@@ -1,9 +1,9 @@
 ---
 linkTitle: AI Daily
-title: 爱窝啦 AI 日报 2026/12/21
+title: 爱窝啦 AI 日报 2026/12/22
 breadcrumbs: false
-next: /2026-12/2026-12-21
-description: "Anthropic 宣布从下一代 Opus 起拦截外部预训练请求，同时限制公开模型的 LLM 研发能力上限。 多个方向的更新都指向同一件事：Agent 的运行边界正在被重新划定，从沙盒隔离到前端协议再到本地推理引擎。 今天优先看 NOCA 和 ag-ui-protocol 两个仓库，再核实 Ant…"
+next: /2026-12/2026-12-22
+description: "Anthropic 发布 Opus 5.6 和 Sonnet 5.6，强化编码与设计场景并加固高风险领域安全措施。 OpenAI、GitHub、美团三方分别推进 GPT-Ada 私测、机构合作与本地生活 Agent 落地，共同指向智能体向工程化与垂直场景渗透。 今天优先试用 Copilot 私测入…"
 cascade:
   type: docs
 ---
@@ -11,110 +11,133 @@ cascade:
 ## **今日摘要**
 
 ```
-Anthropic 宣布从下一代 Opus 起拦截外部预训练请求，同时限制公开模型的 LLM 研发能力上限。
-多个方向的更新都指向同一件事：Agent 的运行边界正在被重新划定，从沙盒隔离到前端协议再到本地推理引擎。
-今天优先看 NOCA 和 ag-ui-protocol 两个仓库，再核实 Anthropic 拦截策略对你现有训练流程的实际影响范围。
+Anthropic 发布 Opus 5.6 和 Sonnet 5.6，强化编码与设计场景并加固高风险领域安全措施。
+OpenAI、GitHub、美团三方分别推进 GPT-Ada 私测、机构合作与本地生活 Agent 落地，共同指向智能体向工程化与垂直场景渗透。
+今天优先试用 Copilot 私测入口或对比 Claude 新模型，再评估是否迁移现有复杂代码任务。
 ```
 
 ## **🔥 今日焦点 TOP 10**
 
-### 1. Anthropic 限制预训练研究引发大规模反弹
+### 1. Claude Opus 5.6 和 Sonnet 5.6 正式发布
 
-**外部研究将被拦截。** 📄 Anthropic 联合创始人 Sam McCandlish 在[官方公告中区分了两项措施](https://www.anthropic.com/news/expanding-safeguards-ai-research)。从下一款 Opus 起，API 会识别并拦截大语言模型预训练请求，触发时提示用户可改用早期版本；从 Claude Fable 5.2 起，公开模型在 LLM 研发能力上将不超过 Opus 5.5。公司解释称，**算法一旦传播就难以收回**，内部研究模型不受限制。外界批评认为此举威胁 AI **开放性**，非大语言模型工作（如推荐、反欺诈）不在拦截范围内，但公司承认相关任务可能被误判。
+**两款新模型已上线。** Anthropic 官方账号[宣布推出 Opus 5.6 与 Sonnet 5.6](https://x.com/AnthropicAI/status/2135097431272693850)，定位为编码、分析和设计场景下更强的模型，同时在高风险领域加入了安全措施🛡️。公告没有说明具体推送范围和计费方式。正在用 **Claude** 做开发的用户，可以在客户端检查一下模型选择器是否已经出现新版本。
 
-
-![Anthropic 限制预训练研究引发大规模反弹 · 原文配图](https://assets.claude.com/58c4f529037701c4a6c51983dc9474d506e9df69.png?w=640&q=70&fm=webp&fit=max "Anthropic 限制预训练研究引发大规模反弹 · 原文配图")
-
----
-
-### 2. NVIDIA 开源 NOCA 多智能体框架
-
-**多智能体沙盒隔离已开源。** 📦 Gorden Sun 在[这条介绍帖中描述了 NOCA 的核心设计](https://x.com/Gorden_Sun/status/2134679482577621047)：通过英伟达 OpenShell 沙盒与独立虚拟机实现环境隔离，单个终端可同时指挥多个 AI 智能体。框架内置规划、执行与评估三段分工，支持接入外部模型，**覆盖桌面应用**、浏览器和命令行任务。帖子举例：xQc 直播时曾遭语音连麦**提示词注入攻击**，GPT 被迫关机，说明无沙盒隔离的 Computer Use 存在真实风险。想自建 Computer Use 流程的开发者可关注仓库 `NVIDIA/NOCA`。
-
-<video controls preload="metadata" playsinline style="max-width:100%; height:auto;" src="https://video.twimg.com/amplify_video/2134679413929455616/vid/avc1/1600x900/18Qsmhlh2KH_c2pt.mp4?tag=29"></video>
+<video controls preload="metadata" playsinline style="max-width:100%; height:auto;" src="https://video.twimg.com/amplify_video/2135085291820003328/vid/avc1/1920x1080/6ap-jA-BqnbVVixo.mp4?tag=29"></video>
 
 ---
 
-### 3. Compute Cheap 自测 DeepSeek V4.1 Flash 生成速达 812 token/s
+### 2. OpenAI Voyager 计划开放机构合作入口
 
-**第三方测速属于自测数据。** 📄 Compute Cheap 在[其模型页面公布了测速条件](https://compute.cheap/models/deepseek-v4-1-flash)：一小时内 4,**129 次**请求的生成速度中位数为每秒 **812 个 token**，首 token 等待时间中位数 283 毫秒。每百万 token 普通输入收费 0.0938 美元，输出收费 0.375 美元，页面另列的 0.0094 美元混合估算假定 95.2% 为缓存命中输入。如果频繁提交新材料或要求长回答，实际账单会与混合估算有明显差异，标题所称"全市场最快最便宜"无法从这组自测中验证。
+**GPT-Ada 向机构开放试用。** **OpenAI** [宣布 Voyager 合作计划](https://openai.com/index/voyager/)，机构可联系团队申请提前使用 GPT-Ada，双方还可共同开发特定功能🔬。AMD 和 Diode Computers 分别在芯片设计任务上测试了该模型，这些描述来自合作方，并非独立评测。公告没有说明向普通 ChatGPT 用户**开放的时间表**。
 
-
-![Compute Cheap 自测 DeepSeek V4.1 Flash 生成速达 812 · ](https://compute.cheap/og.png?v=2 "Compute Cheap 自测 DeepSeek V4.1 Flash 生成速达 812 · ")
-
----
-
-### 4. fxtwitter API 可让 Agent 免登录抓取 X 内容
-
-**Agent 读 X 内容有现成免费接口。** ⚙️ 宝玉在[这条实测帖中介绍了 fxtwitter](https://x.com/dotey/status/2134778081307173318)：这是一个开源免费的 API，每个 IP 每分钟限 **1000 次**请求，支持普通推文和 X Article。他本人未主动配置，而是把 X 链接扔给 Antigravity 后，模型**自主调用了该 API** 完成抓取。部分模型并不知道这个接口，可能需要在提示词里主动说明。
-
-![fxtwitter API 接入 Agent 抓取 X 内容](https://pbs.twimg.com/media/HaBBAyPW0AAK3FU?format=jpg&name=orig "fxtwitter API 接入 Agent 抓取 X 内容")
+<video controls preload="metadata" playsinline style="max-width:100%; height:auto;" src="https://video.twimg.com/amplify_video/2135010920837566466/vid/avc1/2720x1530/ZK__o-R3mMWF9ilM.mp4?tag=29"></video>
 
 ---
 
-### 5. InvisiSpeech：舌动无声即可向 AI 下达指令
+### 3. GPT-Ada 进入 GitHub Copilot 私测
 
-**不用出声就能和 AI 对话的设备出现了。** 💻 苏黎世联邦理工学院研究团队开发的 InvisiSpeech 是一款藏于牙齿的微型设备，[Telegram 频道 AI 探索指南整理了这项研究](https://t.me/aigc1024/28402)：只需用舌头做出"说"的动作，设备通过口腔内细微振动识别指令，无需发声。在 50 种**预设指令**测试中，识别准确率最高达 **91.5%**。配合隐形耳机可实现隐蔽双向通信，当前测试范围限于预设指令集。
+**部分 Copilot 用户可选 GPT-Ada。** **GitHub** Changelog [记录了这次私测上线](https://blog.github.com/changelog/2026-12-21-gpt-ada-is-now-in-private-preview-for-github-copilot/)，定位是复杂、长周期编码任务，可在假设受阻时协调多个 Agent 追踪细微问题💻。限量私测阶段，参与机构的管理员才能开启用户权限，可用入口包括 VS Code、JetBrains、Xcode 等多个平台。目前没有公开候补名单，获得访问权的用户可在模型选择器中选择。
 
----
 
-### 6. Section 工程师 Steve 的 agent 产出比达 4:1
-
-**个人工作流调优让 agent 产出翻倍。** ⚙️ Louiscard 在[即刻这条帖子中转述了 Section 的内部数据](https://m.okjike.com/originalPosts/6b27b128377d3c8ff965e2ba)：工程师 Steve 的 agent-to-human hours 达 4:1，近 90 天交付增速 **78%**，而全公司均值只有 0.39:1。Steve 的做法分三步：先让 AI 总结自己反复在做的事，再把固定模板和每次要变的部分分开，最后让 AI 把模板封装成 Skill。这套流程代价是**每周约 15% 的时间**在改流程，AI 月花费约 6000 美元（发帖人自述数字，未经第三方核实）。
-
-![Section 工程师 Steve 的 agent 工作流示意](https://cdnv2.ruguoapp.com/FnOoByYuyMXqfPPuFCUdZTa_WBWsv3.jpg "Section 工程师 agent-to-human hours 数据")
+![GPT-Ada 进入 GitHub Copilot 私测 · 原文配图](https://blog.github.com/media/changelog/gpt-ada-is-now-in-private-preview-for-github-copilot/header.png "GPT-Ada 进入 GitHub Copilot 私测 · 原文配图")
 
 ---
 
-### 7. 研究者警告：有政府影响力的职业会减速 AI 应用
+### 4. 美团上线个人智能体 App"小美"
 
-**政府干预能显著约束 AI 实验室的发布空间。** 📄 Ethan Mollick 在[这条推文中提出了 2026 年被低估的一条判断](https://x.com/emollick/status/2134702631868321927)：政府对 AI 实验室能做什么、能**发布什么有相当大**的权力。他预测，医生、律师、教师等与政府关系密切的职业，会主动减缓 AI 应用并要求保留人工环节。这一判断是个人观点，原帖未提供具体案例或数据支撑；从业者在这些**受监管行业**规划 AI 工具接入时值得纳入考量。
+**美团将本地生活与 Agent 合并落地。** 据 [美团上线个人智能体 App"小美"](https://www.aibase.com/zh/news/33019)，"**小美**"以智能体架构构建，经授权接入日历和邮箱后可结合日程主动响应需求📱。同步推出的 AI 钱包支持预算授权和二次确认，提供交易闭环履约能力。对**本地生活开发者来说**，这是一个把支付和 Agent 整合进同一框架的参考样本。
 
----
-
-### 8. Sip 更新：链接自动抓取、MCP 和 CLI 增强
-
-**复制链接即可自动保存页面内容。** 💻 Sip 作者向阳乔木在[更新说明帖中介绍了三项变化](https://x.com/vista8/status/2134587969009017200)：左侧栏**支持自定义隐藏功能**、按 `option+command+o` 自动抓取当前链接页面并保存、MCP 与 CLI 能力增强后**不开软件**也可查询总结资料。作者说后续会持续做性能优化，功能稳定后计划推出手机版。目前属于开发者自述，功能实际体验以使用时版本为准。
-
-![Sip 界面自定义与链接抓取功能截图](https://pbs.twimg.com/media/HZ-UU_1bUAA32Q5.jpg?name=orig "Sip 新版界面自定义截图")
+![美团小美智能体App上线](https://upload.chinaz.com/2026/1221/6393346125486364245165925.png "美团小美智能体App上线")
 
 ---
 
-### 9. 面壁智能姚远谈端侧 AI 现状
+### 5. Sam Altman 称 GPT-Ada 可辅助科学发现
 
-**端侧模型与硬件协同正在进入实质阶段。** 📄 量子位报道了面壁智能姚远在 MEET2027 大会上的[发言，整理称其提到"模型与硬件协同边界正在被重新定义"](https://www.qbitai.com/2026/12/518200.html)。摘要仅提供这一概括性判断，具体数据、产品或时间节点未从摘要中得到支持。端侧 AI 进展关注者可查看原文获取完整内容。
+**Altman 对 GPT-Ada 的定位超出编码范畴。** 他在[Sam Altman 称 GPT-Ada 可辅助科学发现](https://x.com/sama/status/2135018874408239401)中称这是"**能力非常强的新模型**"，可辅助科学发现和各类发明创造🔭。他同时表示将以 Voyager 计划的反馈推动模型向所有人开放，但没有给出时间节点。这与前述 Voyager 公告配合，展示了 OpenAI 对 **GPT-Ada** 商业化路径的说法。
+
+
+![Sam Altman 称 GPT-Ada 可辅助科学发现 · 原文配图](https://pbs.twimg.com/amplify_video_thumb/2135010920837566466/img/OVOMWxcmE-Lt-FuO.jpg "Sam Altman 称 GPT-Ada 可辅助科学发现 · 原文配图")
 
 ---
 
-### 10. Codex 会话绑定供应商问题有补丁方案
+### 6. George Hotz 认为 AI 已让数字服务降价不可逆
 
-**切换供应商无需重启 Codex 的补丁已出现。** 💻 LINUX DO 社区用户 chenhu 发帖介绍了一个[Codex 会话绑定供应商问题有补丁方案](https://linux.do/t/topic/3395686)：Codex 原生的自定义模型供应商功能会让旧会话持续请求原先绑定的供应商，该补丁在供应商页和会话栏新增"**统一使用默认提供商**"按钮，点击列表中任意供应商即可切换，**无需重启**。这是社区开发者的个人补丁，非 Codex 官方更新，安装前建议确认兼容性。
+**Hotz 以自身报税经历说明 AI 替代在扩散。** 他在[12 月 20 日的博客](https://geohot.github.io//blog/jekyll/update/2026/12/20/its-already-too-late.html)中描述，ChatGPT 指出了会计师税表里他认为严重的五处错误，让他开始考虑是否还需要请会计师💸。他判断从报税到编程、音乐、视频，复制数字服务会越来越便宜；文中提到的成本差距是他个人估计，没有对照测试支持。他同时质疑：一家实验室暂缓**开放某项能力**，其他模型也会追上来，限制的意义并不确定。
+
+---
+
+### 7. Google AI 发布 2026 年度回顾
+
+**Google 梳理了全年 AI 进展。** 官方账号[发布年度回顾](https://x.com/GoogleAI/status/2135124030265098310)，涵盖前沿模型、科学发现和将 TPU 送上太空等方向🛰️。具体项目和数据在[官方博客](https://blog.google/innovation-and-ai/technology/ai/2026-google-year-in-review/)中列出。对想了解 **Google** 过去一年研究布局的读者，这是一个汇总入口。
+
+---
+
+### 8. Verne 花费近六千美元后决定退订 Claude
+
+**一位重度用户宣布离开 Anthropic。** **Verne** 在[告别博文](https://verne.sh/goodbye-anthropic/)中记录，自 **2024 年 3 月**起他在 Claude 上投入了数百小时和大量费用，让他离开的原因是对预训练限制边界的担忧🔒。他列出了三件事：退订、导出数据、删掉应用；他也承认还没找到前端设计能力比得上 Fable 的替代智能体。这是个人选择记录，他本人表示不指望此举改变公司政策。
+
+
+![Verne 花费近六千美元后决定退订 Claude · 原文配图](https://verne.sh/goodbye-anthropic/delete-claude.jpg "Verne 花费近六千美元后决定退订 Claude · 原文配图")
+
+---
+
+### 9. 开发者测试多模型跨语言重写复杂项目的结果
+
+**三家主流模型在复杂场景下都出了问题。** 一位 V2EX 用户[发帖记录](https://www.v2ex.com/t/1266133#reply0)把历史包袱重、依赖副作用的 Java 项目迁移到 Go 时的经历，三家模型在标准增删改查项目上表现完美，但遇到业务逻辑复杂的野路子代码就失效了🛠️。他此前用 GPT-6.2 Astra 往 Rust 迁移时产生了**约 100 GB** 的中间产物且无法运行，改换 Go 路线后仍在寻找最优模型。他目前持有 Google 和 ChatGPT 的 Plus 订阅，必要时考虑升级到 Pro 100。
+
+---
+
+### 10. 慈禧历史照片被用 AI 还原为有声视频
+
+**创作者依据史料让 120 年前的照片开口说话。** 一个 Telegram 频道[分享了这段视频](https://t.me/aigc1024/28450)，创作者查阅了 **1905 年**美国宫廷画师卡尔的回忆录，据其记载还原了声音特征🎙️。史料描述的声音清亮、抑扬顿挫，与清宫剧惯常的苍老沙哑形象不同。这是一个依据历史一手资料而非影视印象制作 AI 还原内容的案例。
 
 ---
 
 ## **⌘ 开源 TOP 项目**
 
-### ag-ui-protocol/ag-ui：智能体前端接入协议
+### HKUDS/Vibe-Trading：个人交易 AI 智能体
 
-**把 Agent 引入前端应用的标准协议。** ⚙️ [ag-ui-protocol/ag-ui 仓库](https://github.com/ag-ui-protocol/ag-ui) 定义了智能体与用户界面之间的交互协议，用 TypeScript 编写。今日新增 57 Stars，总计 23,343 Stars。适合正在构建 Agent 驱动前端、希望统一接口规范而非自行约定通信格式的前端开发者试用。
+**今日日榜新增 311 Stars，总星标达 41700。** [HKUDS/Vibe-Trading](https://github.com/HKUDS/Vibe-Trading) 是面向个人投资者的交易智能体框架，用 Python 构建📊。项目定位为"氛围交易"，帮助用户以 AI 决策辅助交替的方式参与市场。对想探索量化或智能交易工具链的开发者，这是今天值得查看的候选。
 
----
 
-### 1jehuang/jcode：Rust 编写的多智能体编程框架
-
-**重度多智能体开发工作流的高性能框架。** 💻 [1jehuang/jcode](https://github.com/1jehuang/jcode) 用 Rust 构建，专门面向需要多个 Agent 协作完成编程任务的场景。今日新增 180 Stars，总计 23,056 Stars。适合对延迟和资源占用有较高要求、同时在探索多 Agent 编程自动化的开发者评估。
+![HKUDS/Vibe-Trading：个人交易 AI 智能体 · README 展示图](https://raw.githubusercontent.com/HKUDS/Vibe-Trading/main/assets/stargazers/carousel.gif "HKUDS/Vibe-Trading：个人交易 AI 智能体 · README 展示图")
 
 ---
 
-### antirez/ds4：本地运行 DeepSeek 4 Flash 的推理引擎
+### scenario-labs/skills：多模态 AI 内容生成工具包
 
-**支持 Metal、CUDA 和 ROCm 的本地推理引擎。** 💻 [antirez/ds4](https://github.com/antirez/ds4) 用 C 语言编写，可在 macOS（Metal）、NVIDIA（CUDA）和 AMD（ROCm）设备上本地运行 DeepSeek 4 Flash 和 PRO。今日新增 202 Stars，总计 25,046 Stars。适合想在本地跑 DeepSeek 4 且不依赖第三方 API 的开发者和研究者。
+**今日新增 115 Stars，总计 5681 Stars。** [scenario-labs/skills](https://github.com/scenario-labs/skills) 用 Python 实现，能从 AI 智能体调用生成图像、视频、音频和 3D 内容🎨。项目会自动选择最优模型并预估费用后再执行，同时提供适配 Blender、Maya、ZBrush、Unreal 和 Unity 的专家团队支持，以及通过 Scenario MCP 保持角色与品牌一致性的能力。适合游戏和影视内容开发者试用。
 
 ---
+
+### affaan-m/ECC：智能体框架性能优化系统
+
+**今日新增 616 Stars，总计 326315 Stars，今天日榜第一热度项目。** [affaan-m/ECC](https://github.com/affaan-m/ECC) 以 JavaScript 实现，专为 Claude Code、Codex、Cursor 等 AI 编程工具提供技能增强、记忆和安全支持⚙️。项目目标是在现有智能体框架上叠加性能优化层，而非替换底层模型。正在深度使用上述编程工具的开发者，可以查看它能接入的实际范围。
+
+
+![affaan-m/ECC：智能体框架性能优化系统 · README 展示图](https://raw.githubusercontent.com/affaan-m/ECC/main/assets/hero.png "affaan-m/ECC：智能体框架性能优化系统 · README 展示图")
+
+---
+## **◉ 社媒精选**
+
+### 黄仁勋年终全员信提到了游戏玩家和 AI 开放
+
+**黄仁勋在年终全员信中公开表达了歉意和方向。** Gorden Sun [分享了这封信的关键内容](https://x.com/Gorden_Sun/status/2135108899003138492)，黄仁勋称过去几周对员工和自己都是深刻的谦卑，表示"让你们失望了"并承诺重新赢得信任📄。信中提到 RTX Spark、Vera CPU、共封装硅光子和 Vera Rubin 量产等年度成果，以及 Nemotron、Cosmos、GR00T 等多条 AI 产品线。他明确表达了"保持 AI 开放"的立场，这是这封信里直接涉及 AI 策略的一句话。
+
+![黄仁勋在英伟达发布的全员信，没有忘了我们游戏玩家。 亲爱的NVIDIA人： 在这一年即将结束之际](https://pbs.twimg.com/media/HaFLlMrXwAE3Zvp?format=jpg&name=orig "黄仁勋在英伟达发布的全员信，没有忘了我们游戏玩家。 亲爱的NVIDIA人： 在这一年即将结束之际")
+
+---
+
+## **😄 AI趣闻**
+
+### 他用一句话让 Claude 打印出“鹅骑单车”
+
+宝玉试了 Claude 的新 3D 建模功能，让 AI 把“鹅骑自行车”生成实体模型，结果真能直接打印出来——[实测生成可打印的 3D 模型](https://x.com/dotey/status/2135114055119769848)🧩。要是我写提示词敢说“鹅骑单车”，它怕是得先查查道路安全条例。
+
+**鹅**骑**单车**
+
 ## **❓ 相关问题**
 
-**Codex 的会话绑定供应商问题，官方还没修，怎么临时解决？**
+### ChatGPT 用来写代码，手上的账号能先试吗？
 
-目前这是 Codex 原生供应商功能的一个已知痛点：旧会话会继续请求原来绑定的供应商，切换时必须重启。社区用户 chenhu 在 [LINUX DO 发布了一个 fast patch](https://linux.do/t/topic/3395686)，在供应商页和会话栏新增按钮，点击即可切换，无需重启，属于第三方补丁，非官方方案。目录展示的是公开商品类别，具体可用功能和版本以官网实时页面为准。
-
-想继续用原账号，等会员到期再看[爱窝啦·AI账号店的 ChatGPT Pro 100刀档 充值续费（月卡）](https://www.aivora.cn/products/xu-fei-chong-zhi-yue-ka-dao)。
+**先用原账号试一个小任务。** 想知道从哪开始，参考[当天的使用案例](https://geohot.github.io//blog/jekyll/update/2026/12/20/its-already-too-late.html)；能否用，要看自己的账号界面。本来就需要单独一个账号，再看[爱窝啦·AI账号店的 ChatGPT Plus 成品号](https://www.aivora.cn/products/cheng-pin-hao-yue-ka)的交付说明。
