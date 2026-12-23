@@ -1,9 +1,9 @@
 ---
 linkTitle: AI Daily
-title: 爱窝啦 AI 日报 2026/12/22
+title: 爱窝啦 AI 日报 2026/12/23
 breadcrumbs: false
-next: /2026-12/2026-12-22
-description: "Anthropic 发布 Opus 5.6 和 Sonnet 5.6，强化编码与设计场景并加固高风险领域安全措施。 OpenAI、GitHub、美团三方分别推进 GPT-Ada 私测、机构合作与本地生活 Agent 落地，共同指向智能体向工程化与垂直场景渗透。 今天优先试用 Copilot 私测入…"
+next: /2026-12/2026-12-23
+description: "Kimi 把长文档处理交给 Flash，难题仍建议用 Pro。Claude 的小应用现在能听见掌声、看见手势。 Antigravity 把操作台搬到手机上，Pi Roam 则让几个人在同一份数据上各用各的界面。 今天还能试个小实验：让 Claude 做个拍手计数器，看看它能不能分清鼓掌和敲桌子。"
 cascade:
   type: docs
 ---
@@ -11,133 +11,107 @@ cascade:
 ## **今日摘要**
 
 ```
-Anthropic 发布 Opus 5.6 和 Sonnet 5.6，强化编码与设计场景并加固高风险领域安全措施。
-OpenAI、GitHub、美团三方分别推进 GPT-Ada 私测、机构合作与本地生活 Agent 落地，共同指向智能体向工程化与垂直场景渗透。
-今天优先试用 Copilot 私测入口或对比 Claude 新模型，再评估是否迁移现有复杂代码任务。
+Kimi 把长文档处理交给 Flash，难题仍建议用 Pro。Claude 的小应用现在能听见掌声、看见手势。
+Antigravity 把操作台搬到手机上，Pi Roam 则让几个人在同一份数据上各用各的界面。
+今天还能试个小实验：让 Claude 做个拍手计数器，看看它能不能分清鼓掌和敲桌子。
 ```
 
 ## **🔥 今日焦点 TOP 10**
 
-### 1. Claude Opus 5.6 和 Sonnet 5.6 正式发布
+### 1. Kimi 首款 Flash 模型来了，哪些活值得换？
 
-**两款新模型已上线。** Anthropic 官方账号[宣布推出 Opus 5.6 与 Sonnet 5.6](https://x.com/AnthropicAI/status/2135097431272693850)，定位为编码、分析和设计场景下更强的模型，同时在高风险领域加入了安全措施🛡️。公告没有说明具体推送范围和计费方式。正在用 **Claude** 做开发的用户，可以在客户端检查一下模型选择器是否已经出现新版本。
+**一千份文档，不必每份都请主力模型出场。** Kimi K3.2 Flash 支持 **100 万 token** 上下文，能直接读图片和视频。月之暗面在[模型分工建议](https://www.kimi.com/en/blog/kimi-k3-2-flash)里把批量分类、信息提取交给 Flash，复杂任务仍推荐 **K3.1 Pro**。拿旧工单试一轮，先数漏掉几条关键信息，再算能省多少时间。📄
 
-<video controls preload="metadata" playsinline style="max-width:100%; height:auto;" src="https://video.twimg.com/amplify_video/2135085291820003328/vid/avc1/1920x1080/6ap-jA-BqnbVVixo.mp4?tag=29"></video>
-
----
-
-### 2. OpenAI Voyager 计划开放机构合作入口
-
-**GPT-Ada 向机构开放试用。** **OpenAI** [宣布 Voyager 合作计划](https://openai.com/index/voyager/)，机构可联系团队申请提前使用 GPT-Ada，双方还可共同开发特定功能🔬。AMD 和 Diode Computers 分别在芯片设计任务上测试了该模型，这些描述来自合作方，并非独立评测。公告没有说明向普通 ChatGPT 用户**开放的时间表**。
-
-<video controls preload="metadata" playsinline style="max-width:100%; height:auto;" src="https://video.twimg.com/amplify_video/2135010920837566466/vid/avc1/2720x1530/ZK__o-R3mMWF9ilM.mp4?tag=29"></video>
+![Kimi K3.2 Flash 官方发布图](https://kimi-img.kimi.ai/pub/slides/kimi-fs/managed-assets/3ef3e780-1564-4652-bc42-698e775fc476.webp?x-tos-process=image%2Fresize%2Cm_fill%2Cw_1200%2Ch_630)
 
 ---
 
-### 3. GPT-Ada 进入 GitHub Copilot 私测
+### 2. Claude 的小应用能看手势、听音乐了
 
-**部分 Copilot 用户可选 GPT-Ada。** **GitHub** Changelog [记录了这次私测上线](https://blog.github.com/changelog/2026-12-21-gpt-ada-is-now-in-private-preview-for-github-copilot/)，定位是复杂、长周期编码任务，可在假设受阻时协调多个 Agent 追踪细微问题💻。限量私测阶段，参与机构的管理员才能开启用户权限，可用入口包括 VS Code、JetBrains、Xcode 等多个平台。目前没有公开候补名单，获得访问权的用户可在模型选择器中选择。
-
-
-![GPT-Ada 进入 GitHub Copilot 私测 · 原文配图](https://blog.github.com/media/changelog/gpt-ada-is-now-in-private-preview-for-github-copilot/header.png "GPT-Ada 进入 GitHub Copilot 私测 · 原文配图")
+**拍两下手，屏幕上的计数器就跳两格。** 这类交互现在可以直接做进 Claude Artifacts。按[开发团队的权限说明](https://x.com/ClaudeDevs/status/2135482569533657371)，**每个作品**都要先征得同意，才能调用**摄像头或麦克风**。网页版和桌面版各套餐都支持，企业版需主动启用。🎙️
 
 ---
 
-### 4. 美团上线个人智能体 App"小美"
+### 3. Antigravity 上了手机，电脑能关机吗？
 
-**美团将本地生活与 Agent 合并落地。** 据 [美团上线个人智能体 App"小美"](https://www.aibase.com/zh/news/33019)，"**小美**"以智能体架构构建，经授权接入日历和邮箱后可结合日程主动响应需求📱。同步推出的 AI 钱包支持预算授权和二次确认，提供交易闭环履约能力。对**本地生活开发者来说**，这是一个把支付和 Agent 整合进同一框架的参考样本。
-
-![美团小美智能体App上线](https://upload.chinaz.com/2026/1221/6393346125486364245165925.png "美团小美智能体App上线")
+**关键看任务跑在哪儿。** [手机版提供两种模式](https://antigravity.google/blog/antigravity-mobile/)：选**远程智能体**，任务在 Google 托管的环境运行，不用带电脑；选**远程控制**，编译还在配对的工作站上跑。📱 出门前别急着关机，先看自己连的是哪一台。
 
 ---
 
-### 5. Sam Altman 称 GPT-Ada 可辅助科学发现
+### 4. ChatGPT 金融服务版开始深挖财报脚注
 
-**Altman 对 GPT-Ada 的定位超出编码范畴。** 他在[Sam Altman 称 GPT-Ada 可辅助科学发现](https://x.com/sama/status/2135018874408239401)中称这是"**能力非常强的新模型**"，可辅助科学发现和各类发明创造🔭。他同时表示将以 Voyager 计划的反馈推动模型向所有人开放，但没有给出时间节点。这与前述 Voyager 公告配合，展示了 OpenAI 对 **GPT-Ada** 商业化路径的说法。
+**营收涨了一截，先问是不是收购带来的。** OpenAI 把 **GPT-6.3 Astra** 接入金融服务版，并为它建了[专门的金融搜索索引](https://openai.com/index/chatgpt-financial-services-updates/)。遇到几百页的申报文件，模型会花更多时间找出散落在**附注和表格**里的解释。📊 读报告时，值得让它把判断和对应页码一起列出来，方便回查。
 
-
-![Sam Altman 称 GPT-Ada 可辅助科学发现 · 原文配图](https://pbs.twimg.com/amplify_video_thumb/2135010920837566466/img/OVOMWxcmE-Lt-FuO.jpg "Sam Altman 称 GPT-Ada 可辅助科学发现 · 原文配图")
-
----
-
-### 6. George Hotz 认为 AI 已让数字服务降价不可逆
-
-**Hotz 以自身报税经历说明 AI 替代在扩散。** 他在[12 月 20 日的博客](https://geohot.github.io//blog/jekyll/update/2026/12/20/its-already-too-late.html)中描述，ChatGPT 指出了会计师税表里他认为严重的五处错误，让他开始考虑是否还需要请会计师💸。他判断从报税到编程、音乐、视频，复制数字服务会越来越便宜；文中提到的成本差距是他个人估计，没有对照测试支持。他同时质疑：一家实验室暂缓**开放某项能力**，其他模型也会追上来，限制的意义并不确定。
+![OpenAI 更新 ChatGPT 金融服务版](https://images.ctfassets.net/kftzwdyauwt9/7grEDs8TbEn0oohKk5BL6v/557f45a869cbd24edbaeea72e960d4c0/chatgpt-financial-services-updates-social.png?w=1600&h=900&fit=fill)
 
 ---
 
-### 7. Google AI 发布 2026 年度回顾
+### 5. Google 让模型调优也有一条及格线
 
-**Google 梳理了全年 AI 进展。** 官方账号[发布年度回顾](https://x.com/GoogleAI/status/2135124030265098310)，涵盖前沿模型、科学发现和将 TPU 送上太空等方向🛰️。具体项目和数据在[官方博客](https://blog.google/innovation-and-ai/technology/ai/2026-google-year-in-review/)中列出。对想了解 **Google** 过去一年研究布局的读者，这是一个汇总入口。
+**调完还不如原版，就用回原版。** Google Research 在 12 月 18 日公布的 [Model Specializer 实验](https://research.google/blog/beyond-the-bottleneck-rapid-ai-prototyping-with-model-specializer/)这两天引起讨论。研究者给出数据和目标，由系统尝试不同优化办法。**五个核心任务**中，**76% 的试验**取得改善。🧪 这个数字指改善出现的比例，可不是准确率提高了 76%。
 
----
-
-### 8. Verne 花费近六千美元后决定退订 Claude
-
-**一位重度用户宣布离开 Anthropic。** **Verne** 在[告别博文](https://verne.sh/goodbye-anthropic/)中记录，自 **2024 年 3 月**起他在 Claude 上投入了数百小时和大量费用，让他离开的原因是对预训练限制边界的担忧🔒。他列出了三件事：退订、导出数据、删掉应用；他也承认还没找到前端设计能力比得上 Fable 的替代智能体。这是个人选择记录，他本人表示不指望此举改变公司政策。
-
-
-![Verne 花费近六千美元后决定退订 Claude · 原文配图](https://verne.sh/goodbye-anthropic/delete-claude.jpg "Verne 花费近六千美元后决定退订 Claude · 原文配图")
+![Google Research 发布的 Model Specializer 研究配图](https://storage.googleapis.com/gweb-research2023-media/images/HO_previewImage1.width-800.format-jpeg.jpg)
 
 ---
 
-### 9. 开发者测试多模型跨语言重写复杂项目的结果
+### 6. Mistral 把科学家请进模型团队
 
-**三家主流模型在复杂场景下都出了问题。** 一位 V2EX 用户[发帖记录](https://www.v2ex.com/t/1266133#reply0)把历史包袱重、依赖副作用的 Java 项目迁移到 Go 时的经历，三家模型在标准增删改查项目上表现完美，但遇到业务逻辑复杂的野路子代码就失效了🛠️。他此前用 GPT-6.2 Astra 往 Rust 迁移时产生了**约 100 GB** 的中间产物且无法运行，改换 Go 路线后仍在寻找最优模型。他目前持有 Google 和 ChatGPT 的 Plus 订阅，必要时考虑升级到 Pro 100。
+**物理题也能当模型的考卷。** Mistral 公布了研究团队 [Discovery 的第一批课题](https://mistral.ai/news/mistral-discovery/)。团队与巴黎综合理工学院合作，尝试用**神经网络**预测量子系统里**原子气体随时间的变化**。🔬 科学家在计算中碰到的难题，又会交回工程团队，检验下一版工具到底有没有进步。
 
 ---
 
-### 10. 慈禧历史照片被用 AI 还原为有声视频
+### 7. Claude 帮物理学家画出暗物质探测器
 
-**创作者依据史料让 120 年前的照片开口说话。** 一个 Telegram 频道[分享了这段视频](https://t.me/aigc1024/28450)，创作者查阅了 **1905 年**美国宫廷画师卡尔的回忆录，据其记载还原了声音特征🎙️。史料描述的声音清亮、抑扬顿挫，与清宫剧惯常的苍老沙哑形象不同。这是一个依据历史一手资料而非影视印象制作 AI 还原内容的案例。
+**找到了更好用的模拟工具，还没找到暗物质。** 伯克利的研究人员借助 Claude 编写了[探测器模拟程序](https://www.anthropic.com/research/will-claude-discover-dark-matter)，在动手造设备前，先计算**磁体和电路**怎样配合。🧲 模型能帮忙把设计变成可算的代码，**信号是否存在**，仍要靠真实实验回答。
+
+![Anthropic 介绍轴子探测器模拟工作的配图](https://assets.claude.com/f4594048a9bad85f64833e00066932767c75375e.jpg)
+
+---
+
+### 8. Pi Roam 把编程助手变成多人工作间
+
+**同一份日历，家人看日程，管理员改规则。** 处于 **Alpha 阶段**的 [Pi Roam 共享工作区](https://pi.dev/roam)可以让智能体搭出小应用。参与者**共用一份数据**，看到的界面和能做的操作却可以不同。🗓️ 服务跑在自己的机器上，手机也能通过浏览器接着用。
+
+---
+
+### 9. Commontraces 想收集代码背后的弯路
+
+**两个助手交出一样的补丁，谁中途绕了十圈？** 只看最终代码很难分辨。[Commontraces 收集完整会话](https://commontraces.org/)，把提问、**工具调用**和修正过程一起留给研究者。记录会按 **CC0** 公开。🔎 即使匿名提交，也要先检查日志里有没有客户资料和私有代码。
+
+---
+
+### 10. Anthropic 为什么先做 Skills，再做 Cowork？
+
+**一个能演示的原型，离交给普通人用还有多远？** Dianne Penn 在[产品团队访谈](https://bestblogs.dev/en/video/d1404b6fa?utm_source=rss&utm_medium=feed&utm_campaign=resources&entry=rss_article_item)里回忆，团队想把编程助手的能力交给非程序员，却发现模型还缺稳定的输入。于是先做了 **Skills**，约**九个月**后再回头做 Cowork。🛠️ 做自己的助手也可以先试试：换个人来下指令，结果还稳不稳？
 
 ---
 
 ## **⌘ 开源 TOP 项目**
 
-### HKUDS/Vibe-Trading：个人交易 AI 智能体
+### NVIDIA/NOCA：给电脑操作助手单独安排工位
 
-**今日日榜新增 311 Stars，总星标达 41700。** [HKUDS/Vibe-Trading](https://github.com/HKUDS/Vibe-Trading) 是面向个人投资者的交易智能体框架，用 Python 构建📊。项目定位为"氛围交易"，帮助用户以 AI 决策辅助交替的方式参与市场。对想探索量化或智能交易工具链的开发者，这是今天值得查看的候选。
+**能点鼠标的助手，先别放进你的日常电脑。** [NVIDIA 的 NOCA 项目](https://github.com/NVIDIA/NOCA)面向**隔离的目标机器**，把桌面、浏览器和终端操作交给同一个智能体。🖥️ 想测一套跨窗口流程，可以先用测试文件跑一轮，看看它在哪一步需要人接手。
 
+### alibaba/open-code-review：让审查意见落到具体代码行
 
-![HKUDS/Vibe-Trading：个人交易 AI 智能体 · README 展示图](https://raw.githubusercontent.com/HKUDS/Vibe-Trading/main/assets/stargazers/carousel.gif "HKUDS/Vibe-Trading：个人交易 AI 智能体 · README 展示图")
+**“这段有问题”，到底是哪一行？** 阿里开源的[代码审查工具](https://github.com/alibaba/open-code-review)把固定检查流程和模型审阅放在一起，能把意见标到**具体代码行**。🔍 团队可以拿一条修过的空指针问题做盲测，看它能否指出出错位置，而不只是提一堆风格建议。
 
----
+![阿里巴巴 open-code-review 项目配图](https://repository-images.githubusercontent.com/1241960226/27bf01cb-17df-44d5-9b7b-bcf17c970c6d)
 
-### scenario-labs/skills：多模态 AI 内容生成工具包
-
-**今日新增 115 Stars，总计 5681 Stars。** [scenario-labs/skills](https://github.com/scenario-labs/skills) 用 Python 实现，能从 AI 智能体调用生成图像、视频、音频和 3D 内容🎨。项目会自动选择最优模型并预估费用后再执行，同时提供适配 Blender、Maya、ZBrush、Unreal 和 Unity 的专家团队支持，以及通过 Scenario MCP 保持角色与品牌一致性的能力。适合游戏和影视内容开发者试用。
-
----
-
-### affaan-m/ECC：智能体框架性能优化系统
-
-**今日新增 616 Stars，总计 326315 Stars，今天日榜第一热度项目。** [affaan-m/ECC](https://github.com/affaan-m/ECC) 以 JavaScript 实现，专为 Claude Code、Codex、Cursor 等 AI 编程工具提供技能增强、记忆和安全支持⚙️。项目目标是在现有智能体框架上叠加性能优化层，而非替换底层模型。正在深度使用上述编程工具的开发者，可以查看它能接入的实际范围。
-
-
-![affaan-m/ECC：智能体框架性能优化系统 · README 展示图](https://raw.githubusercontent.com/affaan-m/ECC/main/assets/hero.png "affaan-m/ECC：智能体框架性能优化系统 · README 展示图")
-
----
 ## **◉ 社媒精选**
 
-### 黄仁勋年终全员信提到了游戏玩家和 AI 开放
+### DeepSeek 实习帖里有道值得试的题
 
-**黄仁勋在年终全员信中公开表达了歉意和方向。** Gorden Sun [分享了这封信的关键内容](https://x.com/Gorden_Sun/status/2135108899003138492)，黄仁勋称过去几周对员工和自己都是深刻的谦卑，表示"让你们失望了"并承诺重新赢得信任📄。信中提到 RTX Spark、Vera CPU、共封装硅光子和 Vera Rubin 量产等年度成果，以及 Nemotron、Cosmos、GR00T 等多条 AI 产品线。他明确表达了"保持 AI 开放"的立场，这是这封信里直接涉及 AI 策略的一句话。
-
-![黄仁勋在英伟达发布的全员信，没有忘了我们游戏玩家。 亲爱的NVIDIA人： 在这一年即将结束之际](https://pbs.twimg.com/media/HaFLlMrXwAE3Zvp?format=jpg&name=orig "黄仁勋在英伟达发布的全员信，没有忘了我们游戏玩家。 亲爱的NVIDIA人： 在这一年即将结束之际")
-
----
+**怎么把“这个回答好”变成别人也能打的分？** 一则 [STEM 数据策略实习帖](https://m.okjike.com/originalPosts/6b2a764a377d3c8ff9b330f0)把这件事写进了要求：把专业判断转成**可度量的评测维度**。📐 可以拿一道自己熟悉的物理题试试，把答案、单位、假设分开打分。两个人给分不同的地方，往往最值得改评分标准。
 
 ## **😄 AI趣闻**
 
-### 他用一句话让 Claude 打印出“鹅骑单车”
+### 代码随便用，门口却贴了一张小纸条
 
-宝玉试了 Claude 的新 3D 建模功能，让 AI 把“鹅骑自行车”生成实体模型，结果真能直接打印出来——[实测生成可打印的 3D 模型](https://x.com/dotey/status/2135114055119769848)🧩。要是我写提示词敢说“鹅骑单车”，它怕是得先查查道路安全条例。
-
-**鹅**骑**单车**
+向阳乔木晒出一个名字很直白的[许可条款玩笑](https://x.com/vista8/status/2135304712270545235)：**MIT + NO CLAUDE**。想象程序员下班前给同事发消息：“代码发你了，随便看，随便改。就一条，别给 Claude 看。”同事秒回：“放心，我一个字都没给它看。”过了两秒又问：“那我能把你这句话发给它，问问为啥吗？”🤔
 
 ## **❓ 相关问题**
 
-### ChatGPT 用来写代码，手上的账号能先试吗？
+### 让 Claude 做个拍手计数器，需要先买 Pro 吗？
 
-**先用原账号试一个小任务。** 想知道从哪开始，参考[当天的使用案例](https://geohot.github.io//blog/jekyll/update/2026/12/20/its-already-too-late.html)；能否用，要看自己的账号界面。本来就需要单独一个账号，再看[爱窝啦·AI账号店的 ChatGPT Plus 成品号](https://www.aivora.cn/products/cheng-pin-hao-yue-ka)的交付说明。
+**不用，先拿现有账号试。** 在网页版或桌面版让 Claude 做个听到掌声就加一的 Artifact，打开作品时按提示允许麦克风访问。[官方说明](https://x.com/ClaudeDevs/status/2135482569533657371)写明各套餐都支持，企业版需先启用。已经在用 Pro、想保留原账号的，等会员到期再看[爱窝啦·AI账号店的 Claude Pro 原号续费](https://www.aivora.cn/products/chong-zhi-xu-fei-yue-ka-2)。
