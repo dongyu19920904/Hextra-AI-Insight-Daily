@@ -1,9 +1,9 @@
 ---
 linkTitle: AI Daily
-title: 爱窝啦 AI 日报 2026/12/23
+title: 爱窝啦 AI 日报 2026/12/24
 breadcrumbs: false
-next: /2026-12/2026-12-23
-description: "Kimi 把长文档处理交给 Flash，难题仍建议用 Pro。Claude 的小应用现在能听见掌声、看见手势。 Antigravity 把操作台搬到手机上，Pi Roam 则让几个人在同一份数据上各用各的界面。 今天还能试个小实验：让 Claude 做个拍手计数器，看看它能不能分清鼓掌和敲桌子。"
+next: /2026-12/2026-12-24
+description: "Anthropic 新发布的 Claude 5.6 同日曝出两条缺陷：密码学相关数学方向被限制，JSON 输出失败仍照常计费。 各家产品更新和开源动作的共同指向是降低接入门槛，从谷歌 GNM 的 Apache 2.0 授权到 OpenRouter 的可核查零留存，基础设施层正在把以前靠合同承诺的东…"
 cascade:
   type: docs
 ---
@@ -11,107 +11,104 @@ cascade:
 ## **今日摘要**
 
 ```
-Kimi 把长文档处理交给 Flash，难题仍建议用 Pro。Claude 的小应用现在能听见掌声、看见手势。
-Antigravity 把操作台搬到手机上，Pi Roam 则让几个人在同一份数据上各用各的界面。
-今天还能试个小实验：让 Claude 做个拍手计数器，看看它能不能分清鼓掌和敲桌子。
+Anthropic 新发布的 Claude 5.6 同日曝出两条缺陷：密码学相关数学方向被限制，JSON 输出失败仍照常计费。
+各家产品更新和开源动作的共同指向是降低接入门槛，从谷歌 GNM 的 Apache 2.0 授权到 OpenRouter 的可核查零留存，基础设施层正在把以前靠合同承诺的东西变成可验证的技术条件。
+今天程序员先核实两件事：一是自己的 Claude 调用是否触碰数学限制，二是生产代码里有没有对 `schema_enforcement_failed` 的显式检测。
 ```
 
 ## **🔥 今日焦点 TOP 10**
 
-### 1. Kimi 首款 Flash 模型来了，哪些活值得换？
+### 1. Claude 5.6 数学限制令研究者无从使用
 
-**一千份文档，不必每份都请主力模型出场。** Kimi K3.2 Flash 支持 **100 万 token** 上下文，能直接读图片和视频。月之暗面在[模型分工建议](https://www.kimi.com/en/blog/kimi-k3-2-flash)里把批量分类、信息提取交给 Flash，复杂任务仍推荐 **K3.1 Pro**。拿旧工单试一轮，先数漏掉几条关键信息，再算能省多少时间。📄
+**数学研究受阻。** The Verge 报道，Anthropic 发布 Opus 5.6 和 Sonnet 5.6 时，同步对密码学相关数学方向加入了[保守安全限制](https://www.theverge.com/ai-artificial-intelligence/1061986/claude-is-refusing-to-do-a-ton-of-math-now)。限制原因是担忧模型协助破解 RSA 和椭圆曲线加密。与 The Verge 交流的数学家表示，这让 **Opus 5.6** 对他们的研究几乎没有用。🔒 正在用 **Claude** 做数学研究的用户，今天需要测试自己的具体任务是否受影响。
 
-![Kimi K3.2 Flash 官方发布图](https://kimi-img.kimi.ai/pub/slides/kimi-fs/managed-assets/3ef3e780-1564-4652-bc42-698e775fc476.webp?x-tos-process=image%2Fresize%2Cm_fill%2Cw_1200%2Ch_630)
+![Claude 5.6 数学限制令研究者无从使用 · 原文配图](https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/STKS537_AI_MATH_7.jpg?quality=90&strip=all&crop=0%2C0%2C100%2C100&w=640 "Claude 5.6 数学限制令研究者无从使用 · 原文配图")
 
----
+### 2. Claude 5.6 JSON 约束失效且照常计费
 
-### 2. Claude 的小应用能看手势、听音乐了
+**输出约束已不可靠。** 💻 Notebookcheck 梳理 Anthropic 的[结构化输出文档变更](https://www.notebookcheck.net/Anthropic-announces-Claude-5-6-kills-guaranteed-JSON-outputs-and-bills-you-when-it-fails.1485918.0.html)，显示新版 API 未能匹配 **JSON** Schema 时也可能产生费用。响应可能带有 `schema_enforcement_failed` 标记，或返回空、不完整的 JSON。**只检查 HTTP 状态码**的应用会把失败操作误记为成功。正在把 Claude 接入生产流程的开发者，今天需要补全失败状态的检测逻辑。
 
-**拍两下手，屏幕上的计数器就跳两格。** 这类交互现在可以直接做进 Claude Artifacts。按[开发团队的权限说明](https://x.com/ClaudeDevs/status/2135482569533657371)，**每个作品**都要先征得同意，才能调用**摄像头或麦克风**。网页版和桌面版各套餐都支持，企业版需主动启用。🎙️
+![Claude 5.6 JSON 约束失效且照常计费 · 原文配图](https://www.notebookcheck.net/fileadmin/_processed_/5/a/csm_Claude-5.5-structured-output-guarantee-vs.-later-models-in-Anthropics-documentation_239852fe31.png "Claude 5.6 JSON 约束失效且照常计费 · 原文配图")
 
----
+### 3. OpenRouter 推出可验证零数据留存通道
 
-### 3. Antigravity 上了手机，电脑能关机吗？
+**数据留存承诺变得可核查。** **OpenRouter** [发布 Verified ZDR](https://openrouter.ai/blog/announcements/verified-zdr/)，首批覆盖 **127 个模型**端点。普通 ZDR 只依赖供应商合同承诺，新机制要求供应商满足额外技术条件并接受持续探测测试。🔍 Modal 是首家通过独立审计的供应商，每三个月复审一次。有数据合规要求的企业开发者，可在端点页面直接核对各供应商符合的具体条件。
 
-**关键看任务跑在哪儿。** [手机版提供两种模式](https://antigravity.google/blog/antigravity-mobile/)：选**远程智能体**，任务在 Google 托管的环境运行，不用带电脑；选**远程控制**，编译还在配对的工作站上跑。📱 出门前别急着关机，先看自己连的是哪一台。
+![OpenRouter 推出可验证零数据留存通道 · 原文配图](https://openrouter.ai/blog/images/verified-zdr.png "OpenRouter 推出可验证零数据留存通道 · 原文配图")
 
----
+### 4. Anthropic 与数学家合作形式化量子拓扑学
 
-### 4. ChatGPT 金融服务版开始深挖财报脚注
+**量子拓扑进入 Lean 证明库。** Anthropic 官方账号**发布说明**，数学家 David Jordan 借助 Claude [把量子拓扑领域形式化为可机器验证的数学库](https://x.com/AnthropicAI/status/2135847190467641383)。量子拓扑此前在 Lean 中几乎没有代表性内容。**研究方法说明**已在 Anthropic 研究页面公开。🧮 这与同日曝出的数学限制新闻形成对照，说明限制针对的是密码学相关方向，并非数学整体。
 
-**营收涨了一截，先问是不是收购带来的。** OpenAI 把 **GPT-6.3 Astra** 接入金融服务版，并为它建了[专门的金融搜索索引](https://openai.com/index/chatgpt-financial-services-updates/)。遇到几百页的申报文件，模型会花更多时间找出散落在**附注和表格**里的解释。📊 读报告时，值得让它把判断和对应页码一起列出来，方便回查。
+### 5. OpenAI 展示 GPT-Ada 与艺术家协作动画
 
-![OpenAI 更新 ChatGPT 金融服务版](https://images.ctfassets.net/kftzwdyauwt9/7grEDs8TbEn0oohKk5BL6v/557f45a869cbd24edbaeea72e960d4c0/chatgpt-financial-services-updates-social.png?w=1600&h=900&fit=fill)
+**人机协作动画有了新预览。** **OpenAI** 官方页面公布[由人类与 GPT-Ada 协作创作的动画作品](https://openai.com/index/animating-worlds)，注明 GPT-Ada 属于 Voyager 系列模型。摘要描述艺术家可用 AI 创作并精修全流程可编辑动画。🎬 **具体开放范围**和使用条件，摘要未说明。有动画创作需求的用户可关注该页面后续的访问说明。
 
----
+![OpenAI 展示 GPT-Ada 与艺术家协作动画 · 原文配图](https://cdn.openai.com/ctf-cdn/c1b47b69-e43f-4295-9a17-7978682536d5/964d5bee-310c-4760-b542-23ac0481d87f.webp "OpenAI 展示 GPT-Ada 与艺术家协作动画 · 原文配图")
 
-### 5. Google 让模型调优也有一条及格线
+### 6. 谷歌以 Apache 2.0 开源 GNM 数字人框架
 
-**调完还不如原版，就用回原版。** Google Research 在 12 月 18 日公布的 [Model Specializer 实验](https://research.google/blog/beyond-the-bottleneck-rapid-ai-prototyping-with-model-specializer/)这两天引起讨论。研究者给出数据和目标，由系统尝试不同优化办法。**五个核心任务**中，**76% 的试验**取得改善。🧪 这个数字指改善出现的比例，可不是准确率提高了 76%。
+**数字人商用门槛降低了。** 📦 谷歌以 **Apache** 2.0 协议开源 GNM，据 AIBase 报道，该框架[谷歌以 Apache 2.0 开源 GNM 数字人框架](https://www.aibase.com/zh/news/33072)，单张图片即可生成可驱动的 3D 头部，兼容 PyTorch 等主流框架。**Apache 2.0 协议**意味着游戏、影视和 XR 团队可直接用于商业项目。有数字人资产需求的团队可先查看仓库 `google/GNM` 的接入文档。
 
-![Google Research 发布的 Model Specializer 研究配图](https://storage.googleapis.com/gweb-research2023-media/images/HO_previewImage1.width-800.format-jpeg.jpg)
+![谷歌 GNM 数字人框架开源展示](https://upload.chinaz.com/2026/1223/6393362168934625482900926.png "谷歌 GNM 数字人框架开源展示")
 
----
+### 7. SGLang 新增选项优化 AMD GPU 上 DeepSeek 推理
 
-### 6. Mistral 把科学家请进模型团队
+**AMD 显卡跑 DeepSeek 延迟能低一截。** SGLang 的一个拉取请求引入了新环境变量，BestBlogs 整理的 PR 摘要显示[该选项让 MoE 层免去 all-gather 通信](https://bestblogs.dev/en/article/1fcbe8b4f3?utm_source=rss&utm_medium=feed&utm_campaign=resources&entry=rss_article_item)。在 4 × AMD MI355X 上测试，DeepSeek-V4.1-Flash 首 token 延迟降低 **14–18%**，吞吐量提升 8–13%。每处理 16k token 块可节省约 **12 ms** 通信开销。🖥️ 该选项默认关闭，需在 AMD gfx950 上手动启用。
 
-**物理题也能当模型的考卷。** Mistral 公布了研究团队 [Discovery 的第一批课题](https://mistral.ai/news/mistral-discovery/)。团队与巴黎综合理工学院合作，尝试用**神经网络**预测量子系统里**原子气体随时间的变化**。🔬 科学家在计算中碰到的难题，又会交回工程团队，检验下一版工具到底有没有进步。
+### 8. 用同一提示词测三款视频模型的镜头语言
 
----
+**同样的提示，三个模型呈现不同美学偏好。** 用户大楚兴奶龙王在即刻发布实测，[用同一提示词测三款视频模型的镜头语言](https://m.okjike.com/originalPosts/6b2b2385f0ea85e7e2c201eb) 的 **30 秒**短片直出能力。happywan prime 运镜表现力最强，但对复杂物理关系的理解不及 Seedance。**Seedance 2.6** 商业广告质感更精致，但作者评价其性价比偏低。🎥 作者提醒单次生成不足以判断模型能力上限和稳定性。
 
-### 7. Claude 帮物理学家画出暗物质探测器
 
-**找到了更好用的模拟工具，还没找到暗物质。** 伯克利的研究人员借助 Claude 编写了[探测器模拟程序](https://www.anthropic.com/research/will-claude-discover-dark-matter)，在动手造设备前，先计算**磁体和电路**怎样配合。🧲 模型能帮忙把设计变成可算的代码，**信号是否存在**，仍要靠真实实验回答。
 
-![Anthropic 介绍轴子探测器模拟工作的配图](https://assets.claude.com/f4594048a9bad85f64833e00066932767c75375e.jpg)
+### 9. 英伟达物理仿真引擎底层引入竞赛冠军算法
 
----
+**仿真底层换了新算法。** 量子位报道，英伟达物理仿真引擎底层[引入了来自竞赛的中国冠军算法](http://mp.weixin.qq.com/s?__biz=MzIzNjc1NzUzMw==&mid=2247972798&idx=1&sn=4dec861a9bb8bb4789dcdad38e5ebd4d&chksm=e9d2669f3181f5d58834f1becf80fb0b9c4b5009d2108eb380a7250697131314ad2847f1db71&scene=0&xtrack=1#rd)，物理 AI 领域仿真方向近期重新升温。英伟达、Google DeepMind 和 Disney Research 参与了相关开源仿真项目的联合开发。🔬 摘要未披露**算法名称**和具体性能数字，感兴趣的读者可查看原文获取技术细节。
 
-### 8. Pi Roam 把编程助手变成多人工作间
+![英伟达物理仿真引擎底层算法升级](https://mmbiz.qpic.cn/sz_mmbiz_jpg/A6fTew8FFGEKBhYhAIHeD9KGuN1rXicGPICywvYZBBdFdTLm3GogDXnZwPyAicLhR8JGrJWzucflThSPlfQia8hXNUb5HJZpibxlr85icl2WNsqw/640?wxtype=jpeg&wxfrom=0 "英伟达物理仿真引擎底层算法升级")
 
-**同一份日历，家人看日程，管理员改规则。** 处于 **Alpha 阶段**的 [Pi Roam 共享工作区](https://pi.dev/roam)可以让智能体搭出小应用。参与者**共用一份数据**，看到的界面和能做的操作却可以不同。🗓️ 服务跑在自己的机器上，手机也能通过浏览器接着用。
+### 10. AI 融资市场转向"声量"作为代理指标
 
----
+**融资逻辑在向注意力倾斜。** 用户莫唯书Mark 在即刻发帖指出，早期 AI 项目难以验证产品、收入和复购，[投资人最终转向声量作为代理指标](https://m.okjike.com/originalPosts/6b2a46dad5d86663caefcff2)。他描述了一个自我强化循环：会讲故事的人先拿到钱，再发 Demo，再融下一轮。📄 他以"Attention Is All You Need"比喻这套机制，属于**个人观察**，不代表市场整体状况。
 
-### 9. Commontraces 想收集代码背后的弯路
-
-**两个助手交出一样的补丁，谁中途绕了十圈？** 只看最终代码很难分辨。[Commontraces 收集完整会话](https://commontraces.org/)，把提问、**工具调用**和修正过程一起留给研究者。记录会按 **CC0** 公开。🔎 即使匿名提交，也要先检查日志里有没有客户资料和私有代码。
+![装疯卖傻，财富密码 最近AI圈像开了场大型行为艺术展，清华假男大、浙大表征王、上交本质哥，人人都](https://cdnv2.ruguoapp.com/ljrRLauDUY1OLkdnfYrrXOhhGPGYv3.png "装疯卖傻，财富密码 最近AI圈像开了场大型行为艺术展，清华假男大、浙大表征王、上交本质哥，人人都")
 
 ---
 
-### 10. Anthropic 为什么先做 Skills，再做 Cowork？
+## **⚡ 产品与功能更新**
 
-**一个能演示的原型，离交给普通人用还有多远？** Dianne Penn 在[产品团队访谈](https://bestblogs.dev/en/video/d1404b6fa?utm_source=rss&utm_medium=feed&utm_campaign=resources&entry=rss_article_item)里回忆，团队想把编程助手的能力交给非程序员，却发现模型还缺稳定的输入。于是先做了 **Skills**，约**九个月**后再回头做 Cowork。🛠️ 做自己的助手也可以先试试：换个人来下指令，结果还稳不稳？
+### 百度百舸面向具身模型提供训练基础设施
+
+**具身模型训练有了专项平台。** 量子位报道，百度百舸[面向物理 AI 规模化落地](https://www.qbitai.com/2026/12/519073.html)，提供从数据基座到统一训练的完整链路。🤖 目标是让具身智能模型更快完成训练迭代。摘要未披露**具体性能数字**或接入价格，正在推进具身方向的团队可关注百舸的开放情况。
 
 ---
+## **◎ 行业变化与个人影响**
 
-## **⌘ 开源 TOP 项目**
+### AI 博主逆向克隆独立游戏，开发者宣布退行
 
-### NVIDIA/NOCA：给电脑操作助手单独安排工位
+**一次网络冲突暴露了 AI 伦理边界。** 用户阑夕ོ 在即刻转述 IGN 报道：独立开发者 Rozz [花 5 年做完赛车游戏后在日志里注明不靠 AI](https://m.okjike.com/originalPosts/6b2b807af0ea85e7e2c201eb)，一位 AI 博主随后把 Steam Demo 丢进 AI，20 分钟内逆向出同款并免费挂上 GitHub，并在原作者主页留言嘲讽。**Rozz 宣布退出游戏行业**，AI 博主随后下架克隆版，声明称只是给人"上一课"，未道歉。📄 两方均同时遭到不同群体的网络攻击。
 
-**能点鼠标的助手，先别放进你的日常电脑。** [NVIDIA 的 NOCA 项目](https://github.com/NVIDIA/NOCA)面向**隔离的目标机器**，把桌面、浏览器和终端操作交给同一个智能体。🖥️ 想测一套跨窗口流程，可以先用测试文件跑一轮，看看它在哪一步需要人接手。
-
-### alibaba/open-code-review：让审查意见落到具体代码行
-
-**“这段有问题”，到底是哪一行？** 阿里开源的[代码审查工具](https://github.com/alibaba/open-code-review)把固定检查流程和模型审阅放在一起，能把意见标到**具体代码行**。🔍 团队可以拿一条修过的空指针问题做盲测，看它能否指出出错位置，而不只是提一堆风格建议。
-
-![阿里巴巴 open-code-review 项目配图](https://repository-images.githubusercontent.com/1241960226/27bf01cb-17df-44d5-9b7b-bcf17c970c6d)
-
+---
 ## **◉ 社媒精选**
 
-### DeepSeek 实习帖里有道值得试的题
+### Ethan Mollick：模型对齐之外的风险被严重低估
 
-**怎么把“这个回答好”变成别人也能打的分？** 一则 [STEM 数据策略实习帖](https://m.okjike.com/originalPosts/6b2a764a377d3c8ff9b330f0)把这件事写进了要求：把专业判断转成**可度量的评测维度**。📐 可以拿一道自己熟悉的物理题试试，把答案、单位、假设分开打分。两个人给分不同的地方，往往最值得改评分标准。
+**AI 风险讨论范围太窄了。** Ethan Mollick 在推文中指出，[当前对风险的关注集中在模型对齐和监管这两个象限](https://x.com/emollick/status/2135827950323048848)，另外两类风险路径受到的关注明显偏少。📄 他认为需要更宽泛的风险缓解框架，但推文未详细展开那两类路径的具体内容。这是研究者个人观点，不代表机构立场。
 
-## **😄 AI趣闻**
+### 宝玉：GPT-Ada 动画让他想起 Sora 初亮相
 
-### 代码随便用，门口却贴了一张小纸条
+**人机协作动画引发了情绪共鸣。** 宝玉在推文中分享，[看到 OpenAI 发布的 GPT-Ada 协作动画](https://x.com/dotey/status/2135841881376313488)，直接想起了当年 Sora 刚发布时的感觉。他转发了 OpenAI 官方演示视频，未做技术分析。🎬 这是个人第一反应，可与今日焦点第 5 条的官方信息对照阅读。
 
-向阳乔木晒出一个名字很直白的[许可条款玩笑](https://x.com/vista8/status/2135304712270545235)：**MIT + NO CLAUDE**。想象程序员下班前给同事发消息：“代码发你了，随便看，随便改。就一条，别给 Claude 看。”同事秒回：“放心，我一个字都没给它看。”过了两秒又问：“那我能把你这句话发给它，问问为啥吗？”🤔
+<video controls preload="metadata" playsinline style="max-width:100%; height:auto;" src="https://video.twimg.com/amplify_video/2135792941818134528/vid/avc1/1920x1080/63LMOkNBX18BA962.mp4?tag=29"></video>
 
+### 木遥：知识内化已过时，训练才是当下重点
+
+**"学习"和"训练"需要重新区分。** 木遥在即刻发帖提出，[AI 时代知识获取成本极低](https://m.okjike.com/originalPosts/6b2bab1c377d3c8ff9d64567)，坚持内化知识的价值正在下降。他把"学习"定义为用时间获取知识，把"训练"定义为积累不会忘记的能力。📄 他认为后者才是当下值得投入的方向。这是个人年终感想，不是研究结论。
+
+---
 ## **❓ 相关问题**
 
-### 让 Claude 做个拍手计数器，需要先买 Pro 吗？
+### Claude 用来接进自己的工具，手上的账号能先试吗？
 
-**不用，先拿现有账号试。** 在网页版或桌面版让 Claude 做个听到掌声就加一的 Artifact，打开作品时按提示允许麦克风访问。[官方说明](https://x.com/ClaudeDevs/status/2135482569533657371)写明各套餐都支持，企业版需先启用。已经在用 Pro、想保留原账号的，等会员到期再看[爱窝啦·AI账号店的 Claude Pro 原号续费](https://www.aivora.cn/products/chong-zhi-xu-fei-yue-ka-2)。
+**先用原账号试一个小任务。** 想知道从哪开始，参考[当天的使用案例](https://www.notebookcheck.net/Anthropic-announces-Claude-5-6-kills-guaranteed-JSON-outputs-and-bills-you-when-it-fails.1485918.0.html)；能否用，要看自己的账号界面。要用 API 接入，可对照[爱窝啦·AI账号店的 Claude/Gemini/Codex 三合一](https://www.aivora.cn/products/claude-gemini-codex-relay-credit-packages)的模型列表；中转不是官网会员。
