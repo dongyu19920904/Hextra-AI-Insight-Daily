@@ -6,7 +6,7 @@
 {{- end -}}
 
 <section class="daily-month" aria-label="本月日报">
-  <p>本月已发布 {{ len $issues }} 期日报，按日期倒序排列。选一天，回看当天头条及完整资讯。</p>
+  <p>本月已发布 {{ len (where $issues "page.Params.archivegap" "ne" true) }} 期日报，按日期倒序排列。选一天，回看当天头条及完整资讯。</p>
   <nav aria-label="月份日报导航">
     <a href="{{ "/archive/" | relLangURL }}">全部月份</a> · <a href="{{ "/" | relLangURL }}">阅读最新一期</a>
   </nav>
@@ -18,6 +18,8 @@
       {{- $matches := findRESubmatch `(?m)^###\s+([*]*1\.\s+[^\r\n]+)` $page.RawContent 1 -}}
       {{- if $matches -}}
         {{- $headline = $page.RenderString (index (index $matches 0) 1) | plainify | htmlUnescape | replaceRE `^1\.\s+` "" | strings.TrimSpace -}}
+      {{- else -}}
+        {{- $headline = partial "utils/legacy-daily-lead.html" $page | default $page.Title -}}
       {{- end -}}
       <li>
         <time datetime="{{ .date }}" data-preserve-date>{{ $day.Format "01-02" }}</time>

@@ -32,7 +32,7 @@
         {{- end -}}
       </div>
       <div class="ai-archive__stats">
-        <span>{{ len $dailyPages }} {{ if $isZh }}期日报{{ else }}editions{{ end }}</span>
+        <span>{{ len (where $dailyPages "Params.archivegap" "ne" true) }} {{ if $isZh }}期日报{{ else }}editions{{ end }}</span>
         <span>{{ len $months }} {{ if $isZh }}个月份{{ else }}months{{ end }}</span>
       </div>
     </header>
@@ -43,7 +43,7 @@
         <details class="ai-archive-month"{{ if eq $monthIndex 0 }} open{{ end }}>
           <summary>
             <span>{{ replace $month "-" " / " }}</span>
-            <small>{{ len $monthPages }} {{ if $isZh }}期{{ else }}editions{{ end }}</small>
+            <small>{{ len (where $monthPages "Params.archivegap" "ne" true) }} {{ if $isZh }}期{{ else }}editions{{ end }}</small>
           </summary>
           <ol class="ai-archive-month__list">
             {{- range $pageIndex, $page := $monthPages -}}
@@ -54,6 +54,8 @@
                 {{- if gt (len $leadMatch) 1 -}}
                   {{- $lead = $page.RenderString (index $leadMatch 1) | plainify | htmlUnescape | replaceRE `^1\.\s+` "" | strings.TrimSpace -}}
                 {{- end -}}
+              {{- else if $isZh -}}
+                {{- $lead = partial "utils/legacy-daily-lead.html" $page -}}
               {{- end -}}
               <li>
                 <a href="{{ $page.RelPermalink }}">

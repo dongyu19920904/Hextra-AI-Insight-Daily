@@ -1,0 +1,21 @@
+{{/* Older Chinese issues had no numbered h3. Only use an explicit summary
+     or the first news item, never a navigation list or sponsor introduction. */}}
+{{- $lead := "" -}}
+{{- if and (eq .Language.Lang "zh") (not .Params.archivegap) -}}
+  {{- $summary := findRESubmatch "(?m)^#{2,4} +\\**今日摘要\\**[ \\t]*\\r?\\n\\s*\\x60{3}\\w*\\s*\\n\\s*([^\\r\\n]+)" .RawContent 1 -}}
+  {{- if $summary -}}
+    {{- $lead = index (index $summary 0) 1 -}}
+  {{- else -}}
+    {{- with findRESubmatch `(?m)^#{2,3} +\**AI(?:产品与功能更新|前沿研究|洞察日报)[^\r\n]*\r?\n\s*1\.[ \t]+([^\r\n]+)` .RawContent 1 -}}
+      {{- $lead = index (index . 0) 1 -}}
+    {{- end -}}
+  {{- end -}}
+  {{- with $lead -}}
+    {{- $lead = $.RenderString . | plainify | htmlUnescape | replaceRE `\*{2,}` "" | strings.TrimSpace -}}
+    {{- $lead = $lead | replaceRE `^(.{18,62}?[。！？]).*` "$1" -}}
+    {{- if gt (strings.RuneCount $lead) 64 -}}
+      {{- $lead = $lead | replaceRE `^(.{24,60})[，；].*` "$1…" | truncate 64 | plainify -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- return $lead -}}

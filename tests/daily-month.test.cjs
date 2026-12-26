@@ -28,6 +28,61 @@ test('growth follow-up has a discoverable state and distinguishes release from m
 });
 
 const publicDir = process.env.HUGO_TEST_PUBLIC_DIR;
+const built = p => fs.readFileSync(path.join(publicDir, p, 'index.html'), 'utf8');
+
+test('legacy GitHub Pages root sends readers to the canonical home only', { skip: !publicDir }, () => {
+  const old = built('Hextra-AI-Insight-Daily');
+  assert.ok(old.includes('content="0;url=https://news.aivora.cn/"'));
+  assert.ok(old.includes('rel="canonical" href="https://news.aivora.cn/"'));
+  assert.ok(old.includes('<a href="https://news.aivora.cn/">'));
+  assert.doesNotMatch(built(''), /http-equiv=["']?refresh/i);
+});
+
+test('legacy news links describe what readers will find in both indexes', { skip: !publicDir }, () => {
+  const archive = built('archive');
+  for (const [date, expected] of [
+    ['2025-06-01', 'VRAG-RL'],
+    ['2025-06-07', '博世'],
+    ['2025-07-15', 'IndexTTS2'],
+    ['2025-07-25', 'GitHub Spark'],
+    ['2025-10-30', 'OpenAI开源两款内容安全分类模型'],
+    ['2026-04-04', 'Gemma 4'],
+    ['2026-11-11', 'Anthropic 同日发布两款新模型'],
+  ]) {
+    const month = date.slice(0, 7);
+    for (const html of [built(month), archive]) {
+      const link = [...html.matchAll(/<a\b[^>]*href=["']?([^"'\s>]+)["']?[^>]*>([\s\S]*?)<\/a>/g)]
+        .find(m => m[1] === '/' + month + '/' + date + '/' && m[2].includes(expected));
+      assert.ok(link, date + ' must have a meaningful label');
+      assert.doesNotMatch(link[2], /\*\*|\]\(|<img\b|<a\b|https?:\/\//);
+    }
+  }
+});
+
+test('a missing issue is reachable but never advertised or counted as news', { skip: !publicDir }, () => {
+  const day = '2026-03/2026-03-10';
+  const notice = built(day);
+  const month = built('2026-03');
+  const archive = built('archive');
+  const sitemap = fs.readFileSync(path.join(publicDir, 'zh/sitemap.xml'), 'utf8');
+  for (const html of [notice, month, archive]) {
+    assert.match(html, /缺刊说明/);
+    assert.doesNotMatch(html, /我理解你的困惑|我无法完成这个任务|素材质量不足/);
+  }
+  assert.match(notice, /<meta name=["']?robots["']? content=["']?noindex/);
+  assert.doesNotMatch(notice, /"@type":"BlogPosting"/);
+  assert.ok(!sitemap.includes('/' + day + '/'));
+  const count = (month.match(/<time datetime=["']?2026-03-\d\d["']? data-preserve-date/g) || []).length;
+  assert.ok(month.includes('本月已发布 ' + (count - 1) + ' 期日报'));
+  assert.ok(archive.includes('2026 / 03</span>'));
+  for (const d of ['09', '11']) {
+    const issue = '2026-03/2026-03-' + d;
+    assert.ok(notice.includes('/' + issue + '/') && sitemap.includes('/' + issue + '/'));
+    assert.match(built(issue), /"@type":"BlogPosting"/);
+    assert.doesNotMatch(built(issue), /<meta name=["']?robots["']? content=["']?noindex/);
+  }
+});
+
 test('built calendar pages contain actual date links, scoped descriptions and readable headlines', { skip: !publicDir }, () => {
   for (const month of ['2026-11', '2026-10', '2025-06']) {
     const html = fs.readFileSync(path.join(publicDir, month, 'index.html'), 'utf8');
