@@ -5,6 +5,12 @@ import { fileURLToPath } from 'node:url';
 
 const repo = 'dongyu19920904/Hextra-AI-Insight-Daily';
 const first = '2026-11-23';
+// The verified archive ends on Nov 21 for this column only. Pin the two
+// missing originals instead of opening the rest of the frozen archive.
+const missingOpportunityBlobs = new Map([
+  ['content/cn/opportunity/2026-11/2026-11-22.md', '9d45c2f53aa4f5e9d5947cdf9933b8145c6172d9'],
+  ['content/cn/opportunity/2026-11/2026-11-23.md', '223881876cf60039869f907609ec2b811b833ed0'],
+]);
 const maxBlob = 128 * 1024;
 const dayRE = /^\d{4}-(?:0[1-9]|1[0-2])-(?:0[1-9]|[12]\d|3[01])$/;
 const articleRE = /^content\/(cn|en)\/(?:(opportunity|account-opportunity)\/)?(\d{4}-\d\d)\/(\d{4}-\d\d-\d\d)\.md$/;
@@ -116,9 +122,12 @@ export async function planImport({ entries, readBlob, today }) {
   const staged = [];
   for (const entry of entries) {
     const [, lang, section, month, day] = articleRE.exec(entry.path) ?? [];
-    if (!day || !dayValid(day) || !day.startsWith(`${month}-`) || day < first || day > latest) continue;
-    if (day === first && !section && lang === 'cn' && latest > first) continue;
-    if (day === first && entry.path !== latestPage) continue;
+    if (!day || !dayValid(day) || !day.startsWith(`${month}-`) || day > latest) continue;
+    if (day <= first && entry.path !== latestPage) {
+      const expected = missingOpportunityBlobs.get(entry.path);
+      if (!expected) continue;
+      requireValue(entry.sha === expected, `Unverified archive replacement: ${entry.path}`);
+    }
     staged.push({ entry, section, month, day, lang });
   }
   requireValue(staged.length <= 1024, 'Review the release baseline before extending the archive import');
@@ -142,7 +151,7 @@ export async function planImport({ entries, readBlob, today }) {
         requireValue(article.body === home.body && article.body.includes('## **\u4eca\u65e5\u6458\u8981**'), 'Incomplete source home or daily article');
       }
     }
-    if (day === first) continue;
+    if (day === first && entry.path === latestPage) continue;
     files.set(entry.path, bytes);
     if (month > first.slice(0, 7)) {
       const monthIndex = `content/${lang}/${section ? section + '/' : ''}${month}/_index.md`;

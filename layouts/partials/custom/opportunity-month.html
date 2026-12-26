@@ -1,0 +1,18 @@
+{{- $issues := slice -}}
+{{- range .RegularPages -}}
+  {{- if and .File (findRE `^[0-9]{4}-[0-9]{2}-[0-9]{2}$` .File.BaseFileName) -}}
+    {{- $issues = $issues | append (dict "page" . "date" .File.BaseFileName) -}}
+  {{- end -}}
+{{- end -}}
+<section class="daily-month" aria-label="本月 AI 商机">
+  <p>本月共 {{ len $issues }} 期 · <a href="{{ "/opportunity/" | relLangURL }}">查看最新一期</a></p>
+  <ul class="daily-month-issues">
+    {{- range sort $issues "date" "desc" -}}
+      {{- $headline := "AI 商机" -}}
+      {{- with findRESubmatch `(?m)^###[ \t]+([^\r\n]+)` .page.RawContent 1 -}}
+        {{- $headline = index (index . 0) 1 | replaceRE `\[([^\]]+)\]\([^)]+\)` "$1" | replaceRE `[*\x60]+` "" | strings.TrimSpace -}}
+      {{- end -}}
+      <li><a href="{{ .page.RelPermalink }}"><time datetime="{{ .date }}" data-preserve-date>{{ (time.AsTime .date).Format "01-02" }}</time> · {{ $headline }}</a></li>
+    {{- end -}}
+  </ul>
+</section>

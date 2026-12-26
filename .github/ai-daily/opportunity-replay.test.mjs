@@ -10,12 +10,13 @@ const front = '---\ntitle: Test\ndate: ' + day + 'T00:00:00+08:00\n---\n';
 const raw = '## **今日摘要**\n正常日报';
 const replay = '<!-- opportunity-replay: {"entity":"name:awesome","businessModel":"recurring-service","deliveryType":"monitoring","commercialSignature":"recurring-service:monitoring","offerFamily":"monitoring-service","preferredLane":"service"} -->';
 
-function plan(markdown, path = oppPath, daily = raw) {
+function plan(markdown, path = oppPath, daily = raw, extra = {}) {
   const sources = {
     'content/cn/_index.md': '---\ntitle: News\nnext: /2026-12/' + day + '\n---\n' + daily,
     ['daily/' + day + '.md']: daily,
     [datePath]: front + daily,
     [path]: front + markdown,
+    ...extra,
   };
   const entries = Object.entries(sources).map(([path, text]) => {
     const bytes = Buffer.from(text);
@@ -63,4 +64,22 @@ test('no exception for main daily, translations or other sections', async () => 
     assert.deepEqual((await plan('正文\n\n' + replay, path)).skipped, [path]);
   }
   await assert.rejects(plan('正文', oppPath, raw + '\n\n' + replay), /Non-Markdown/);
+});
+
+test('the archive exception cannot replace frozen content or accept changed originals', async () => {
+  const frozen = [
+    'content/cn/opportunity/2026-11/2026-11-21.md',
+    'content/cn/2026-11/2026-11-22.md',
+    'content/cn/account-opportunity/2026-11/2026-11-23.md',
+    'content/en/opportunity/2026-11/2026-11-22.md',
+  ];
+  const extra = Object.fromEntries(frozen.map(path => [path, front + 'changed']));
+  const result = await plan('正文', oppPath, raw, extra);
+  assert.deepEqual(result.skipped, []);
+  for (const path of frozen) assert.equal(result.files.has(path), false);
+  for (const day of ['2026-11-22', '2026-11-23']) {
+    const path = 'content/cn/opportunity/2026-11/' + day + '.md';
+    await assert.rejects(plan('正文', oppPath, raw, { [path]: front.replace('2026-12-19', day) + 'changed' }),
+      /Unverified archive replacement/);
+  }
 });
