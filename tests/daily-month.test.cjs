@@ -30,6 +30,13 @@ test('growth follow-up has a discoverable state and distinguishes release from m
 const publicDir = process.env.HUGO_TEST_PUBLIC_DIR;
 const built = p => fs.readFileSync(path.join(publicDir, p, 'index.html'), 'utf8');
 
+test('news readers are not exposed to the retired redirect widget', { skip: !publicDir }, () => {
+  for (const p of ['', 'archive', '2025-06', '2026-07/2026-07-07', '2026-03/2026-03-10']) {
+    const html = built(p);
+    assert.equal(/<script\b[^>]*\b(?:src=["']?(?:https?:)?\/\/(?:[\w-]+\.)*51\.la\/|id=["']?LA(?:_COLLECT|-DATA-WIDGET))/i.test(html), false, p || '/');
+  }
+});
+
 test('legacy GitHub Pages root sends readers to the canonical home only', { skip: !publicDir }, () => {
   const old = built('Hextra-AI-Insight-Daily');
   assert.ok(old.includes('content="0;url=https://news.aivora.cn/"'));
