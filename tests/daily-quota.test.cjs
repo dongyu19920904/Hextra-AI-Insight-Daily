@@ -75,7 +75,10 @@ test('never promote conditions, stale notices, negations, forecasts, or another 
   g.data.latest_reset.announced = false;
   g.data.forecast = {url:b.source_url,text:b.excerpt};
   assert.deepEqual(notices(tr({...b,stale:true}),g,now),[]);
-  assert.deepEqual(notices(tr({...a,stale:true},{...b,state:'conditional'}),gpt(),now),[]);
+  // Older mirror flags cannot supersede fresh, independent first-priority records.
+  const mirror=tr({...a,stale:true},{...b,state:'conditional'});
+  assert.deepEqual(notices(mirror,null,now),[]);
+  assert.deepEqual(notices(mirror,gpt(),now),notices(null,gpt(),now));
 });
 test('banked, completed and provisional announcements are not interchangeable', () => {
   const one = patch => notices(tr({...b,...patch}),null,now)[0];
@@ -84,4 +87,67 @@ test('banked, completed and provisional announcements are not interchangeable', 
   assert.equal(one({state:'completed',excerpt:'Reset done'}).label,'已发出');
   assert.equal(one({state:'in_progress',excerpt:'Reset rolling out'}).label,'进行中');
   assert.doesNotMatch(one({excerpt:'reset <img src=bad>'}).title,/img|已发出/);
+});
+
+const watch = changes => {
+  const g = gpt();
+  Object.assign(g.data.active_watch, {author:'thsottiaux',level:'elevated',reset_type:'full',observed_at:b.published_at}, changes);
+  return g;
+};
+const feed = (...items) => ({stale:false, profile:{handle:'thsottiaux'}, fetched_at:generated_at,
+  tweets:items.map(t=>({id:t.id,kind:'signal',url:t.source_url,text:t.excerpt,at:t.published_at}))});
+const archive = {scheduled:{tweetId:b.id,announcementAtUtc:b.published_at,announcementUrl:b.source_url,
+  sourceVerified:true,state:'scheduled',text:b.excerpt,scheduledFor:null,scheduledDay:'2026-12-29'}};
+
+test('GPT Resets observation window wins across all mirrors without changing the author or the event time', () => {
+  const rows = notices(tr(b,a),watch(),now,feed(a,b),archive);
+  assert.equal(rows.length,2);
+  assert.equal(rows[0].source,'GPT Resets');
+  assert.equal(rows[0].url,b.source_url);
+  assert.equal(rows[0].label,'预测');
+  assert.equal(rows[0].title,'Codex 2 天内可能重置 · 北京时间 12/31 04:00 前');
+  assert.equal(rows[1].label,'原计划');
+  const g=watch();
+  const next = Date.parse('2026-12-30T02:00:00Z');
+  g.meta.generated_at=g.data.checked_at=new Date(next).toISOString();
+  assert.match(notices(null,g,next)[0].title,/1 天内可能重置/);
+  const cutoff=Date.parse(g.data.active_watch.expires_at);
+  g.meta.generated_at=g.data.checked_at=new Date(cutoff).toISOString();
+  assert.deepEqual(notices(null,g,cutoff),[]);
+});
+test('explicit schedule, community observation and card hints are distinct from deposits',()=>{
+  const g=watch();
+  g.data.scheduled_reset={...g.data.active_watch,status:'pending',scheduled_for:'2026-12-30T01:00:00Z'};
+  const head=notices(null,g,now)[0];
+  assert.equal(head.label,'预告');
+  assert.match(head.title,/预计在北京时间 12\/30 09:00$/);
+  const community=watch({author:'example',tweet_url:b.source_url.replace('thsottiaux','example'),text:'Possible Codex reset?',reset_type:'banked'});
+  const hint=notices(null,community,now)[0];
+  assert.equal(hint.author,'@example');
+  assert.equal(hint.label,'预测');
+  assert.match(hint.title,/可能发放重置卡/);
+  for(const change of [{author:'other'},{tweet_url:b.source_url+'?bad'},{observed_at:'wrong'},
+      {expires_at:generated_at},{expires_at:'2027-12-31T20:00:00Z'},{level:'unknown'},{text:'reset canceled'}]){
+    assert.deepEqual(notices(tr(b),watch(change),now,feed(b),archive).map(x=>x.url),[a.source_url]);
+  }
+  const superseded=watch();
+  superseded.data.latest_reset.announced_at=generated_at;
+  assert.deepEqual(notices(tr(b),superseded,now,feed(b),archive).map(x=>x.url),[a.source_url]);
+});
+test('independent public feeds: current signals only, archive dates never used as predictions',()=>{
+  const fromFeed=notices(null,null,now,feed(b,a));
+  assert.equal(fromFeed[0].source,'codex-reset.com');
+  const plan=notices(null,null,now,null,archive)[0];
+  assert.equal(plan.source,'WillCodexResets');
+  assert.doesNotMatch(plan.title,/12\/29|预测/);
+  assert.deepEqual(notices(null,null,now,{...feed(a),stale:true},{scheduled:{...archive.scheduled,sourceVerified:false}}),[]);
+  assert.deepEqual(notices(null,null,now,{...feed(a),fetched_at:a.published_at},{resets:[{type:'global',id:a.id,announcementAtUtc:a.published_at,posts:{some:'wrong'}}]}),[]);
+});
+test('newest five unique posts only; no stale fillers even if only one qualifies',()=>{
+  const items=Array.from({length:7},(_,i)=>{
+    const at=now-(i+1)*60000, id=String(BigInt(at-1288834974657)<<22n);
+    return {...b,id,published_at:new Date(at).toISOString(),source_url:'https://x.com/thsottiaux/status/'+id};
+  });
+  assert.deepEqual(notices(null,null,now,feed(items[1],...items.slice().reverse())).map(x=>x.url),items.slice(0,5).map(x=>x.source_url));
+  assert.equal(notices(null,null,now,feed(items[0])).length,1);
 });

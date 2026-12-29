@@ -40,45 +40,104 @@ function describe(text, kind, state, at, now) {
   return ['动态', product + ' 重置消息，点开核对范围'];
 }
 
-export function notices(token, gpt, now) {
+const day = 1440 * minute;
+const urls = {
+  'GPT Resets': 'https://gpt-resets.com/',
+  'codex-reset.com': 'https://codex-reset.com/',
+  'WillCodexResets': 'https://willcodexresets.com/',
+  'Token Resets': 'https://tokenresets.com/'
+};
+
+function postInfo(url, id, published, now, maxAge, author) {
+  if (typeof url !== 'string') return;
+  const m = /^https:\/\/x\.com\/([a-z0-9_]{1,15})\/status\/(\d{19})$/i.exec(url);
+  if (!m || (id !== undefined && id !== m[2])) return;
+  // Community signals must come through a structured watch with a matched handle.
+  const known = /^(?:thsottiaux|OpenAIDevs|OpenAI|OpenAICodex)$/i.test(m[1]);
+  if ((!known || author != null) && author !== m[1]) return;
+  const at = Number(BigInt(m[2]) >> 22n) + 1288834974657;
+  if (at > now || !fresh(at, now, maxAge) ||
+      (published !== undefined && !(Math.abs(Date.parse(published) - at) < minute))) return;
+  return {url, at, author: m[1].toLowerCase() === 'thsottiaux' ? 'Tibo' : '@' + m[1]};
+}
+
+// An observation window belongs to GPT Resets, NOT to the author of the linked post.
+function prediction(signal, scheduled, now, after) {
+  const until = Date.parse(scheduled ? signal.scheduled_for : signal.expires_at);
+  const post = postInfo(signal.tweet_url, signal.tweet_id, undefined, now, 3 * day, signal.author);
+  if (!post || post.at <= after || !(until > now && until <= post.at + 3 * day) ||
+      (signal.reset_type !== 'full' && signal.reset_type !== 'banked') ||
+      typeof signal.text !== 'string' || signal.text.length > 1500 ||
+      /\b(?:not|never|no|cancel\w*|false|password|claude|gemini|api|chatgpt)\b|n['’]t\b/i.test(signal.text)) return;
+  if (scheduled ? signal.status !== 'pending' :
+      (!signal.tweet_id || !['strong','elevated'].includes(signal.level) ||
+        !fresh(Date.parse(signal.observed_at), now, 3 * day))) return;
+  const card = signal.reset_type === 'banked';
+  const days = Math.ceil((until - now) / day);
+  const title = scheduled
+    ? 'Codex ' + (card ? '重置卡' : '重置') + '预计在北京时间 ' + beijing(until)
+    : 'Codex ' + days + ' 天内可能' + (card ? '发放重置卡' : '重置') + ' · 北京时间 ' + beijing(until) + ' 前';
+  return {...post, label: scheduled ? '预告' : '预测', title, until, source: 'GPT Resets'};
+}
+
+export function notices(token, gpt, now, feed, archive) {
   const posts = new Map();
-  function add(url, text, kind, state, id, published, retired) {
-    if (typeof url !== 'string') return;
-    const match = /^https:\/\/x\.com\/(thsottiaux|OpenAIDevs|OpenAI|OpenAICodex)\/status\/(\d{19})$/i.exec(url);
-    if (!match || (id !== undefined && id !== match[2]) || posts.has(match[2])) return;
-    // The aggregator's detection/announcement timestamp may differ from the original post.
-    const at = Number(BigInt(match[2]) >> 22n) + 1288834974657;
-    if (!fresh(at, now, 24 * 60 * minute) || at > now ||
-        (published !== undefined && !(Math.abs(Date.parse(published) - at) < minute))) return;
-    const copy = !retired && describe(text, kind, state, at, now);
-    posts.set(match[2], copy ? {url, at, author: match[1] === 'thsottiaux' ? 'Tibo' : '@' + match[1], label: copy[0], title: copy[1]} : null);
-  }
+  const key = url => url.split('/').pop();
   const recent = value => fresh(Date.parse(value), now, 30 * minute);
-  const tr = token?.data;
-  if (recent(token?.meta?.generated_at) && recent(tr?.coverage?.last_successful_at) && Array.isArray(tr.items)) {
-    for (const item of tr.items.slice(0, 50)) {
-      if (item?.provider_slug !== 'openai-codex' || !item.id || !item.published_at) continue;
-      add(item.source_url, item.excerpt, item.reset_kind, item.state, item.id, item.published_at,
-        item.stale !== false || !states.has(item.state) ||
-        (item.state === 'announced' && Date.parse(item.last_reset_at) > Date.parse(item.published_at)));
-    }
+  function add(source, url, text, kind, state, id, published, retired) {
+    const post = postInfo(url, id, published, now, day);
+    if (!post || posts.has(key(url))) return;
+    const copy = !retired && describe(text, kind, state, post.at, now);
+    if (copy) posts.set(key(url), {...post, source, label: copy[0], title: copy[1]});
   }
   const data = gpt?.data;
   if (recent(gpt?.meta?.generated_at) && recent(data?.checked_at)) {
     const latest = data.latest_reset;
+    const after = Date.parse(latest?.announced_at) || 0;
+    for (const [signal, scheduled] of [[data.scheduled_reset, true], [data.active_watch, false]]) {
+      if (!signal || typeof signal.tweet_url !== 'string' || posts.has(key(signal.tweet_url))) continue;
+      const row = prediction(signal, scheduled, now, after);
+      if (row) posts.set(row.url, row);
+      else if (!scheduled && !signal.level && signal.tweet_id && Date.parse(signal.expires_at) > now &&
+               postInfo(signal.tweet_url, signal.tweet_id, undefined, now, day)?.at > after)
+        add('GPT Resets', signal.tweet_url, signal.text, signal.reset_type, 'announced', signal.tweet_id);
+      // A stale mirror of a retired watch must not revive it.
+      const id = signal.tweet_id || key(signal.tweet_url);
+      if (!posts.has(id)) posts.set(id, null);
+    }
     if (latest?.kind === 'reset' && latest.announced === true && latest.source?.type === 'x_post' &&
         ['confirmed', 'provisional'].includes(latest.verification) &&
         (!latest.usable_until || Date.parse(latest.usable_until) > now)) {
-      add(latest.source.url, latest.text, latest.reset_type,
+      add('GPT Resets', latest.source.url, latest.text, latest.reset_type,
         latest.verification === 'confirmed' ? 'completed' : 'announced');
     }
-    const watch = data.active_watch;
-    if (watch?.tweet_id && Date.parse(watch.expires_at) > now && typeof watch.text === 'string' &&
-        /\b(?:will|going to|lands|scheduled)\b/i.test(watch.text)) {
-      add(watch.tweet_url, watch.text, watch.reset_type, 'announced', watch.tweet_id);
+  }
+  if (feed?.stale === false && feed.profile?.handle === 'thsottiaux' && recent(feed.fetched_at) && Array.isArray(feed.tweets)) {
+    for (const t of feed.tweets.slice(0, 50)) {
+      if (t?.kind === 'signal' && t.id && t.at && t.url === 'https://x.com/thsottiaux/status/' + t.id)
+        add('codex-reset.com', t.url, t.text, '', 'announced', t.id, t.at);
     }
   }
-  return [...posts.values()].filter(Boolean).sort((a,b) => b.at - a.at).slice(0, 3);
+  const plan = archive?.scheduled;
+  if (plan?.sourceVerified === true && plan.state === 'scheduled' && plan.tweetId && plan.announcementAtUtc)
+    add('WillCodexResets', plan.announcementUrl, plan.text, '', 'announced', plan.tweetId, plan.announcementAtUtc);
+  if (Array.isArray(archive?.resets)) {
+    for (const r of archive.resets.slice(0, 5)) {
+      if (r?.id && r.announcementAtUtc && ['banked','global'].includes(r.type) &&
+          Array.isArray(r.posts) && r.posts.some(p => p?.id === r.id && p.role === 'confirm' && p.text_original === r.text))
+        add('WillCodexResets', r.announcementUrl, r.text, r.type, 'completed', r.id, r.announcementAtUtc);
+    }
+  }
+  const tr = token?.data;
+  if (recent(token?.meta?.generated_at) && recent(tr?.coverage?.last_successful_at) && Array.isArray(tr.items)) {
+    for (const item of tr.items.slice(0, 50)) {
+      if (item?.provider_slug !== 'openai-codex' || !item.id || !item.published_at) continue;
+      add('Token Resets', item.source_url, item.excerpt, item.reset_kind, item.state, item.id, item.published_at,
+        item.stale !== false || !states.has(item.state) ||
+        (item.state === 'announced' && Date.parse(item.last_reset_at) > Date.parse(item.published_at)));
+    }
+  }
+  return [...posts.values()].filter(Boolean).sort((a,b) => b.at - a.at).slice(0, 5);
 }
 
 async function readFeed(url) {
@@ -109,7 +168,12 @@ function start(root) {
     }
     post.href = row.url;
     post.querySelector('b').textContent = row.label;
-    post.querySelector('span').textContent = row.title;
+    post.querySelector('span').textContent = row.title.replace(' · 北京时间 ', '\n北京时间 ');
+    const source = el('source');
+    source.href = urls[row.source];
+    source.textContent = row.source;
+    el('license').hidden = row.source !== 'GPT Resets';
+    el('credit').textContent = row.source === 'codex-reset.com' ? 'Data: ' : row.source === 'GPT Resets' ? '编译自 · Data from ' : '编译自 ';
     el('time').textContent = row.author + ' · ' + beijing(row.at) + ' 发帖（北京）· 非个人到账通知';
     next.textContent = (index + 1) + '/' + rows.length + ' ›';
     play.textContent = paused ? '播放' : '暂停';
@@ -123,17 +187,27 @@ function start(root) {
     clearTimeout(timer);
     if (document.hidden || busy) return;
     const now = Date.now();
+    if (rows.some(r => r.until <= now)) {
+      rows = rows.filter(r => !r.until || r.until > now);
+      index = 0;
+      render();
+    }
     if (now - last >= interval) {
       busy = true;
       last = now;
-      const feeds = await Promise.all([readFeed(announcements), readFeed(status)]);
+      const [gpt, feed, archive] = await Promise.all([readFeed(status),
+        readFeed('https://codex-reset.com/api/feed'),
+        readFeed('https://willcodexresets.com/api/resets?limit=5')]);
+      // The old mirror is only a last resort; it must not bury or revive a watch.
+      const token = !gpt && !feed && !archive ? await readFeed(announcements) : null;
       busy = false;
       const current = rows[index]?.url;
-      rows = notices(...feeds, Date.now());
+      rows = notices(token, gpt, Date.now(), feed, archive);
       index = paused || root.matches(':hover, :focus-within') ? Math.max(0, rows.findIndex(row => row.url === current)) : 0;
       render();
     }
-    if (!document.hidden) timer = setTimeout(update, Math.max(1000, interval - (Date.now() - last)));
+    const due = Math.min(last + interval, ...rows.map(r => r.until || Infinity));
+    if (!document.hidden) timer = setTimeout(update, Math.max(1000, due - Date.now()));
   }
   play.onclick = () => { paused = !paused; render(); };
   next.onclick = rotate;
