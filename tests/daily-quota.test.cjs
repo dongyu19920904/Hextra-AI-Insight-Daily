@@ -169,9 +169,10 @@ test('latest full reset stays fixed and history uses recorded timestamps, not UT
   const history={meta:{generated_at},data:[previous,g.data.latest_reset,previous]};
   const mixed=bulletin(tr(a,b),g,now,feed(a,b),archive,history);
   assert.equal(mixed.latest.url,a.source_url);
-  assert.deepEqual(mixed.rows.map(r=>r.label),['预测','历史']);
-  assert.match(mixed.rows[1].title,/12\/28 08:05/);
-  assert.equal(mixed.rows[1].record,mixed.latest.record);
+  assert.deepEqual(mixed.rows.map(r=>r.label),['预测']);
+  assert.equal(mixed.rows[0].url,b.source_url);
+  assert.equal(mixed.asOf,Date.parse(generated_at));
+  assert.deepEqual(bulletin(null,null,now,null,null,history).rows,[]);
   assert.equal(bulletin(null,null,now,null,null,history).latest.at,mixed.latest.at);
   history.meta.generated_at='2026-12-27T23:25:00Z';
   assert.equal(bulletin(null,null,now,null,null,history).latest,undefined);
@@ -182,7 +183,15 @@ test('newer record retires its original watch; the same post cannot become two n
     source:{type:'x_post',url:b.source_url}};
   const page=bulletin(tr(a,b),g,now,feed(a,b),archive,{meta:{generated_at},data:[done]});
   assert.equal(page.latest.url,b.source_url);
-  assert.deepEqual(page.rows.map(r=>r.url),[a.source_url]);
+  assert.deepEqual(page.rows,[]);
+});
+test('only a newer partial reset or card can accompany the last full reset, never older history',()=>{
+  const g=watch();
+  const card={...g.data.latest_reset,id:'landed-codex-20261229T021000Z',announced_at:'2026-12-29T02:10:00Z',
+    source:{type:'x_post',url:b.source_url},reset_type:'banked'};
+  const page=bulletin(null,g,now,null,null,{meta:{generated_at},data:[card]});
+  assert.equal(page.latest.url,a.source_url);
+  assert.deepEqual(page.rows.map(r=>r.label),['重置卡']);
 });
 test('a partial, banked, non-event, future or spoofed record cannot become a full reset',()=>{
   for (const patch of [{scope:'plus'},{reset_type:'banked'},{reset_type:'partial'},{id:'unknown'},
@@ -194,6 +203,48 @@ test('a partial, banked, non-event, future or spoofed record cannot become a ful
     assert.equal(result.latest,undefined);
     assert.ok(!result.rows.some(r=>r.title.includes('已重置')));
   }
+});
+test('live status: one minute, no history filler, no background polling, withdrawn watch disappears without reload', async()=>{
+  const js=readFileSync(path.join(__dirname,'../assets/js/daily-quota.js'),'utf8');
+  const nodes=new Map(), calls=[], timers=new Map();
+  const el=k=>{
+    if (!nodes.has(k)) nodes.set(k,{querySelector:el,matches:()=>false,removeAttribute(name){delete this[name]}});
+    return nodes.get(k);
+  };
+  let time=now, change, restore;
+  const data=watch();
+  const document={hidden:false,querySelector:el,addEventListener(name,fn){if(name==='visibilitychange')change=fn}};
+  const context={document,window:{addEventListener(name,fn){if(name==='pageshow')restore=fn}},
+    Date:class extends Date{static now(){return time}},matchMedia:()=>({matches:false}),AbortController,
+    setInterval(){},setTimeout(fn,ms){timers.set(fn,ms);return fn},clearTimeout(fn){timers.delete(fn)},
+    async fetch(url,options){
+      assert.equal(options.credentials,'omit');
+      calls.push(url);
+      return {ok:true,headers:new Headers({'content-type':'application/json'}),json:async()=>url.endsWith('/status') ? data : {}};
+    }};
+  require('node:vm').runInNewContext(js.replace(/^export /gm,''),context);
+  await new Promise(setImmediate);
+  const status='https://gpt-resets.com/api/v1/status';
+  assert.deepEqual(calls.filter(s=>s.includes('gpt-resets.com')),[status]);
+  assert.deepEqual([...timers.values()],[60000]);
+  assert.equal(el('.dq-controls').hidden,true);
+  assert.equal(el('.dq-post').href,b.source_url);
+  time+=60000;
+  data.data.active_watch=null;
+  await [...timers.keys()][0]();
+  assert.equal(el('.dq-post').hidden,true);
+  assert.equal(el('.dq-post').href,undefined);
+  assert.equal(el('.dq-original').href,a.source_url);
+  document.hidden=true;await change();
+  time+=150000;
+  assert.equal(timers.size,0);
+  assert.equal(calls.filter(s=>s===status).length,2);
+  data.data.active_watch=watch().data.active_watch;
+  document.hidden=false;await change();
+  restore({persisted:true});
+  assert.equal(el('.dq-post').href,b.source_url);
+  assert.equal(calls.filter(s=>s===status).length,3);
+  assert.equal(calls.length,4); // launch once, status three times
 });
 test('79% belongs to the rolling tracker deadline, not the shorter watch or accuracy link',()=>{
   const g=watch();

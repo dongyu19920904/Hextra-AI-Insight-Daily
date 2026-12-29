@@ -2,7 +2,8 @@
 const announcements = 'https://tokenresets.com/api/v1/reset-announcements';
 const status = 'https://gpt-resets.com/api/v1/status';
 const minute = 60000;
-const interval = 5 * minute;
+// GPT Resets permits one status request per minute. Slow mirrors are fallback only.
+const interval = minute;
 const fresh = (at, now, maxAge) => at <= now + minute && now - at <= maxAge;
 const states = new Set(['announced', 'in_progress', 'completed']);
 
@@ -104,8 +105,7 @@ function resetRecords(data, history, now) {
     if (seen.has(id) || seen.has(slot) || seen.has(r.id)) continue;
     seen.add(id); seen.add(slot); seen.add(r.id);
     const kind = r.reset_type;
-    const what = kind === 'banked' ? '发放重置卡' : kind === 'partial' ? '部分额度重置' : '用量重置';
-    events.push({...post, at, kind, source:'GPT Resets', label:'历史', title:beijing(at) + '（北京）· Codex ' + what,
+    events.push({...post, at, kind, source:'GPT Resets',
       record:'https://gpt-resets.com/resets/' + utc.slice(0,10)});
   }
   return events.sort((a,b) => b.at - a.at);
@@ -151,10 +151,17 @@ export function bulletin(token, gpt, now, feed, archive, history) {
     ? history.data.slice(0,10) : [], now);
   const latest = records.find(r => r.kind === 'full');
   // Retire the associated post on every mirror, not the next round's follow-up.
-  for (const r of records) posts.set(key(r.url), r === latest ? null : r);
+  // The archive can identify the latest full event, never fill the ticker.
+  for (const r of records) posts.set(key(r.url), null);
+  const newest = records[0];
+  if (newest && newest !== latest && fresh(newest.at, now, day)) {
+    const card = newest.kind === 'banked';
+    posts.set(key(newest.url), {...newest, label:card ? '重置卡' : '部分重置',
+      title:card ? 'Codex 发放重置卡，使用前请查个人用量' : 'Codex 部分额度重置，适用范围见原帖'});
+  }
   function add(source, url, text, kind, state, id, published, retired) {
     const post = postInfo(url, id, published, now, day);
-    if (!post || posts.has(key(url))) return;
+    if (!post || posts.has(key(url)) || post.at <= newest?.at) return;
     const copy = !retired && describe(text, kind, state, post.at, now);
     if (!copy || (copy[0] === '预告' && post.at <= latest?.at)) return;
     posts.set(key(url), {...post, source, label:copy[0], title:copy[1], until:copy[0] === '预告' ? deadline(text, post.at) : undefined});
@@ -199,7 +206,8 @@ export function bulletin(token, gpt, now, feed, archive, history) {
     }
   }
   const rows = [...posts.values()].filter(Boolean).sort((a,b) => Number(!!b.until) - Number(!!a.until) || b.at - a.at);
-  return {latest, rows:rows.slice(0, 5), forecast:forecastText(data, now), stats:statsText(data?.stats)};
+  return {latest, rows:rows.slice(0, 5), forecast:forecastText(data, now), stats:statsText(data?.stats),
+    asOf:data ? Date.parse(gpt.meta.generated_at) : undefined};
 }
 
 async function readFeed(url) {
@@ -217,9 +225,11 @@ function start(root) {
   const el = cls => root.querySelector('.dq-' + cls);
   const post = el('post'), note = el('note'), play = el('play'), next = el('next');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
-  let latest, forecast, stats, rows = [], index = 0, paused = reduce.matches, last = 0, busy = false, timer;
+  let latest, forecast, stats, asOf, rows = [], index = 0, paused = reduce.matches, last = 0, busy = false, timer;
+  let historyAt = 0, mirrorsAt = 0, feed, archive, token, history;
   function render(animate = false) {
     const row = rows[index];
+    el('updated').textContent = asOf ? '数据 ' + beijing(asOf).slice(-5) + '（北京）' : '';
     el('latest').hidden = !latest;
     el('estimate').hidden = !forecast;
     if (forecast) el('odds').textContent = forecast.text;
@@ -228,8 +238,8 @@ function start(root) {
     if (latest) {
       el('result').href = latest.record;
       const hours = Math.floor((Date.now() - latest.at) / hour);
-      const ago = hours < 1 ? '不足 1 小时前' : hours + ' 小时前';
-      el('result').textContent = 'Codex 已重置 · ' + beijing(latest.at) + '（北京时间）';
+      const ago = hours < 1 ? '不足 1 小时前' : hours < 24 ? hours + ' 小时前' : Math.floor(hours / 24) + ' 天前';
+      el('result').textContent = (hours < 24 ? 'Codex 已重置' : '上次全员重置') + ' · ' + beijing(latest.at) + '（北京时间）';
       el('ago').textContent = ago;
       el('original').href = latest.url;
       el('original').textContent = latest.author + ' 原帖 ↗';
@@ -290,17 +300,28 @@ function start(root) {
     if (now - last >= interval) {
       busy = true;
       last = now;
-      const [gpt, feed, archive, history] = await Promise.all([readFeed(status),
-        readFeed('https://codex-reset.com/api/feed'),
-        readFeed('https://willcodexresets.com/api/resets?limit=5'),
-        readFeed('https://gpt-resets.com/api/v1/resets?limit=10')]);
-      // The old mirror is only a last resort; it must not bury or revive a watch.
-      const token = !gpt && !feed && !archive && !history ? await readFeed(announcements) : null;
-      busy = false;
-      const current = rows[index]?.url;
-      ({latest, rows, forecast, stats} = bulletin(token, gpt, Date.now(), feed, archive, history));
-      index = paused || root.matches(':hover, :focus-within') ? Math.max(0, rows.findIndex(row => row.url === current)) : 0;
-      render();
+      try {
+        const gpt = await readFeed(status);
+        const primary = bulletin(null, gpt, Date.now());
+        // When the primary is fresh it owns both the watch and its withdrawal.
+        // Do not revive a withdrawn watch from an older mirror.
+        if (!primary.latest && now - historyAt >= 5 * minute) {
+          historyAt = now;
+          history = await readFeed('https://gpt-resets.com/api/v1/resets?limit=10');
+        }
+        if (!primary.asOf && now - mirrorsAt >= 5 * minute) {
+          mirrorsAt = now;
+          [feed, archive] = await Promise.all([
+            readFeed('https://codex-reset.com/api/feed'),
+            readFeed('https://willcodexresets.com/api/resets?limit=5')]);
+          token = !feed && !archive ? await readFeed(announcements) : null;
+        }
+        const current = rows[index]?.url;
+        ({latest, rows, forecast, stats, asOf} = primary.asOf && primary.latest ? primary :
+          bulletin(primary.asOf ? null : token, gpt, Date.now(), !primary.asOf && feed, !primary.asOf && archive, history));
+        index = paused || root.matches(':hover, :focus-within') ? Math.max(0, rows.findIndex(row => row.url === current)) : 0;
+        render();
+      } finally { busy = false; }
     }
     const due = Math.min(last + interval, forecast?.until || Infinity, ...rows.map(r => r.until || Infinity));
     if (!document.hidden) timer = setTimeout(update, Math.max(1000, due - Date.now()));
@@ -311,6 +332,7 @@ function start(root) {
     if (!paused && !document.hidden && rows.length > 1 && !post.matches(':hover, :focus')) rotate();
   }, 9000);
   document.addEventListener('visibilitychange', update);
+  window.addEventListener('pageshow', e => { if (e.persisted) update(); });
   update();
 }
 

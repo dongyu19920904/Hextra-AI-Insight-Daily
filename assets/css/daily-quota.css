@@ -14,7 +14,9 @@
   justify-content: space-between;
   gap: .2rem .65rem;
 }
-.daily-quota .dq-head { color: var(--daily-cyber-cyan); font-size: .91rem; }
+.daily-quota .dq-head { color: var(--daily-cyber-cyan); font-size: .91rem; flex-wrap: wrap; }
+.daily-quota .dq-updated { color: var(--daily-cyber-text-soft); font-variant-numeric: tabular-nums; margin-left: auto; }
+.daily-quota .dq-updated:empty { display: none; }
 .daily-quota .dq-head strong { display: inline-flex; align-items: center; gap: .45rem; }
 .daily-quota .dq-latest {
   flex-wrap: wrap;
@@ -61,7 +63,8 @@
   .daily-quota :is(.dq-latest, .dq-summary) { font-size: .77rem; }
   .daily-quota .dq-estimate { font-size: .84rem; }
   .daily-quota .dq-line { flex-wrap: wrap; margin-block: .4rem; }
-  .daily-quota .dq-post { width: 100%; min-height: 3.2em; }
+  .daily-quota .dq-updated { order: 1; width: 100%; }
+  .daily-quota .dq-post { width: 100%; }
   .daily-quota .dq-post span { white-space: pre-line; word-break: keep-all; }
   .daily-quota .dq-foot { min-height: 3.4em; }
   .daily-quota .dq-controls { gap: .5rem; }
