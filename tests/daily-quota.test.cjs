@@ -3,10 +3,11 @@ const assert = require('node:assert/strict');
 const { readFileSync } = require('node:fs');
 const path = require('node:path');
 
-let notices;
+let bulletin, majorLaunch;
+const notices = (...args) => bulletin(...args).rows;
 before(async () => {
   const js = readFileSync(path.join(__dirname, '../assets/js/daily-quota.js'));
-  ({ notices } = await import('data:text/javascript;base64,' + js.toString('base64')));
+  ({ bulletin, majorLaunch } = await import('data:text/javascript;base64,' + js.toString('base64')));
 });
 
 // Two separate posts, four records. The second feed records observation, not posting time.
@@ -22,25 +23,34 @@ const b = {...a, id: '2137714741552595054', source_url: 'https://x.com/thsottiau
 const tr = (...items) => ({meta: {generated_at}, data: {coverage: {last_successful_at: generated_at}, items}});
 const gpt = () => ({meta: {generated_at}, data: {
   checked_at: generated_at,
-  latest_reset: {kind:'reset',reset_type:'full',verification:'provisional',announced:true,
+  latest_reset: {id:'landed-codex-20261228T232500Z',scope:'all',kind:'reset',reset_type:'full',verification:'provisional',announced:true,
     announced_at:'2026-12-28T23:25:00Z', source:{type:'x_post',url:a.source_url}, text:a.excerpt},
   active_watch: {tweet_id:b.id,tweet_url:b.source_url,text:b.excerpt,expires_at:'2026-12-30T20:00:00Z'}
 }});
 
-test('deduplicate per post, not per day; Beijing 08:58 and 07:03 remain separate previews', () => {
+test('a past plan is neither a fresh preview nor evidence of a reset; keep the next round separate', () => {
   for (const [one,two] of [[tr(a,b),gpt()], [undefined,gpt()], [tr(b,a),undefined]]) {
-    const rows = notices(one,two,now);
-    assert.deepEqual(rows.map(r => r.url), [b.source_url,a.source_url]);
-    assert.deepEqual(rows.map(r => new Date(r.at).toISOString().slice(11,16)), ['00:58','23:03']);
-    assert.deepEqual(rows.map(r => r.label), ['预告','原计划']);
+    const {latest,rows} = bulletin(one,two,now);
+    assert.deepEqual(rows.map(r => r.url), [b.source_url]);
+    assert.equal(new Date(rows[0].at).toISOString().slice(11,16),'00:58');
+    assert.equal(rows[0].label,'预告');
     assert.match(rows[0].title,/未给具体时刻/);
-    assert.match(rows[1].title,/12\/29 08:00 前/);
-    assert.ok(rows.every(r => !/明天|已到账|ChatGPT/.test(r.title)));
+    if (two) {
+      assert.equal(latest.at,Date.parse('2026-12-28T23:25:00Z'));
+      assert.equal(latest.record,'https://gpt-resets.com/resets/2026-12-28');
+      assert.equal(latest.url,a.source_url);
+    } else assert.equal(latest,undefined);
+    assert.ok(rows.every(r => !/08:00|明天|已到账|ChatGPT/.test(r.title)));
   }
 });
 test('only explicit same-day deadlines convert; never broaden the product scope', () => {
   const first = excerpt => notices(tr({...a,excerpt}),null,now)[0];
-  assert.match(first('Reset by 5:30pm PDT').title,/08:30/);
+  const before = tr(a);
+  before.meta.generated_at=before.data.coverage.last_successful_at='2026-12-28T23:30:00Z';
+  assert.match(notices(before,null,Date.parse(before.meta.generated_at))[0].title,/12\/29 08:00 前/);
+  before.data.items=[{...a,excerpt:'Reset by 5:30pm PDT'}];
+  assert.match(notices(before,null,Date.parse(before.meta.generated_at))[0].title,/08:30/);
+  assert.equal(first('Reset by 5:30pm PDT'),undefined);
   for (const s of ['Reset by 4pm','Reset by 4pm PST tomorrow','Reset by 3pm PST','Reset by 4pm PT'])
     assert.doesNotMatch(first(s).title,/\d\d:\d\d/);
   assert.match(first('ChatGPT will reset').title,/^ChatGPT /);
@@ -101,16 +111,16 @@ const archive = {scheduled:{tweetId:b.id,announcementAtUtc:b.published_at,announ
 
 test('GPT Resets observation window wins across all mirrors without changing the author or the event time', () => {
   const rows = notices(tr(b,a),watch(),now,feed(a,b),archive);
-  assert.equal(rows.length,2);
+  assert.equal(rows.length,1);
   assert.equal(rows[0].source,'GPT Resets');
   assert.equal(rows[0].url,b.source_url);
   assert.equal(rows[0].label,'预测');
-  assert.equal(rows[0].title,'Codex 2 天内可能重置 · 北京时间 12/31 04:00 前');
-  assert.equal(rows[1].label,'原计划');
+  assert.equal(rows[0].title,'Codex 可能再次重置 · 北京时间 12/31 04:00 前');
+  assert.ok(!rows.some(r=>r.url===a.source_url));
   const g=watch();
   const next = Date.parse('2026-12-30T02:00:00Z');
   g.meta.generated_at=g.data.checked_at=new Date(next).toISOString();
-  assert.match(notices(null,g,next)[0].title,/1 天内可能重置/);
+  assert.match(notices(null,g,next)[0].title,/可能再次重置/);
   const cutoff=Date.parse(g.data.active_watch.expires_at);
   g.meta.generated_at=g.data.checked_at=new Date(cutoff).toISOString();
   assert.deepEqual(notices(null,g,cutoff),[]);
@@ -125,14 +135,14 @@ test('explicit schedule, community observation and card hints are distinct from 
   const hint=notices(null,community,now)[0];
   assert.equal(hint.author,'@example');
   assert.equal(hint.label,'预测');
-  assert.match(hint.title,/可能发放重置卡/);
+  assert.equal(hint.title,'Codex 可能再次发放重置卡 · 北京时间 12/31 04:00 前');
   for(const change of [{author:'other'},{tweet_url:b.source_url+'?bad'},{observed_at:'wrong'},
       {expires_at:generated_at},{expires_at:'2027-12-31T20:00:00Z'},{level:'unknown'},{text:'reset canceled'}]){
-    assert.deepEqual(notices(tr(b),watch(change),now,feed(b),archive).map(x=>x.url),[a.source_url]);
+    assert.deepEqual(notices(tr(b),watch(change),now,feed(b),archive).map(x=>x.url),[]);
   }
   const superseded=watch();
   superseded.data.latest_reset.announced_at=generated_at;
-  assert.deepEqual(notices(tr(b),superseded,now,feed(b),archive).map(x=>x.url),[a.source_url]);
+  assert.deepEqual(notices(tr(b),superseded,now,feed(b),archive).map(x=>x.url),[]);
 });
 test('independent public feeds: current signals only, archive dates never used as predictions',()=>{
   const fromFeed=notices(null,null,now,feed(b,a));
@@ -150,4 +160,63 @@ test('newest five unique posts only; no stale fillers even if only one qualifies
   });
   assert.deepEqual(notices(null,null,now,feed(items[1],...items.slice().reverse())).map(x=>x.url),items.slice(0,5).map(x=>x.source_url));
   assert.equal(notices(null,null,now,feed(items[0])).length,1);
+});
+
+test('latest full reset stays fixed and history uses recorded timestamps, not UTC post dates or deadlines',()=>{
+  const g=watch();
+  const previous={...g.data.latest_reset,id:'landed-codex-20261228T000500Z',announced_at:'2026-12-28T00:05:00Z',
+    source:{type:'x_post',url:'https://x.com/thsottiaux/status/2136995950824673692'}};
+  const history={meta:{generated_at},data:[previous,g.data.latest_reset,previous]};
+  const mixed=bulletin(tr(a,b),g,now,feed(a,b),archive,history);
+  assert.equal(mixed.latest.url,a.source_url);
+  assert.deepEqual(mixed.rows.map(r=>r.label),['预测','历史']);
+  assert.match(mixed.rows[1].title,/12\/28 08:05/);
+  assert.equal(mixed.rows[1].record,mixed.latest.record);
+  assert.equal(bulletin(null,null,now,null,null,history).latest.at,mixed.latest.at);
+  history.meta.generated_at='2026-12-27T23:25:00Z';
+  assert.equal(bulletin(null,null,now,null,null,history).latest,undefined);
+});
+test('newer record retires its original watch; the same post cannot become two notices',()=>{
+  const g=watch();
+  const done={...g.data.latest_reset,id:'landed-codex-20261229T021000Z',announced_at:'2026-12-29T02:10:00Z',
+    source:{type:'x_post',url:b.source_url}};
+  const page=bulletin(tr(a,b),g,now,feed(a,b),archive,{meta:{generated_at},data:[done]});
+  assert.equal(page.latest.url,b.source_url);
+  assert.deepEqual(page.rows.map(r=>r.url),[a.source_url]);
+});
+test('a partial, banked, non-event, future or spoofed record cannot become a full reset',()=>{
+  for (const patch of [{scope:'plus'},{reset_type:'banked'},{reset_type:'partial'},{id:'unknown'},
+    {verification:'retracted'},{announced:false},{kind:'policy'},{announced_at:'invalid'},
+    {id:'landed-codex-20261230T010000Z',announced_at:'2026-12-30T01:00:00Z'},
+    {source:{type:'x_post',url:'https://evil.example/'}}]) {
+    const g=gpt();Object.assign(g.data.latest_reset,patch);
+    const result=bulletin(null,g,now);
+    assert.equal(result.latest,undefined);
+    assert.ok(!result.rows.some(r=>r.title.includes('已重置')));
+  }
+});
+test('79% belongs to the rolling tracker deadline, not the shorter watch or accuracy link',()=>{
+  const g=watch();
+  g.data.forecast={by:'2027-01-05T11:31:56.690Z',claim:0.789658207620634};
+  g.data.stats={total:88,avg_interval_days:5.4,longest_wait_days:67.7};
+  const x=bulletin(null,g,now);
+  assert.equal(x.forecast.text,'1月5日周二 20:00（北京）前重置概率约 79%');
+  assert.match(x.rows[0].title,/12\/31 04:00 前/);
+  assert.doesNotMatch(x.rows[0].title,/%/);
+  assert.equal(x.stats,'累计重置 88 次 · 平均间隔 5.4 天 · 最长等待 67.7 天');
+  for(const claim of [null,-1,2,'79%']) {
+    g.data.forecast.claim=claim;
+    assert.equal(bulletin(null,g,now).forecast,undefined);
+  }
+  g.data.forecast={by:generated_at,claim:.7};
+  g.data.stats.avg_interval_days=-1;
+  const y=bulletin(null,g,now);
+  assert.ok(!y.forecast && !y.stats && y.latest);
+});
+test('major launches link to the original tracker only, unknown inputs stay hidden',()=>{
+  const item={id:'openai/skydive',lab:'openai',name:'Skydive',released_at:'2026-12-14T00:00:00Z',url:'https://gpt.si-launches.com/launches/skydive'};
+  assert.equal(majorLaunch(item,now).text,'Skydive · 15 天前');
+  for (const patch of [{lab:'other'},{minor:true},{retracted:true},{name:'<img>'},{id:'other'},
+    {url:'https://gpt.si-launches.com.fake/launches/skydive'},{released_at:'2027-03-01'}])
+    assert.equal(majorLaunch({...item,...patch},now),undefined);
 });

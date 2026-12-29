@@ -34,7 +34,8 @@ function describe(text, kind, state, at, now) {
   if (state === 'in_progress' && /rolling out|in progress|propagating/i.test(text))
     return ['进行中', product + ' 正在分批重置，可查看个人用量'];
   const until = deadline(text, at);
-  if (until) return [until > now ? '预告' : '原计划', product + ' ' + beijing(until) + ' 前重置（北京）'];
+  if (until && until <= now) return;
+  if (until) return ['预告', product + ' ' + beijing(until) + ' 前重置（北京）'];
   if (/\b(?:will|by \d|lands|going to|scheduled)\b/i.test(text) && !done)
     return ['预告', product + ' 公布重置安排，到账请查用量'];
   return ['动态', product + ' 重置消息，点开核对范围'];
@@ -73,43 +74,103 @@ function prediction(signal, scheduled, now, after) {
       (!signal.tweet_id || !['strong','elevated'].includes(signal.level) ||
         !fresh(Date.parse(signal.observed_at), now, 3 * day))) return;
   const card = signal.reset_type === 'banked';
-  const days = Math.ceil((until - now) / day);
   const title = scheduled
     ? 'Codex ' + (card ? '重置卡' : '重置') + '预计在北京时间 ' + beijing(until)
-    : 'Codex ' + days + ' 天内可能' + (card ? '发放重置卡' : '重置') + ' · 北京时间 ' + beijing(until) + ' 前';
+    : 'Codex 可能再次' + (card ? '发放重置卡' : '重置') + ' · 北京时间 ' + beijing(until) + ' 前';
   return {...post, label: scheduled ? '预告' : '预测', title, until, source: 'GPT Resets'};
 }
 
-export function notices(token, gpt, now, feed, archive) {
+// A reset record is not the post announcing it. The permalink is keyed by UTC
+// day, while the time readers see is the tracker's event time in Beijing.
+function resetRecords(data, history, now) {
+  const seen = new Set();
+  const events = [];
+  for (const r of [data?.latest_reset, ...history]) {
+    if (r?.kind !== 'reset' || r.announced !== true || r.source?.type !== 'x_post' ||
+        !['confirmed','provisional','curated'].includes(r.verification) ||
+        !['full','partial','banked'].includes(r.reset_type) ||
+        (r.reset_type === 'full' && r.scope !== 'all') ||
+        typeof r.announced_at !== 'string' || !/Z$/.test(r.announced_at)) continue;
+    const at = Date.parse(r.announced_at);
+    if (!(at <= now && at > now - 7 * day)) continue;
+    const post = postInfo(r.source.url, undefined, undefined, now, 10 * day);
+    if (!post || (r.source.author && !post.url.startsWith('https://x.com/' + r.source.author + '/'))) continue;
+    const id = post.url.split('/').pop();
+    const utc = new Date(at).toISOString();
+    const stamp = utc.slice(0,19).replace(/[-:]/g, '') + 'Z';
+    // Older archive entries use the original post ID, newer events a landed ID.
+    if (r.id !== 'landed-codex-' + stamp && r.id !== id) continue;
+    const slot = r.reset_type + ':' + at;
+    if (seen.has(id) || seen.has(slot) || seen.has(r.id)) continue;
+    seen.add(id); seen.add(slot); seen.add(r.id);
+    const kind = r.reset_type;
+    const what = kind === 'banked' ? '发放重置卡' : kind === 'partial' ? '部分额度重置' : '用量重置';
+    events.push({...post, at, kind, source:'GPT Resets', label:'历史', title:beijing(at) + '（北京）· Codex ' + what,
+      record:'https://gpt-resets.com/resets/' + utc.slice(0,10)});
+  }
+  return events.sort((a,b) => b.at - a.at);
+}
+
+const hour = 60 * minute;
+function forecastText(data, now) {
+  const f = data?.forecast;
+  if (typeof f?.by !== 'string' || !Number.isFinite(f.claim) || f.claim < 0 || f.claim > 1) return;
+  const at = Date.parse(f.by);
+  if (!(at > now && at <= now + 31 * day)) return;
+  // GPT Resets rounds a rolling statistical horizon UP to the next hour.
+  // Never round the independent watch or the event time this way.
+  const end = new Date(Math.ceil(at / hour) * hour + 8 * hour);
+  const date = (end.getUTCMonth()+1) + '月' + end.getUTCDate() + '日周' + '日一二三四五六'[end.getUTCDay()];
+  return {until:at, text:date + ' ' + end.toISOString().slice(11,16) + '（北京）前重置概率约 ' + Math.round(f.claim * 100) + '%'};
+}
+
+function statsText(s) {
+  if (!Number.isSafeInteger(s?.total) || s.total < 1 || !Number.isFinite(s.avg_interval_days) ||
+      !Number.isFinite(s.longest_wait_days) || s.avg_interval_days < 0 || s.longest_wait_days < s.avg_interval_days) return;
+  return '累计重置 ' + s.total + ' 次 · 平均间隔 ' + (+s.avg_interval_days.toFixed(1)) + ' 天 · 最长等待 ' + (+s.longest_wait_days.toFixed(1)) + ' 天';
+}
+
+export function majorLaunch(item, now) {
+  if (item?.lab !== 'openai' || item.retracted || item.minor || typeof item.url !== 'string' ||
+      !/^https:\/\/gpt\.si-launches\.com\/launches\/[a-z0-9_-]+$/.test(item.url) ||
+      item.id !== 'openai/' + item.url.split('/').pop() ||
+      typeof item.name !== 'string' || !/^[\w .+()/:-]{1,60}$/.test(item.name) ||
+      typeof item.released_at !== 'string') return;
+  const at = Date.parse(item.released_at);
+  if (!(at <= now && now - at <= 365 * day)) return;
+  const days = Math.floor((now + 8 * hour) / day) - Math.floor((at + 8 * hour) / day);
+  return {url:item.url, text:item.name + ' · ' + (days ? days + ' 天前' : '今天')};
+}
+
+export function bulletin(token, gpt, now, feed, archive, history) {
   const posts = new Map();
   const key = url => url.split('/').pop();
   const recent = value => fresh(Date.parse(value), now, 30 * minute);
+  const data = recent(gpt?.meta?.generated_at) && recent(gpt?.data?.checked_at) ? gpt.data : null;
+  const records = resetRecords(data, recent(history?.meta?.generated_at) && Array.isArray(history?.data)
+    ? history.data.slice(0,10) : [], now);
+  const latest = records.find(r => r.kind === 'full');
+  // Retire the associated post on every mirror, not the next round's follow-up.
+  for (const r of records) posts.set(key(r.url), r === latest ? null : r);
   function add(source, url, text, kind, state, id, published, retired) {
     const post = postInfo(url, id, published, now, day);
     if (!post || posts.has(key(url))) return;
     const copy = !retired && describe(text, kind, state, post.at, now);
-    if (copy) posts.set(key(url), {...post, source, label: copy[0], title: copy[1]});
+    if (!copy || (copy[0] === '预告' && post.at <= latest?.at)) return;
+    posts.set(key(url), {...post, source, label:copy[0], title:copy[1], until:copy[0] === '预告' ? deadline(text, post.at) : undefined});
   }
-  const data = gpt?.data;
-  if (recent(gpt?.meta?.generated_at) && recent(data?.checked_at)) {
-    const latest = data.latest_reset;
-    const after = Date.parse(latest?.announced_at) || 0;
+  if (data) {
+    const after = Math.max(latest?.at || 0, Date.parse(data.latest_reset?.announced_at) || 0);
     for (const [signal, scheduled] of [[data.scheduled_reset, true], [data.active_watch, false]]) {
       if (!signal || typeof signal.tweet_url !== 'string' || posts.has(key(signal.tweet_url))) continue;
       const row = prediction(signal, scheduled, now, after);
-      if (row) posts.set(row.url, row);
+      if (row) posts.set(key(row.url), row);
       else if (!scheduled && !signal.level && signal.tweet_id && Date.parse(signal.expires_at) > now &&
                postInfo(signal.tweet_url, signal.tweet_id, undefined, now, day)?.at > after)
         add('GPT Resets', signal.tweet_url, signal.text, signal.reset_type, 'announced', signal.tweet_id);
       // A stale mirror of a retired watch must not revive it.
       const id = signal.tweet_id || key(signal.tweet_url);
       if (!posts.has(id)) posts.set(id, null);
-    }
-    if (latest?.kind === 'reset' && latest.announced === true && latest.source?.type === 'x_post' &&
-        ['confirmed', 'provisional'].includes(latest.verification) &&
-        (!latest.usable_until || Date.parse(latest.usable_until) > now)) {
-      add('GPT Resets', latest.source.url, latest.text, latest.reset_type,
-        latest.verification === 'confirmed' ? 'completed' : 'announced');
     }
   }
   if (feed?.stale === false && feed.profile?.handle === 'thsottiaux' && recent(feed.fetched_at) && Array.isArray(feed.tweets)) {
@@ -137,7 +198,8 @@ export function notices(token, gpt, now, feed, archive) {
         (item.state === 'announced' && Date.parse(item.last_reset_at) > Date.parse(item.published_at)));
     }
   }
-  return [...posts.values()].filter(Boolean).sort((a,b) => b.at - a.at).slice(0, 5);
+  const rows = [...posts.values()].filter(Boolean).sort((a,b) => Number(!!b.until) - Number(!!a.until) || b.at - a.at);
+  return {latest, rows:rows.slice(0, 5), forecast:forecastText(data, now), stats:statsText(data?.stats)};
 }
 
 async function readFeed(url) {
@@ -155,26 +217,44 @@ function start(root) {
   const el = cls => root.querySelector('.dq-' + cls);
   const post = el('post'), note = el('note'), play = el('play'), next = el('next');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
-  let rows = [], index = 0, paused = reduce.matches, last = 0, busy = false, timer;
+  let latest, forecast, stats, rows = [], index = 0, paused = reduce.matches, last = 0, busy = false, timer;
   function render(animate = false) {
     const row = rows[index];
-    post.hidden = el('sources').hidden = !row;
-    note.hidden = !!row;
+    el('latest').hidden = !latest;
+    el('estimate').hidden = !forecast;
+    if (forecast) el('odds').textContent = forecast.text;
+    el('stats').hidden = !stats;
+    el('stats').textContent = stats || '';
+    if (latest) {
+      el('result').href = latest.record;
+      const hours = Math.floor((Date.now() - latest.at) / hour);
+      const ago = hours < 1 ? '不足 1 小时前' : hours + ' 小时前';
+      el('result').textContent = 'Codex 已重置 · ' + beijing(latest.at) + '（北京时间）';
+      el('ago').textContent = ago;
+      el('original').href = latest.url;
+      el('original').textContent = latest.author + ' 原帖 ↗';
+    }
+    post.hidden = !row;
+    note.hidden = !!row || !!latest;
+    el('line').hidden = !!latest && !row;
     el('controls').hidden = rows.length < 2;
+    el('sources').hidden = !row && !latest && !forecast && !stats;
+    el('license').hidden = !(latest || forecast || stats || row?.source === 'GPT Resets');
+    el('mirror').hidden = !row || row.source === 'GPT Resets';
     if (!row) {
       post.removeAttribute('href');
-      el('time').textContent = '暂未取得近期公告 · 以账号显示为准';
+      el('time').textContent = latest ? '个人到账以用量页为准' : '暂未取得近期公告 · 以账号显示为准';
       return;
     }
     post.href = row.url;
     post.querySelector('b').textContent = row.label;
     post.querySelector('span').textContent = row.title.replace(' · 北京时间 ', '\n北京时间 ');
-    const source = el('source');
-    source.href = urls[row.source];
-    source.textContent = row.source;
-    el('license').hidden = row.source !== 'GPT Resets';
-    el('credit').textContent = row.source === 'codex-reset.com' ? 'Data: ' : row.source === 'GPT Resets' ? '编译自 · Data from ' : '编译自 ';
-    el('time').textContent = row.author + ' · ' + beijing(row.at) + ' 发帖（北京）· 非个人到账通知';
+    if (row.source !== 'GPT Resets') {
+      el('source').href = urls[row.source];
+      el('source').textContent = row.source;
+      el('credit').textContent = row.source === 'codex-reset.com' ? 'Data: ' : '编译自 ';
+    }
+    el('time').textContent = row.author + (row.record ? ' 原帖' : ' · ' + beijing(row.at) + ' 发帖（北京）') + ' · 个人到账看用量';
     next.textContent = (index + 1) + '/' + rows.length + ' ›';
     play.textContent = paused ? '播放' : '暂停';
     if (animate && !reduce.matches) post.animate?.([{opacity: .3, transform: 'translateY(4px)'}, {opacity: 1, transform: 'none'}], 220);
@@ -183,11 +263,26 @@ function start(root) {
     index = (index + 1) % rows.length;
     render(true);
   }
+  // This slower, unrelated product feed must never delay or replace a reset.
+  let launchCheck = 0;
+  async function updateLaunch() {
+    const launch = majorLaunch(await readFeed('https://gpt.si-launches.com/api/v1/newest'), Date.now());
+    el('launch').hidden = !launch;
+    if (launch) {
+      el('product').href = launch.url;
+      el('product').textContent = launch.text + ' ↗';
+    }
+  }
   async function update() {
     clearTimeout(timer);
     if (document.hidden || busy) return;
     const now = Date.now();
-    if (rows.some(r => r.until <= now)) {
+    if (now - launchCheck >= 30 * minute) {
+      launchCheck = now;
+      updateLaunch();
+    }
+    if (forecast?.until <= now || rows.some(r => r.until <= now)) {
+      if (forecast?.until <= now) forecast = undefined;
       rows = rows.filter(r => !r.until || r.until > now);
       index = 0;
       render();
@@ -195,18 +290,19 @@ function start(root) {
     if (now - last >= interval) {
       busy = true;
       last = now;
-      const [gpt, feed, archive] = await Promise.all([readFeed(status),
+      const [gpt, feed, archive, history] = await Promise.all([readFeed(status),
         readFeed('https://codex-reset.com/api/feed'),
-        readFeed('https://willcodexresets.com/api/resets?limit=5')]);
+        readFeed('https://willcodexresets.com/api/resets?limit=5'),
+        readFeed('https://gpt-resets.com/api/v1/resets?limit=10')]);
       // The old mirror is only a last resort; it must not bury or revive a watch.
-      const token = !gpt && !feed && !archive ? await readFeed(announcements) : null;
+      const token = !gpt && !feed && !archive && !history ? await readFeed(announcements) : null;
       busy = false;
       const current = rows[index]?.url;
-      rows = notices(token, gpt, Date.now(), feed, archive);
+      ({latest, rows, forecast, stats} = bulletin(token, gpt, Date.now(), feed, archive, history));
       index = paused || root.matches(':hover, :focus-within') ? Math.max(0, rows.findIndex(row => row.url === current)) : 0;
       render();
     }
-    const due = Math.min(last + interval, ...rows.map(r => r.until || Infinity));
+    const due = Math.min(last + interval, forecast?.until || Infinity, ...rows.map(r => r.until || Infinity));
     if (!document.hidden) timer = setTimeout(update, Math.max(1000, due - Date.now()));
   }
   play.onclick = () => { paused = !paused; render(); };
