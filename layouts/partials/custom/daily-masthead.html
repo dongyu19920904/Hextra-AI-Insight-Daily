@@ -62,3 +62,6 @@
     </div>
   </div>
 </header>
+{{- if and $isZh (or .IsHome (eq (strings.TrimSuffix "/" .RelPermalink) (strings.TrimSuffix "/" (.Site.Home.Params.next | default "")))) }}
+  {{ partial "custom/daily-quota.html" . }}
+{{- end }}
