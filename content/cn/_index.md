@@ -1,9 +1,9 @@
 ---
 linkTitle: AI Daily
-title: 爱窝啦 AI 日报 2026/12/28
+title: 爱窝啦 AI 日报 2026/12/29
 breadcrumbs: false
-next: /2026-12/2026-12-28
-description: "插画眨眼慢了半拍？暂停，直接把修改意见钉在那一帧。 Claude Desktop 那次测试读了聊天吗？回应说没读，测试已关停。 AI 写笑话输给了人，换成 AI 当评委，风向就变了。"
+next: /2026-12/2026-12-29
+description: "剑桥教授用 154 字节写出 95% 准确率手写识别器，机器之心已报道且代码公开可复现。 Rabbit R1 把基础问答计入用量，闹钟仍免费，你昨天用它做的事决定了这次变化对你有多大。 先查自己最常用的那个动作是否在计量范围内，再决定要不要继续当主力设备。"
 cascade:
   type: docs
 ---
@@ -11,149 +11,145 @@ cascade:
 ## **今日摘要**
 
 ```
-插画眨眼慢了半拍？暂停，直接把修改意见钉在那一帧。
-Claude Desktop 那次测试读了聊天吗？回应说没读，测试已关停。
-AI 写笑话输给了人，换成 AI 当评委，风向就变了。
+剑桥教授用 154 字节写出 95% 准确率手写识别器，机器之心已报道且代码公开可复现。
+Rabbit R1 把基础问答计入用量，闹钟仍免费，你昨天用它做的事决定了这次变化对你有多大。
+先查自己最常用的那个动作是否在计量范围内，再决定要不要继续当主力设备。
 ```
 
 ## **🔥 今日焦点 TOP 10**
 
-### 1. 一张插画动起来了，眨眼慢半拍怎么改？
+### 1. Kimi K3.2 Flash 有 5 档推理，为什么不直接拉满？
 
-**不用再跟 AI 说「对，就是刚才那一下」。** AIbase 介绍了 Kanadeus 的做法：[暂停播放，把批注钉在那一帧](https://www.aibase.com/zh/news/43139) 🎨。比如眼皮还没合上，下一秒已经笑了。把这帧标给助手，改完并排看两版。没准备素材？**离线教学**有预设镜头，不用注册。要交付给别人，先问清格式：测试版导出 **Iki**，还不支持导出到 Cubism 或 VTube Studio。
-
-![Kanadeus 立绘动画工作台界面](https://upload.chinaz.com/2026/1228/6393407119629750584759687.png "Kanadeus 立绘动画工作台界面")
+**先别默认选 max。** 据 IT之家 报道，新上线的 API [可以调推理强度](https://www.ithome.com/1/048/778.htm)。官方建议日常用 **medium 或 high**。开到 max，反而可能**过度思考** 🧠。拿一道知道答案的题，分别跑 medium 和 max。哪档答对了？各花了几秒？
 
 ---
 
-### 2. Claude Desktop 那次测试，读了聊天记录吗？
+### 2. Rabbit R1 哪些操作开始计量，哪些还免费？
 
-**按回应者的说法，没有。** @addyosmani 在[回应里解释了测试范围](https://x.com/addyosmani/status/2137276318526148657) 🔒：只涉及**部分桌面端账号**，查的是批量运营账号和转售访问权限的行为。他说这次测试没读取聊天内容，也已经**关停**。这条答复只针对这一次测试。
-
----
-
-### 3. AI 写的笑话人不爱看，换一批评委就赢了？
-
-**同一批配文，换了评委就换了口味。** 据 The Decoder [报道的漫画配文实验](https://the-decoder.com/ai-models-think-gpt-6-2-astra-is-hilarious-humans-dont/)，Mercor 让 GPT-6.2 Astra 对阵《纽约客》的人类入围选手。人类评委打分，Astra **输了 74% 的对决** 🗳️。它擅长玩**文字游戏**，吃亏在不够简练。换 Claude、Gemini 和 Astra 打分，反倒常常更喜欢 AI 写的那句。
-
-![人类评委选择人写的配文占 74%，选择 Astra 占 26%](https://the-decoder.com/wp-content/uploads/2026/12/funny_ai_result.png "漫画配文盲评：人类决赛选手与 Astra 的对决结果｜Mercor，经 The Decoder 刊载")
+**变的是不限量。** 据 Android Authority 报道，Rabbit R1 的[基础问答和翻译开始计入用量](https://www.androidauthority.com/rabbit-r1-free-ai-features-subscription-3750135/)。**闹钟和计时器**仍然免费 ⏱️。不妨回想昨天用得最多的三个动作。如果主要靠它做前一组的事，就先查**用量上限**。
 
 ---
 
-### 4. Antigravity 里写好一个小应用，发给朋友之前先试一步
+### 3. Grok 4.8 路线图一拖再拖，用户调侃成梗
 
-**换部没登录的手机，自己当一次访客。** @_mohansolo 说，Antigravity 已向**所有用户**开放[从远程 Agent 部署应用](https://x.com/_mohansolo/status/2136898716070227969) ☁️。这些 Agent 托管在 Google Cloud 上。拿不含私人信息的小页面试试。打开分享链接，第一眼看到的是你的作品，还是**登录框**？这比只看开发窗口里的「部署成功」管用。
-
----
-
-### 5. 记得文件名，不记得哪次聊天改过它？
-
-**聊天里没提过的词，也可能搜得到。** DeepSeek Harness 的[候选版更新记录](https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.4.0-rc.1)写明，侧栏搜索能查标题、正文、思考和**工具调用内容** 🔍。如果已经在用 **dsh-v0.4.0-rc.1**，找个只在命令里出现过的文件名试一试。看看能不能直接回到那次操作。这还是预发布版。
+**这是一条戏谑预言，不是官方公告。** Telegram 频道 AI探索指南[Grok 4.8 路线图一拖再拖，用户调侃成梗](https://t.me/aigc1024/28732)，作者用虚构的马斯克台词勾勒出一条"每隔一个月规模翻倍、版本号永远叫 4.8"的滑动路线图。帖子里没有任何 xAI 官方声明，所有模型参数（3.6T、7.2T、14.4T）均为创作文本。**真正的 Grok 4.8** 至今没有官方**发布日期**，这条帖子的价值在于它折射出用户对频繁"预告"的疲态。🤡
 
 ---
 
-### 6. AI 视频只改一个镜头，鼓点怎么对不上了？
+### 4. 找找这辆马车的穿帮点：看乘客，再看马
 
-**别急着重剪，先对齐第一帧。** 一位 LINUX DO 用户在[三组视频模型的使用记录](https://linux.do/t/topic/3440280)里提到，团队用 Seedance 2.0 改片时，时长可能相差 **±0.4 秒** 🎬。按每秒 25 帧算，就是 **10 帧**。把新旧镜头的起点对齐，再看最后一拍，就能分清是动作变了，还是整段变长了。这是作者的经验，不是官方给出的精度保证。
-
----
-
-### 7. AI 商品图里，为什么要把模特的眼睛裁掉？
-
-**卖的是耳环，第一眼却先看脸。** AI 探索指南用银色流苏耳环演示了[怎么把视线拉回商品](https://t.me/aigc1024/28666) 📸。先把头发盘起来，给耳饰留出轮廓。再试一版只拍到眼睛下方的构图。作者一组提示词至少出 **8 张底图**，挑好后再换上实拍商品。最后放大对照实物，看**吊坠和连接处**有没有被画错。
+**先别数手指，看方向。** TechRadar 报道，Fincher 的新片里有一段黑白闪回。车上的两个人朝一边，**拉车的马却朝另一边** 🐴。报道说，Netflix 已经[修改了这段画面](https://www.techradar.com/entertainment/netflix/david-finchers-latest-movie-got-so-much-criticism-for-an-obvious-ai-scene-that-netflix-has-quietly-erased-the-hallucinations)。下次检查 AI 视频，除了看单个物体，还可以多看一眼：**它们的动作对得上吗？**
 
 ---
 
-### 8. 浏览器助手拒绝替他看商品，谁有权按下停止键？
+### 5. 一位用户反映 Codex 额外额度无法在新加坡账号购买
 
-**自己买的处理器不会问你打算做什么。** Josh Strange 想让浏览器助手查查**亚马逊**的商品选项。结果，他[收到了一次拒绝](https://joshstrange.com/2026/12/27/pulling-up-the-ladder-locking-down-the-future/) 🛑。他承认有些请求确实有风险，担心的是另一件事：假如开发者在做竞品，**谁来决定什么工作可以做**？这是他提出的问题。一次拒绝，还不能证明厂商在打压竞争对手。
+**这是单个用户的反馈，不是官方限制说明。** 📌 V2EX 用户 zr0120 [在帖子中描述](https://www.v2ex.com/t/1268205#reply10)：通过 Google Play 和信用卡两种方式尝试购买 Codex 额外额度，均提示"**你所在地区不支持结账**"，账号注册地为新加坡。该用户目前已设置三个定时任务来最大化利用五小时限额，但仍觉不够用。**OpenAI 官方**未在原帖中给出回复，购买渠道和地区支持情况以官方页面为准。
 
----
-
-### 9. QGO 说隔年还能记住你，今天能测哪一步？
-
-**先试两段对话，不用真等一年。** 在 BestBlogs 收录的[QGO 团队介绍](https://www.bestblogs.dev/en/article/7a5eee4359?utm_source=rss&utm_medium=feed&utm_campaign=resources&entry=rss_article_item)中，开发者称它能**跨会话保留记忆** 🧠。试着给虚构的咖啡店起个名字，再新开一段对话，问它店叫什么。别把答案塞进问题里。答对只说明**这一次**找回来了。离证明「一年后还记得」还差得远。
+![Codex 额度购买报错截图](https://i.imgur.com/CXxBXSR.png "Codex 额度购买报错截图")
 
 ---
 
-### 10. 别再给 AI 补一句「下次注意」
+### 6. 剑桥教授用 154 字节写出 95% 准确率手写识别器
 
-**把上次出错的例子，变成下次开工前的测试。** 宝玉介绍的[检查前置做法](https://x.com/dotey/status/2137109582929449404)，就是把纠错这一步往前挪 🔧。比如 AI 导出表格时，把编号 **0017** 写成了 **17**。下次别等几千行都跑完，先让它只导出这一行。前面的两个零还在，再跑整张表。
+**整个模型比一张 MNIST 图片还小。** 机器之心[剑桥教授用 154 字节写出 95% 准确率手写识别器](https://mp.weixin.qq.com/s?__biz=MzA3MzI4MjgzMw==&mid=2651083571&idx=2&sn=0212da10d05c090cd16471df3fc5cebf)，剑桥大学助理教授 Miles Cranmer 发布了一个仅三行 Python 代码的手写数字分类器，代码加权重共 **154 字节**。MNIST 数据集中一张 28×28 灰度图需要 784 字节，这个分类器不到图片大小的五分之一。演示在 MNIST 测试集上准确率达 **95%**，但原文未提供与其他轻量方案的对比基准。🔬
 
-![shift left 检查前置概念配图](https://pbs.twimg.com/media/HaiC8qUXEAAdXOv?format=jpg&name=orig "shift left 检查前置概念配图")
+![154 字节 AI 分类器代码展示](https://wechat2rss.bestblogs.dev/img-proxy/?k=caa8559d&u=https%3A%2F%2Fmmbiz.qpic.cn%2Fsz_mmbiz_jpg%2F5L8bhP5dIqG4F7Dd6jdRgCpANI4lR91ffvToerx2rGOAsicux526j8pribqapWUibKZ2h6ibzvKSyShqB3RZ3TUYXAyqgpc1OKgUyf5OzQpL5Dc%2F0%3Fwx_fmt%3Djpeg "154 字节 AI 分类器代码展示")
+
+---
+
+### 7. 手机涨价潮与 AI 加速同时到来，换机决策更难做
+
+**这是行业观察文章，不是产品发布公告。** 爱范儿在 36氪[手机涨价潮与 AI 加速同时到来，换机决策更难做](https://www.36kr.com/p/4131545288976133)，存储芯片和 SoC 原材料涨价打乱了手机定价策略，同期 AI 能力迭代加快，让部分用户推迟了换机计划。文章指出苹果改变了**发布节奏**，将 iPhone 18 标准版和 Air 2 推迟至 2027 年春季。**原文属于前瞻性分析**，iPhone 18 相关信息均为预测，不是官方发布。📄
+
+![2027 年的新手机，都得先打赢 iPhone 17](https://img.36krcdn.com/hsossms/20261228/v2_d3d579a9c29140fca5beebb568a28205@000000_oswg41612oswg1080oswg720_img_000?x-oss-process=image/format,jpg/interlace,1 "2027 年的新手机，都得先打赢 iPhone 17")
+
+---
+
+### 8. 一位创业者把通用 Personal Agent 收窄成会议插件
+
+**这是创始人自述，不是产品发布。** ⚙️ LINUX DO 用户 Dongyu Jia [在帖子中描述](https://linux.do/t/topic/3446208)，他的团队今年 3 月起做软硬结合的通用个人智能体 Jdoe，6 月拿到头部机构投资，内测三个月后因用户基数不足按下暂停键。他的判断是通用 PA 目前离普通人太远，转而收窄做会议场景插件。**这是个例自述**，未提供内测用户数、投资金额或新产品名称。
+
+---
+
+### 9. Manus 工程师发文解释 Agent Sandbox 存算分离设计
+
+**这是一篇架构手记，来源为即刻转发。** ⚙️ 即刻用户余一.Dev [转发了](https://m.okjike.com/originalPosts/6b327ad0cef71dd237424db9) Manus Agent Infra 工程师 Max Xu 的文章，主题是下一代 Agent 沙箱为何要做存算分离。转发帖未摘录具体数字或结论，原始文章链接未在素材中给出。**关心沙箱成本或 Agent Infra 架构的开发者**可自行通过帖子**找到原文**。
+
+![Manus Agent Sandbox 存算分离架构示意](https://cdnv2.ruguoapp.com/FiYIUTq0Igal0amabWIhrU5U2I3mv3.jpg "Manus Agent Sandbox 存算分离架构示意")
+
+---
+
+### 10. "百倍提示词"在 X 上集体刷屏，土豆姐效应显现
+
+**这是向阳乔木的个人观察，不是数据报告。** 📄 向阳乔木（@vista8）["百倍提示词"在 X 上集体刷屏，土豆姐效应显现](https://x.com/vista8/status/2137536428158644665)调侃，X 时间线上集中出现了大量"**百倍提示词**"内容。他认为是"土豆姐传教太成功了"。原帖未解释"土豆姐"身份或"百倍提示词"的具体来源，图片显示的是帖子截图合集。**这条原帖**只能说明该话题在他的关注列表中密度较高。
+
+![X 上百倍提示词集中出现截图](https://pbs.twimg.com/media/HaoNtykagAEuZhP.jpg?name=orig "X 上百倍提示词集中出现截图")
 
 ---
 
 ## **⚡ 产品与功能更新**
 
-### 有用户遇到 Codex「无法显示此回复」，能断定账号出了问题吗？
+### 我国 AI 法草案今日提请审议，共 6 章 81 条
 
-**一张截图还判断不了账号状态。** 一位 V2EX 用户[贴出了 Codex 的提示](https://www.v2ex.com/t/1267891#reply3) 🔒，内容涉及部分网络安全请求。他说自己遇到提示后，原对话无法继续，只好新开一段。原帖没交代具体请求，这个例子也不足以说明**所有用户**都会遇到同样的情况。
-
-![Codex 安全请求提示截图](https://i.imgur.com/B8OlOID.jpeg "Codex 安全请求提示截图")
+**分级分类治理首次写入基础性立法。** AIBase [报道](https://www.aibase.com/zh/news/43140)，草案统筹发展与安全，引入动态适应体系，并明确法律责任。草案目前处于**提请审议**阶段，具体实施细则和跨部门协调机制按原文描述仍需细化。📄
 
 ---
-
 ## **◎ 行业变化与个人影响**
 
-### 给幼儿园全班发礼物，他没下单，开了家里的打印机
+### 被动用 AI 完成任务会削弱自我效能感，协作式用法可保留
 
-**手机上排个任务，回家取实物。** WIRED 采访的 Andrew Imm 用 AI 和 3D 打印机，[给孩子班上的每个小朋友做了一个钥匙扣](https://www.wired.com/story/expired-tired-wired-ai-home-manufacturing/) 🖨️。他在手机上发出要求，确认设计，晚些时候取件。几个月里他做了**几十件东西**。下次遇到这种小批量需求，先试印一个，看看扣环穿不穿得过去。
+**复制粘贴 AI 输出的影响在恢复手动工作后仍持续。** 一项预注册实验（N=269）和后续调查（N=270）的结果显示，[被动复制 AI 输出组](https://www.bestblogs.dev/en/article/9da827ff10?utm_source=rss&utm_medium=feed&utm_campaign=resources&entry=rss_article_item)在自我效能感、心理所有权和意义感三项指标上得分都更低，参与者随后完成手动任务时，这一差异仍然显著。**主动协作起草**（自己决策、让 AI 辅助执行）的效果与完全不用 AI 相当。研究区分了"增强"和"自动化"两种用法，但样本来自实验室场景，能否直接推及真实职场还需进一步验证。🔬
 
 ---
-
 ## **⌘ 开源 TOP 项目**
 
-### 0x0funky/agent-sprite-forge：写一句玩法，进浏览器试玩
+### thisnick/agent-wechat：开源微信客户端，支持 AI 智能体接入
 
-**先让主角走两步。** [agent-sprite-forge](https://github.com/0x0funky/agent-sprite-forge) 能把文字要求变成角色、动作和地图，生成的 2D 游戏可以在浏览器试玩 🎮。用它做个找钥匙的小游戏，先看玩家能不能凭画面分清**哪扇门能开**。日榜新增 **770 星**，收录时共 8,991 星。
+**用 Rust 写的微信客户端替代方案，今日新增 841 Stars。** 📦 [thisnick/agent-wechat 已公开全部代码](https://github.com/thisnick/agent-wechat)，支持桌面端、CLI 和 API 三种使用方式，并内置名为 OpenClaw 的 AI 智能体模块。总 Stars 达 3533。想在微信场景里接入自定义 AI 智能体的开发者可以优先看这个项目，但具体平台适配情况以仓库说明为准。
 
-![agent-sprite-forge 项目示例](https://raw.githubusercontent.com/0x0funky/agent-sprite-forge/main/src/banner.png "agent-sprite-forge｜项目 README 原图")
 
----
-
-### Panniantong/Agent-Reach：让助手把搜索结果带回原帖
-
-**先查一条你看过的消息。** [Agent-Reach 的命令行工具](https://github.com/Panniantong/Agent-Reach)能让助手搜索 Twitter、Reddit、YouTube 等平台 🔎。让它附上**原帖链接和发布日期**，再和你手里的原文对照。项目说的「零 API 费用」不等于每个平台都免登录。日榜新增 **1,913 星**，收录时共 126,701 星。
+![thisnick/agent-wechat：开源微信客户端，支持 AI 智能体接入 · READ](https://raw.githubusercontent.com/thisnick/agent-wechat/main/docs/public/demo/desktop.jpg "thisnick/agent-wechat：开源微信客户端，支持 AI 智能体接入 · READ")
 
 ---
 
-### opendatalab/MinerU：文档转好了，表格里的一千元还在原位吗？
+### BitterSecurity/Decepticon：面向红队的自主渗透测试智能体
 
-**先查数字和单位有没有分家。** [MinerU 可把复杂文档转成 Markdown 或 JSON](https://github.com/opendatalab/MinerU) 📄。拿一张跨页表试试，把第二页第一笔金额放回第一行的表头下。它对应的到底是**元**，还是**万元**？日榜新增 **963 星**，收录时共 87,185 星。
+**今日新增 1546 Stars，是当日日榜涨幅最高的 AI 项目。** [BitterSecurity/Decepticon](https://github.com/BitterSecurity/Decepticon) 是一个用 Python 构建的自主渗透测试智能体，定位红队场景，总 Stars 已达 28265。使用前需确认目标在授权范围内，仓库文档是判断适用场景的起点。🔒
 
 ---
 
+### NVIDIA/warp：GPU 加速仿真与机器学习 Python 框架
+
+**今日新增 680 Stars，总 Stars 8693。** 📦 [NVIDIA/warp](https://github.com/NVIDIA/warp) 是 NVIDIA 开源的 Python 框架，面向 GPU 加速仿真、机器人技术和机器学习场景。做物理仿真或需要在 Python 里直接调用 GPU 计算的研究者和工程师可以参考，具体硬件要求见仓库文档。
+
+---
 ## **◉ 社媒精选**
 
-### 一个小工具要不要单独做 App？
+### 沉浸式翻译可在 X 上直接翻译图片和 Space 语音
 
-**先问用户在哪里碰到这个问题。** Kenny_肯尼 [观察了内容平台上的小工具](https://m.okjike.com/originalPosts/6b30e512cef71dd23716a0de) 💡。他的判断是，抖音、小红书、B 站已经有内容和分发渠道，可以先在用户看到内容的地方提供工具。比如读完一篇装修笔记，就能顺手算一下**要买几块砖**。能做多大，作者也还没下结论。
+**图片翻译保持排版，Space 实时语音也能同步翻译。** 🎙️ Gorden Sun 在[这条帖子](https://x.com/Gorden_Sun/status/2137502592511119440)里具体演示了四个场景：点击图片上的翻译按钮即可原位翻译英文图片、视频自动加双语字幕、X Space 实时语音翻译，以及在评论框内一键把中文转成英文。**双语对照展示**这部分功能按他的描述完全免费，AI 精翻等高级功能部分收费。帖子末尾提到双旦促销，属于他个人分享，不构成购买建议。
 
----
-
-### 让 AI 交作业时，多交一张「擅自做主清单」
-
-**你没说按什么排序，AI 却总得选一个。** Gorden Sun 转发了 [Thariq 记录设计取舍的做法](https://x.com/Gorden_Sun/status/2137199004006195228) ✍️。下次做页面，试着加一句：「凡是我没指定、由你决定的地方，完工时列给我，每项再写一个备选。」比如列表默认按**价格**还是按**距离**排？翻一遍清单，比对着页面猜它改了什么快。
-
-![要求 AI 输出隐性决策的提示词截图](https://pbs.twimg.com/media/HajbDq9bsAASNJ1?format=jpg&name=orig "要求 AI 输出隐性决策的提示词截图")
+![沉浸式翻译 X 平台图片翻译演示](https://pbs.twimg.com/media/HanvLChasAAwwa-?format=jpg&name=orig "沉浸式翻译 X 平台图片翻译演示")
 
 ---
 
-### 董事会想知道得更多，还是想少知道一点？
+### 极客公园张鹏：AI 硬件团队要面对两套供应链
 
-**手里多了一个能翻遍资料的助手，责任会不会也跟着变？** Ethan Mollick [提出一个设想](https://x.com/emollick/status/2137462722614776066) 💭：董事和独立审计人员将来或许需要自己的 AI 助手，直接查阅公司资料。他同时指出，在某些情况下，依赖管理层提供信息反而有利。这是他对**未来职责**的推测。
+**智能供应链不能像硬件供应链一样全球复用。** 📄 极客公园张鹏[在即刻发文](https://m.okjike.com/originalPosts/6b322870b889e5e4ca889f19)，以 Plaud 为例说明：硬件制造可以依托中国供应链服务全球，但底层模型选型合规、数据流转规则和软件订阅习惯在中美两个市场存在根本差异。他的判断是，海外跑通"独立硬件＋跨平台工作流＋软件订阅"的闭环，在国内则面对巨头用低价硬件和封闭生态筑起的围墙。**这是他个人观察**，Plaud 的具体数据未在帖子中出现。
+
+---
 
 ## **😄 AI趣闻**
 
-### AI 盖的楼，换个角度就露馅了
+### 他决定不再跟 AI 聊工作了
 
-**俯视像座城，侧面像张饼。** 少楠在[「专注漫步」的制作记录](https://m.okjike.com/originalPosts/6b3111012dab6db965b9b664)里，给 AI 的第一版打了 **60 分**。从上往下看，楼房都在；换个角度，楼却像薄薄的纸片贴在地上 🏙️。售楼处要怎么介绍？「本小区最大的优点，**没有楼上邻居**。」
-
-![专注漫步的 3D 地图建模过程](https://cdnv2.ruguoapp.com/ljP5smBagXn-n7o7r3xOnNBySQKyv3.png "从俯视地图到立体街区｜少楠的建模记录")
+一位计算生物学家平时用 **Claude** 干活，[接受韩联社采访时表示将停用它](https://twitter.com/centendwiz/status/2137249654743941211)🧪。问题不在模型，而在厂商自己也下场做科研：实验室越来越多地把 **未发表** 的构想聊进对话框，交到潜在竞争者手里，还很难知道这些信息后来去了哪。原来每天和助手的闲聊，是把没写完的论文念给隔壁实验室听。
 
 ## **❓ 相关问题**
 
-### ChatGPT 选的标题，读者就更想点吗？
+### Codex 在某些地区买不了额外额度，有没有别的办法继续用？
 
-**让它写，别只让它当评委。** [人和 AI 的评选对照](https://the-decoder.com/ai-models-think-gpt-6-2-astra-is-hilarious-humans-dont/)里，两边的口味不一样。你和 ChatGPT 各写一个标题，隐去作者，打乱顺序发给三位读者。只问两句：想点哪个？为什么？偶尔起标题，用手头的账号就行。如果你已经每天都用 Go 改稿，想继续用原账号，快到期时再看[爱窝啦·AI账号店的 ChatGPT Go 充值续费](https://www.aivora.cn/products/chong-zhi-xu-fei-yue-ka)。
+**目前唯一确认的事实是：新加坡账号通过 Google Play 和信用卡两种渠道均遭遇"不支持结账"提示**，来源是[V2EX 上这位用户的自述帖](https://www.v2ex.com/t/1268205#reply10)，属于个例反馈，官方尚未给出针对该地区的正式说明。如果你主要用 Codex 做代码任务，且不需要单独购买额外额度，ChatGPT Plus 订阅本身包含 Codex 的基础使用权限，可以先确认当前额度是否够用。
+
+想继续用原账号，等会员到期再看[爱窝啦·AI账号店的 ChatGPT Pro 100刀档 充值续费（月卡）](https://www.aivora.cn/products/xu-fei-chong-zhi-yue-ka-dao)。 购买不改变地区限制或开放进度。
