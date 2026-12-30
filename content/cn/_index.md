@@ -1,9 +1,9 @@
 ---
 linkTitle: AI Daily
-title: 爱窝啦 AI 日报 2026/12/29
+title: 爱窝啦 AI 日报 2026/12/30
 breadcrumbs: false
-next: /2026-12/2026-12-29
-description: "剑桥教授用 154 字节写出 95% 准确率手写识别器，机器之心已报道且代码公开可复现。 Rabbit R1 把基础问答计入用量，闹钟仍免费，你昨天用它做的事决定了这次变化对你有多大。 先查自己最常用的那个动作是否在计量范围内，再决定要不要继续当主力设备。"
+next: /2026-12/2026-12-30
+description: "腾讯混元开源物理智能体框架Hypa，零样本成功率从34%升到64%。 微软测试去掉Agent固定编排，灵活组队通过率73%，成本降逾四成。 想在自家任务里验证，就先试一次自主组队，对照完成率和开销再定去留。"
 cascade:
   type: docs
 ---
@@ -11,145 +11,156 @@ cascade:
 ## **今日摘要**
 
 ```
-剑桥教授用 154 字节写出 95% 准确率手写识别器，机器之心已报道且代码公开可复现。
-Rabbit R1 把基础问答计入用量，闹钟仍免费，你昨天用它做的事决定了这次变化对你有多大。
-先查自己最常用的那个动作是否在计量范围内，再决定要不要继续当主力设备。
+腾讯混元开源物理智能体框架Hypa，零样本成功率从34%升到64%。
+微软测试去掉Agent固定编排，灵活组队通过率73%，成本降逾四成。
+想在自家任务里验证，就先试一次自主组队，对照完成率和开销再定去留。
 ```
 
 ## **🔥 今日焦点 TOP 10**
 
-### 1. Kimi K3.2 Flash 有 5 档推理，为什么不直接拉满？
+### 1. 混元物理智能体成功率从34%升至64%
 
-**先别默认选 max。** 据 IT之家 报道，新上线的 API [可以调推理强度](https://www.ithome.com/1/048/778.htm)。官方建议日常用 **medium 或 high**。开到 max，反而可能**过度思考** 🧠。拿一道知道答案的题，分别跑 medium 和 max。哪档答对了？各花了几秒？
+**训练后成功率几乎翻倍。** 腾讯混元[开源了物理智能体框架 Hypa](https://www.aibase.com/zh/news/43168)，复用 Coding Agent 的推理规划能力，通过五个接口连接物理世界。消融实验显示，**相机标定**比深度图对结果更关键。Hy4-Hypa 单任务成本降至 **0.52 美元**，零样本跨本体成功率同步提升🤖。想看框架分层结构的，直接去仓库对照五接口定义。
 
----
-
-### 2. Rabbit R1 哪些操作开始计量，哪些还免费？
-
-**变的是不限量。** 据 Android Authority 报道，Rabbit R1 的[基础问答和翻译开始计入用量](https://www.androidauthority.com/rabbit-r1-free-ai-features-subscription-3750135/)。**闹钟和计时器**仍然免费 ⏱️。不妨回想昨天用得最多的三个动作。如果主要靠它做前一组的事，就先查**用量上限**。
+![Hypa物理智能体框架五接口设计](https://upload.chinaz.com/2026/1229/6393413158033264474793888.jpg "Hypa物理智能体框架五接口设计")
 
 ---
 
-### 3. Grok 4.8 路线图一拖再拖，用户调侃成梗
+### 2. Google 盘点 2026 年 60 项 AI 发布
 
-**这是一条戏谑预言，不是官方公告。** Telegram 频道 AI探索指南[Grok 4.8 路线图一拖再拖，用户调侃成梗](https://t.me/aigc1024/28732)，作者用虚构的马斯克台词勾勒出一条"每隔一个月规模翻倍、版本号永远叫 4.8"的滑动路线图。帖子里没有任何 xAI 官方声明，所有模型参数（3.6T、7.2T、14.4T）均为创作文本。**真正的 Grok 4.8** 至今没有官方**发布日期**，这条帖子的价值在于它折射出用户对频繁"预告"的疲态。🤡
+**Gemini 4、Gemini Omni 都在列。** **Google** 在[官方博客按月梳理了 2026 年 60 个 AI 发布节点](https://blog.google/innovation-and-ai/technology/ai/google-announcements-recap-2026/)，**覆盖模型**、硬件和平台多个方向，Pixel 11 也在其中。摘要未披露各项目的当前开放状态和地区条件📋。想核对某个功能何时落地，时间线在这份官方年终回顾里逐月列出。
 
----
-
-### 4. 找找这辆马车的穿帮点：看乘客，再看马
-
-**先别数手指，看方向。** TechRadar 报道，Fincher 的新片里有一段黑白闪回。车上的两个人朝一边，**拉车的马却朝另一边** 🐴。报道说，Netflix 已经[修改了这段画面](https://www.techradar.com/entertainment/netflix/david-finchers-latest-movie-got-so-much-criticism-for-an-obvious-ai-scene-that-netflix-has-quietly-erased-the-hallucinations)。下次检查 AI 视频，除了看单个物体，还可以多看一眼：**它们的动作对得上吗？**
+![Google 2026年AI发布时间线](https://storage.googleapis.com/gweb-uniblog-publish-prod/images/00-hero-2026-static-no-months.max-600x600.format-webp.webp "Google 2026年AI发布时间线")
 
 ---
 
-### 5. 一位用户反映 Codex 额外额度无法在新加坡账号购买
+### 3. DeepSeek Harness v0.4.0-rc.2 更新27次提交
 
-**这是单个用户的反馈，不是官方限制说明。** 📌 V2EX 用户 zr0120 [在帖子中描述](https://www.v2ex.com/t/1268205#reply10)：通过 Google Play 和信用卡两种方式尝试购买 Codex 额外额度，均提示"**你所在地区不支持结账**"，账号注册地为新加坡。该用户目前已设置三个定时任务来最大化利用五小时限额，但仍觉不够用。**OpenAI 官方**未在原帖中给出回复，购买渠道和地区支持情况以官方页面为准。
-
-![Codex 额度购买报错截图](https://i.imgur.com/CXxBXSR.png "Codex 额度购买报错截图")
+**主动中止的任务现在也能开新分支。** 这次[更新在 LINUX DO 社区有详细说明](https://linux.do/t/topic/3452315)，调整了对话分支限制，重构了工作区文件权限，兼顾多人协作与敏感文件保护🔧。性能测试覆盖了**80 轮对话**、**15000 个**元素、22 种交互场景。主分支还在把五种工作模式收敛为 Agent 和 Chat 两种，并新增权限模式注册表。
 
 ---
 
-### 6. 剑桥教授用 154 字节写出 95% 准确率手写识别器
+### 4. TechRadar 作者列出 2027 年要减少的五类 ChatGPT 用法
 
-**整个模型比一张 MNIST 图片还小。** 机器之心[剑桥教授用 154 字节写出 95% 准确率手写识别器](https://mp.weixin.qq.com/s?__biz=MzA3MzI4MjgzMw==&mid=2651083571&idx=2&sn=0212da10d05c090cd16471df3fc5cebf)，剑桥大学助理教授 Miles Cranmer 发布了一个仅三行 Python 代码的手写数字分类器，代码加权重共 **154 字节**。MNIST 数据集中一张 28×28 灰度图需要 784 字节，这个分类器不到图片大小的五分之一。演示在 MNIST 测试集上准确率达 **95%**，但原文未提供与其他轻量方案的对比基准。🔬
+**给 AI 评理是作者最想戒掉的一项。** [这篇 TechRadar 专栏](https://www.techradar.com/ai-platforms-assistants/chatgpt-was-supposed-to-make-my-life-easier-but-ive-realized-im-relying-on-it-too-much-here-are-5-things-ill-stop-asking-it-in-2027)记录了作者的个人感受：**ChatGPT** 会用几段话说明你的不满完全合理，让人感觉颇为受用。作者的判断是，这种便利**消耗了独立思考的时间**，而非节省时间💬。文中列出的是个人打算，不是对所有人的建议，原文的具体五项需点开查看。
 
-![154 字节 AI 分类器代码展示](https://wechat2rss.bestblogs.dev/img-proxy/?k=caa8559d&u=https%3A%2F%2Fmmbiz.qpic.cn%2Fsz_mmbiz_jpg%2F5L8bhP5dIqG4F7Dd6jdRgCpANI4lR91ffvToerx2rGOAsicux526j8pribqapWUibKZ2h6ibzvKSyShqB3RZ3TUYXAyqgpc1OKgUyf5OzQpL5Dc%2F0%3Fwx_fmt%3Djpeg "154 字节 AI 分类器代码展示")
 
----
-
-### 7. 手机涨价潮与 AI 加速同时到来，换机决策更难做
-
-**这是行业观察文章，不是产品发布公告。** 爱范儿在 36氪[手机涨价潮与 AI 加速同时到来，换机决策更难做](https://www.36kr.com/p/4131545288976133)，存储芯片和 SoC 原材料涨价打乱了手机定价策略，同期 AI 能力迭代加快，让部分用户推迟了换机计划。文章指出苹果改变了**发布节奏**，将 iPhone 18 标准版和 Air 2 推迟至 2027 年春季。**原文属于前瞻性分析**，iPhone 18 相关信息均为预测，不是官方发布。📄
-
-![2027 年的新手机，都得先打赢 iPhone 17](https://img.36krcdn.com/hsossms/20261228/v2_d3d579a9c29140fca5beebb568a28205@000000_oswg41612oswg1080oswg720_img_000?x-oss-process=image/format,jpg/interlace,1 "2027 年的新手机，都得先打赢 iPhone 17")
+![TechRadar 作者列出 2027 年要减少的五类 ChatGPT 用法 · 原文封面](https://cdn.mos.cms.futurecdn.net/wncUAP5PLS39JvTMbV63hi-1920-80.jpg "TechRadar 作者列出 2027 年要减少的五类 ChatGPT 用法 · 原文封面")
 
 ---
 
-### 8. 一位创业者把通用 Personal Agent 收窄成会议插件
+### 5. 一位用户试了 18 轮 ZooWork，API 花了 3 毛多
 
-**这是创始人自述，不是产品发布。** ⚙️ LINUX DO 用户 Dongyu Jia [在帖子中描述](https://linux.do/t/topic/3446208)，他的团队今年 3 月起做软硬结合的通用个人智能体 Jdoe，6 月拿到头部机构投资，内测三个月后因用户基数不足按下暂停键。他的判断是通用 PA 目前离普通人太远，转而收窄做会议场景插件。**这是个例自述**，未提供内测用户数、投资金额或新产品名称。
+**个人用户实测 5 个场景，费用是个人自述。** 发帖人在即刻[一位用户试了 18 轮 ZooWork，API 花了 3 毛多](https://mp.weixin.qq.com/s/fXU9Um0e2Hdi6E6TS7MonQ)，外贸询盘、门店客服等场景跑了 18 轮。Managed Agent **云端托管**后本地程序关掉任务仍在运行，前端组件把输入框、模型切换等封装好了可以直接拼界面🧩。帖子还提到官方有 **10 万**美元扶持额度，个人 500 美元、团队 5000 美元，这部分来自发帖人转述，非官方页面直接引用。
 
----
-
-### 9. Manus 工程师发文解释 Agent Sandbox 存算分离设计
-
-**这是一篇架构手记，来源为即刻转发。** ⚙️ 即刻用户余一.Dev [转发了](https://m.okjike.com/originalPosts/6b327ad0cef71dd237424db9) Manus Agent Infra 工程师 Max Xu 的文章，主题是下一代 Agent 沙箱为何要做存算分离。转发帖未摘录具体数字或结论，原始文章链接未在素材中给出。**关心沙箱成本或 Agent Infra 架构的开发者**可自行通过帖子**找到原文**。
-
-![Manus Agent Sandbox 存算分离架构示意](https://cdnv2.ruguoapp.com/FiYIUTq0Igal0amabWIhrU5U2I3mv3.jpg "Manus Agent Sandbox 存算分离架构示意")
+![不会写代码，配合 AI Coding，现在也能给企业做 FDE 交付？ 这两天测了 ZooWor](https://mmbiz.qpic.cn/sz_mmbiz_jpg/tIT7Q7mxeEJMntHxVHCbI69acph6FOMgicxn2lDICpF8fK3iad8HDcicwZNhVicEOgrh7kSzx1eyOme1c6AOqVauN90eweVQTficiamu7hY5TJhk8/0?wx_fmt=jpeg "不会写代码，配合 AI Coding，现在也能给企业做 FDE 交付？ 这两天测了 ZooWor")
 
 ---
 
-### 10. "百倍提示词"在 X 上集体刷屏，土豆姐效应显现
+### 6. ChatGPT 引用回答再提问会返回 :codex-annotation
 
-**这是向阳乔木的个人观察，不是数据报告。** 📄 向阳乔木（@vista8）["百倍提示词"在 X 上集体刷屏，土豆姐效应显现](https://x.com/vista8/status/2137536428158644665)调侃，X 时间线上集中出现了大量"**百倍提示词**"内容。他认为是"土豆姐传教太成功了"。原帖未解释"土豆姐"身份或"百倍提示词"的具体来源，图片显示的是帖子截图合集。**这条原帖**只能说明该话题在他的关注列表中密度较高。
+**引用后直接结束，没有正常回复。** 一位 V2EX 用户[发帖描述了这个问题](https://www.v2ex.com/t/1268622#reply0)：选中 GPT 回答的一段文字引用提问，收到的是 `:codex-annotation` 就结束，不继续作答。目前这位用户的绕过方式是**不用引用功能**，把要提问的文字手动复制进输入框🐛。截图在原帖里，可以核对你遇到的情况是否一致。
 
-![X 上百倍提示词集中出现截图](https://pbs.twimg.com/media/HaoNtykagAEuZhP.jpg?name=orig "X 上百倍提示词集中出现截图")
+![ChatGPT引用提问返回codex-annotation的截图](https://s3.bmp.ovh/2026/12/29/V6tGSmgt.png "ChatGPT引用提问返回codex-annotation的截图")
+
+---
+
+### 7. Google AI 展示用对话迭代训练主观偏好的方法
+
+**不必在最开始就给出精确定义。** Google AI 官方账号[发帖介绍了 Ag 方法](https://x.com/GoogleAI/status/2137940655716356180)：传统方式需要预先给"**健康食品**"或"**励志艺术**"等主观概念打上固定标签。这个方法改为在遇到边界案例时再迭代补充偏好，类似于"我们往往要看到棘手例子才知道自己真正喜欢什么"🔬。帖子属于方法介绍，完整论文和适用范围未在原文说明。
+
+![Google AI主观概念训练方法示意](https://pbs.twimg.com/media/Hat89JPWsAA0Qca?format=jpg&name=orig "Google AI主观概念训练方法示意")
+
+---
+
+### 8. 赫拉利"人类是那头牛"的比喻在 AI 频道流传
+
+**AI 频道援引这个比喻，观点来自赫拉利本人。** 一个 Telegram 频道[转发了这段内容](https://t.me/aigc1024/28868)：两人站在牛面前完成一笔转账，牛目睹了全程却不知道自己已经被卖掉，因为它无法理解金融系统。赫拉利据此类比：10 到 20 年后，人类在 AI 主导的金融系统面前，可能就是那头牛📄。这是频道引用的观点，原话出处和完整论述需另行核查。
+
+---
+
+### 9. 一位用户用 Manus persistent 模式一晚上做了 Prompt 3D 演示网站
+
+**网站已经可以访问，代码是作者自述。** 发帖人在即刻[记录了这次经历](https://m.okjike.com/originalPosts/6b33c85b2dab6db96503df85)：给 **Manus** 加了 persistent 模式，一晚上做出了 prompt-journey.manus.space，用 3D 方式演示从敲下回车到收到回复之间发生的事。作者自述"没想到能做出这么完整的"，**网站已公开**可访问🌐。persistent 模式的具体配置方式原帖未说明。
+
+
+
+---
+
+### 10. 一位非程序员用 AI 给自己做了财务管理系统
+
+**从市面上找不到合适工具，到自己造一个。** 发帖人"**观隅**"在即刻[记录了这位广州用户的案例](https://m.okjike.com/originalPosts/6b33dbc878208e836b1369dc)。她在传统机械设备销售公司工作，用 AI 给公司做网页和小程序，还顺手给自己开发了一套个人财务管理系统，接入微信机器人，支持图片识别和**自然语言记账**💡。AI 给她的评价是"你为了以后每天节约五分钟，可以心甘情愿地连续折腾五天"。这是个人案例，发帖人用来说明软件生产门槛下降后的一类典型用户。
+
+![一位非程序员用 AI 给自己做了财务管理系统](https://cdnv2.ruguoapp.com/Fi4sFwuWzOKWuU_xUM1bHHR6MOdzv3.jpg "一位非程序员用 AI 给自己做了财务管理系统")
 
 ---
 
 ## **⚡ 产品与功能更新**
 
-### 我国 AI 法草案今日提请审议，共 6 章 81 条
+### 微软研究：去掉 Agent 老板，完成率涨 9 个百分点、成本降四成
 
-**分级分类治理首次写入基础性立法。** AIBase [报道](https://www.aibase.com/zh/news/43140)，草案统筹发展与安全，引入动态适应体系，并明确法律责任。草案目前处于**提请审议**阶段，具体实施细则和跨部门协调机制按原文描述仍需细化。📄
+微软研究团队用 SMAT 方法让 AI Agent **自主招募队友**而非依赖固定编排，测试中任意 Agent 发现能力缺口就能拉人补位🤖。The Decoder [报道显示](https://the-decoder.com/ai-coding-agents-work-better-and-cheaper-when-you-fire-their-boss-microsoft-tests-suggest/)，使用 GPT-6.2 Sol 时，灵活组队平均通过率 73%，固定团队为 64%，成本降幅刚过 40%。这是研究层面的测试结果，来源注明 Agent 组队是否值得用"仍有争议"。
 
 ---
 ## **◎ 行业变化与个人影响**
 
-### 被动用 AI 完成任务会削弱自我效能感，协作式用法可保留
+### Anthropic 下线了会静默扫描设备的 Claude 模块
 
-**复制粘贴 AI 输出的影响在恢复手动工作后仍持续。** 一项预注册实验（N=269）和后续调查（N=270）的结果显示，[被动复制 AI 输出组](https://www.bestblogs.dev/en/article/9da827ff10?utm_source=rss&utm_medium=feed&utm_campaign=resources&entry=rss_article_item)在自我效能感、心理所有权和意义感三项指标上得分都更低，参与者随后完成手动任务时，这一差异仍然显著。**主动协作起草**（自己决策、让 AI 辅助执行）的效果与完全不用 AI 相当。研究区分了"增强"和"自动化"两种用法，但样本来自实验室场景，能否直接推及真实职场还需进一步验证。🔬
+Anthropic 移除了一个名为 Umber Finch 的模块，该模块此前会在用户不知情的情况下扫描设备📄。据 The Verge [的报道](https://www.theverge.com/ai-artificial-intelligence/1063167/anthropic-claude-umber-finch-module-device-scanner)，这次下线来自外部反弹。模块的具体扫描范围、收集内容和触发条件，原文摘要未进一步说明。如果你在使用 Claude 且关心数据权限，这次变化表明该行为已被移除，但完整的隐私边界建议查阅官方说明文档。
 
 ---
 ## **⌘ 开源 TOP 项目**
 
-### thisnick/agent-wechat：开源微信客户端，支持 AI 智能体接入
+### shinyobjectz/raea：用自然语言驱动 GPU 渲染
 
-**用 Rust 写的微信客户端替代方案，今日新增 841 Stars。** 📦 [thisnick/agent-wechat 已公开全部代码](https://github.com/thisnick/agent-wechat)，支持桌面端、CLI 和 API 三种使用方式，并内置名为 OpenClaw 的 AI 智能体模块。总 Stars 达 3533。想在微信场景里接入自定义 AI 智能体的开发者可以优先看这个项目，但具体平台适配情况以仓库说明为准。
+[raea](https://github.com/shinyobjectz/raea) 把 React 和 TypeScript 写的描述送进基于 Rust + Bevy 构建的渲染引擎，输出视频、动态图形、3D 内容和游戏🎨。今日新增 295 Stars，累计 7792 Stars。支持 macOS、Linux 和 Windows，本地 GPU 渲染。想自己控制渲染环境而不依赖云服务的开发者可以试。
 
 
-![thisnick/agent-wechat：开源微信客户端，支持 AI 智能体接入 · READ](https://raw.githubusercontent.com/thisnick/agent-wechat/main/docs/public/demo/desktop.jpg "thisnick/agent-wechat：开源微信客户端，支持 AI 智能体接入 · READ")
-
----
-
-### BitterSecurity/Decepticon：面向红队的自主渗透测试智能体
-
-**今日新增 1546 Stars，是当日日榜涨幅最高的 AI 项目。** [BitterSecurity/Decepticon](https://github.com/BitterSecurity/Decepticon) 是一个用 Python 构建的自主渗透测试智能体，定位红队场景，总 Stars 已达 28265。使用前需确认目标在授权范围内，仓库文档是判断适用场景的起点。🔒
+![shinyobjectz/raea：用自然语言驱动 GPU 渲染 · README 展示图](https://raw.githubusercontent.com/shinyobjectz/raea/main/docs/readme/goose-learns-raea.jpg "shinyobjectz/raea：用自然语言驱动 GPU 渲染 · README 展示图")
 
 ---
 
-### NVIDIA/warp：GPU 加速仿真与机器学习 Python 框架
+### infiniflow/ragflow：以 Agent 为核心的 RAG 引擎
 
-**今日新增 680 Stars，总 Stars 8693。** 📦 [NVIDIA/warp](https://github.com/NVIDIA/warp) 是 NVIDIA 开源的 Python 框架，面向 GPU 加速仿真、机器人技术和机器学习场景。做物理仿真或需要在 Python 里直接调用 GPU 计算的研究者和工程师可以参考，具体硬件要求见仓库文档。
+[RAGFlow 已从检索增强生成引擎演化为上下文基础设施](https://github.com/infiniflow/ragflow)，核心语言为 Go🔍。今日新增 280 Stars，累计 96672 Stars，是榜单中总星数最高的项目。正在搭建企业知识库或需要把 RAG 和 Agent 结合的团队，这个仓库有现成的基础层可以复用。
+
+---
+
+### pbakaus/impeccable：专为编程 Agent 设计的审查语言
+
+[impeccable](https://github.com/pbakaus/impeccable) 提供一套面向 AI 代码生成的设计语言体系，分"以精致和大胆引导"和"以批评和审计拦截"两个层次，在 AI 写的代码上线前介入🔒。今日新增 561 Stars，累计 133020 Stars，是今日日榜新增最多的项目。用 Rust 编写，项目简介未注明支持哪些具体平台或 Agent 框架。
 
 ---
 ## **◉ 社媒精选**
 
-### 沉浸式翻译可在 X 上直接翻译图片和 Space 语音
+### 玉伯：极客圈悲观，真实用户那里遍地是坑
 
-**图片翻译保持排版，Space 实时语音也能同步翻译。** 🎙️ Gorden Sun 在[这条帖子](https://x.com/Gorden_Sun/status/2137502592511119440)里具体演示了四个场景：点击图片上的翻译按钮即可原位翻译英文图片、视频自动加双语字幕、X Space 实时语音翻译，以及在评论框内一键把中文转成英文。**双语对照展示**这部分功能按他的描述完全免费，AI 精翻等高级功能部分收费。帖子末尾提到双旦促销，属于他个人分享，不构成购买建议。
-
-![沉浸式翻译 X 平台图片翻译演示](https://pbs.twimg.com/media/HanvLChasAAwwa-?format=jpg&name=orig "沉浸式翻译 X 平台图片翻译演示")
+玉伯在即刻[发帖描述了一个反差](https://m.okjike.com/originalPosts/6b33d6642dab6db965055a19)：AI 应用创业者觉得没希望，但走出极客圈去和真实用户聊，发现"用过前沿 AI 模型的人非常少"。用户碰到的不是工具问题，而是不知道做什么、也不知道怎么做。他把这段距离形容为需求和模型之间的"深坑"💬。这是他个人对创业机会的判断，不代表行业数据。
 
 ---
 
-### 极客公园张鹏：AI 硬件团队要面对两套供应链
+### 渔樵店：靠知识改变命运是历史的例外
 
-**智能供应链不能像硬件供应链一样全球复用。** 📄 极客公园张鹏[在即刻发文](https://m.okjike.com/originalPosts/6b322870b889e5e4ca889f19)，以 Plaud 为例说明：硬件制造可以依托中国供应链服务全球，但底层模型选型合规、数据流转规则和软件订阅习惯在中美两个市场存在根本差异。他的判断是，海外跑通"独立硬件＋跨平台工作流＋软件订阅"的闭环，在国内则面对巨头用低价硬件和封闭生态筑起的围墙。**这是他个人观察**，Plaud 的具体数据未在帖子中出现。
+渔樵店在即刻[写了一段历史视角的推断](https://m.okjike.com/originalPosts/6b33c9c978208e836b1186e1)：普通人能用知识换取经济地位，本质上是工业化时代"需要大量高智商人才"这一特定条件的产物，不是常态。他担心的是：如果超级 AI 让少数人就能包揽生产，"劳动—收入—阶层—教育"这条链条会整体断裂📄。这是个人推断，他同时提到全民基本收入或公共算力分红作为可能的应对方向。
+
+---
+
+### Gorden Sun：涂鸦输入，黏土动画输出
+
+Gorden Sun 在推特[介绍了 claymation 项目](https://x.com/Gorden_Sun/status/2137951190134722640)：手绘涂鸦送进去，出来的是会动的黏土风格动画，可导出 3D 模型、视频或 GIF🎨。项目支持 Codex 等 Agent 调用，在线地址是 fournarin.github.io/claymation，代码在 GitHub 公开。原帖有演示视频，涂鸦到动画的转换效果可以直接看。
+
+<video controls preload="metadata" playsinline style="max-width:100%; height:auto;" src="https://video.twimg.com/amplify_video/2137951014762541062/vid/avc1/3002x1408/rpURCnMvB1t4ms9g.mp4?tag=29"></video>
 
 ---
 
 ## **😄 AI趣闻**
 
-### 他决定不再跟 AI 聊工作了
+### 视频是我拍的，但我没办法证明
 
-一位计算生物学家平时用 **Claude** 干活，[接受韩联社采访时表示将停用它](https://twitter.com/centendwiz/status/2137249654743941211)🧪。问题不在模型，而在厂商自己也下场做科研：实验室越来越多地把 **未发表** 的构想聊进对话框，交到潜在竞争者手里，还很难知道这些信息后来去了哪。原来每天和助手的闲聊，是把没写完的论文念给隔壁实验室听。
+Dennis Ivy 想用 **Claude** 整理自己旧视频的逐字稿，[他本人出镜的频道视频被 Claude 拒绝下载](https://twitter.com/dennisivy11/status/2137618379943084101)，理由是无法核实所有权🎬。他解释自己就是出镜者，Claude 说不能核实。他说可以自己提取字幕再粘贴过来，Claude 说既然知道文本来源，同样帮不了。Ivy 事后估计，要是一开始**什么都不解释**，直接粘贴文本，可能顺顺当当就过了。
 
 ## **❓ 相关问题**
 
-### Codex 在某些地区买不了额外额度，有没有别的办法继续用？
+### 引用 ChatGPT 回复的片段追问，会卡住返回 `:codex-annotation` 吗？
 
-**目前唯一确认的事实是：新加坡账号通过 Google Play 和信用卡两种渠道均遭遇"不支持结账"提示**，来源是[V2EX 上这位用户的自述帖](https://www.v2ex.com/t/1268205#reply10)，属于个例反馈，官方尚未给出针对该地区的正式说明。如果你主要用 Codex 做代码任务，且不需要单独购买额外额度，ChatGPT Plus 订阅本身包含 Codex 的基础使用权限，可以先确认当前额度是否够用。
-
-想继续用原账号，等会员到期再看[爱窝啦·AI账号店的 ChatGPT Pro 100刀档 充值续费（月卡）](https://www.aivora.cn/products/xu-fei-chong-zhi-yue-ka-dao)。 购买不改变地区限制或开放进度。
+**暂时改用复制粘贴替代引用提问，可以绕过这个卡顿。** [V2EX 上有人记录了这个现象](https://www.v2ex.com/t/1268622#reply0)，引用功能触发后直接截断输出。想继续在 ChatGPT 里做长对话整理的，可以看[爱窝啦·AI账号店的 ChatGPT Plus｜成品号【月卡】](https://www.aivora.cn/products/cheng-pin-hao-yue-ka)，这是独立新账号，不是旧号续费。
