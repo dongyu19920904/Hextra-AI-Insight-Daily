@@ -73,8 +73,7 @@ function currentReset(r, now) {
   const utc = new Date(at).toISOString();
   const stamp = utc.slice(0,19).replace(/[-:]/g, '') + 'Z';
   if (r.id !== 'landed-codex-' + stamp && r.id !== post.url.split('/').pop()) return;
-  return {...post, at, kind:r.reset_type, provisional:r.verification === 'provisional',
-    record:'https://gpt-resets.com/resets/' + utc.slice(0,10)};
+  return {...post, at, kind:r.reset_type, provisional:r.verification === 'provisional'};
 }
 
 const freshness = 30 * minute;
@@ -172,11 +171,14 @@ function start(root) {
     el('foot').hidden = !hasNews;
     el('updated').textContent = asOf && hasNews ? '数据时间 ' + beijing(asOf) + '（北京）' : '';
     el('license').hidden = !(latest || row?.source === 'GPT Resets');
+    // The provider requires a backlink only when we display its data, not for navigation.
+    if (el('license').hidden) el('credit').removeAttribute('href');
+    else el('credit').href = 'https://gpt-resets.com/';
     el('mirror').hidden = !row || row.source === 'GPT Resets';
     el('original').hidden = !latest;
     if (latest) {
       const what = {full:latest.provisional ? '重置记录' : '全员已重置', partial:'部分额度重置', banked:'发放重置卡'}[latest.kind];
-      el('result').href = latest.record;
+      el('result').href = el('tracker').href;
       el('result').textContent = 'Codex ' + what + ' · ' + beijing(latest.at) + '（北京）';
       el('original').href = latest.url;
       el('original').textContent = latest.author + ' 原帖 ↗' + (latest.provisional ? '（暂定记录）' : '');

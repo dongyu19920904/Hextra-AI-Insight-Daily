@@ -4,6 +4,8 @@ const { readFileSync } = require('node:fs');
 const path = require('node:path');
 
 let bulletin;
+const tracker = 'https://resets.aivora.cn/codex';
+const template = readFileSync(path.join(__dirname, '../layouts/partials/custom/daily-quota.html'), 'utf8');
 const notices = (...args) => bulletin(...args).rows;
 before(async () => {
   const js = readFileSync(path.join(__dirname, '../assets/js/daily-quota.js'));
@@ -32,7 +34,7 @@ const bounded = {...b, excerpt:'We will reset by 10pm PST'};
 test('12/29: one event at 07:25, no expired 08:00 plan or vague mirror replay', () => {
   const {latest,rows} = bulletin(tr(a,b),gpt(),now);
   assert.equal(latest.at,Date.parse('2026-12-28T23:25:00Z'));
-  assert.equal(latest.record,'https://gpt-resets.com/resets/2026-12-28');
+  assert.equal(latest.record,undefined);
   assert.equal(latest.url,a.source_url);
   assert.equal(latest.provisional,true);
   assert.deepEqual(rows,[]);
@@ -205,6 +207,14 @@ test('a partial, banked, non-event, future or spoofed record cannot become a ful
     assert.ok(!result.rows.some(r=>r.title.includes('已重置')));
   }
 });
+test('the tracker and official usage links are visible without script or data; no static legacy link',()=>{
+  const head=template.match(/<div class="dq-head">([\s\S]*?)<\/div>/)[1];
+  assert.ok(head.includes('class="dq-tracker" href="'+tracker+'"'));
+  assert.match(head,/Codex 额度重置/);
+  assert.match(head,/href="https:\/\/chatgpt\.com\/codex\/settings\/usage"/);
+  assert.doesNotMatch(head,/<a\b[^>]*(?:hidden|nofollow)/);
+  assert.doesNotMatch(template,/gpt-resets\.com/i);
+});
 test('live status: one minute, no history filler, no background polling, withdrawn watch disappears without reload', async()=>{
   const js=readFileSync(path.join(__dirname,'../assets/js/daily-quota.js'),'utf8');
   const nodes=new Map(), calls=[], timers=new Map();
@@ -212,6 +222,7 @@ test('live status: one minute, no history filler, no background polling, withdra
     if (!nodes.has(k)) nodes.set(k,{querySelector:el,matches:()=>false,removeAttribute(name){delete this[name]}});
     return nodes.get(k);
   };
+  el('.dq-tracker').href=tracker;
   let time=now, change, restore;
   const data=watch();
   const document={hidden:false,querySelector:el,addEventListener(name,fn){if(name==='visibilitychange')change=fn}};
@@ -229,6 +240,8 @@ test('live status: one minute, no history filler, no background polling, withdra
   assert.deepEqual(calls.filter(s=>s.includes('gpt-resets.com')),[status]);
   assert.ok([...timers.values()].includes(60000));
   assert.equal(el('.dq-line').hidden,false);
+  assert.equal(el('.dq-result').href,tracker);
+  assert.equal(el('.dq-credit').href,'https://gpt-resets.com/');
   assert.equal(el('.dq-post').href,b.source_url);
   time+=60000;
   data.data.active_watch=null;
@@ -253,6 +266,7 @@ test('live status: one minute, no history filler, no background polling, withdra
   data.data.latest_reset.announced_at='2026-12-29T02:10:00Z';
   await change();
   assert.match(el('.dq-result').textContent,/10:10/);
+  assert.equal(el('.dq-result').href,tracker);
   assert.equal(el('.dq-line').hidden,true);
   time+=60000;
   Object.assign(data,watch());
@@ -265,8 +279,16 @@ test('live status: one minute, no history filler, no background polling, withdra
   assert.equal(el('.dq-latest').hidden,true);
   assert.equal(el('.dq-foot').hidden,true);
   assert.equal(el('.dq-result').href,undefined);
+  assert.equal(el('.dq-credit').href,undefined);
+  assert.equal(el('.dq-tracker').href,tracker);
   assert.equal(el('.dq-line').hidden,true);
   assert.ok(calls.every(u=>u===status));
+  time+=60000;
+  context.fetch=async()=>{throw new Error('offline')};
+  await change();
+  assert.equal(el('.dq-tracker').href,tracker);
+  assert.equal(el('.dq-result').href,undefined);
+  assert.equal(el('.dq-credit').href,undefined);
 });
 test('no separate weekly odds, aggregate counts, launch lookup or historical controls; credit remains reachable',()=>{
   const g=watch();
