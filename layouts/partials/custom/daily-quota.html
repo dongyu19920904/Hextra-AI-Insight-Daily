@@ -4,35 +4,25 @@
 <section class="daily-quota" data-nosnippet aria-label="ChatGPT 与 Codex 额度动态">
   <div class="dq-head">
     <strong><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 5a10 10 0 0 0 0 14m14-14a10 10 0 0 1 0 14M8 8a6 6 0 0 0 0 8m8-8a6 6 0 0 1 0 8"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg>ChatGPT / Codex 额度动态</strong>
-    <small class="dq-updated"></small>
     <a href="https://chatgpt.com/codex/settings/usage" target="_blank" rel="noopener noreferrer">查用量 ↗</a>
   </div>
   <div class="dq-latest" hidden>
     <a class="dq-result" target="_blank" rel="noopener noreferrer"></a>
-    <span><span class="dq-ago"></span> · GPT Resets 全员重置记录 · <a class="dq-original" target="_blank" rel="noopener noreferrer"></a></span>
   </div>
-  <div class="dq-line">
-    <span class="dq-note">个人重置时间看 ChatGPT「设置 → 用量」，也可在 Codex 输入 /status。</span>
-    <a class="dq-post" hidden target="_blank" rel="noopener noreferrer"><b></b> <span></span> ↗</a>
-    <span class="dq-controls" hidden>
-      <button type="button" class="dq-play">暂停</button>
-      <button type="button" class="dq-next" aria-label="下一条额度消息"></button>
-    </span>
+  <div class="dq-line" hidden>
+    <a class="dq-post" target="_blank" rel="noopener noreferrer"><b></b> <span></span> ↗</a>
   </div>
-  <div class="dq-estimate" hidden>
-    <span><b>统计预测</b> <span class="dq-odds"></span></span>
-    <a href="https://gpt-resets.com/forecast" target="_blank" rel="noopener noreferrer">历史准确度 ↗</a>
-  </div>
-  <div class="dq-summary">
-    <span class="dq-stats" hidden></span>
-    <span class="dq-launch" hidden>最新重要发布：<a class="dq-product" target="_blank" rel="noopener noreferrer"></a> · <a href="https://gpt.si-launches.com/" target="_blank" rel="noopener noreferrer">GPT Launches</a> (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>)</span>
-  </div>
-  <div class="dq-foot">
-    <span class="dq-time">公开消息不代表个人到账</span>
-    <span class="dq-sources" hidden>
-      <span class="dq-mirror" hidden><span class="dq-credit"></span><a class="dq-source" rel="noopener noreferrer" target="_blank"></a></span>
-      <span class="dq-license" hidden>Data from <a href="https://gpt-resets.com/zh-CN" rel="noopener noreferrer" target="_blank">GPT Resets · 更多记录 ↗</a> (<a href="https://creativecommons.org/licenses/by/4.0/" rel="noreferrer" target="_blank">CC BY 4.0</a>)</span>
-    </span>
+  <div class="dq-foot" hidden>
+    <span>个人额度以用量页为准</span>
+    <details class="dq-sources">
+      <summary>来源与说明</summary>
+      <div>
+        <a class="dq-original" target="_blank" rel="noopener noreferrer" hidden></a>
+        <span class="dq-mirror" hidden>Data: <a class="dq-source" rel="noopener noreferrer" target="_blank"></a></span>
+        <span class="dq-license" hidden>Data from <a href="https://gpt-resets.com/" rel="noopener noreferrer" target="_blank">GPT Resets</a>（<a href="https://creativecommons.org/licenses/by/4.0/" rel="noreferrer" target="_blank">CC BY 4.0</a>，中文整理）</span>
+        <span class="dq-updated"></span>
+      </div>
+    </details>
   </div>
 </section>
 <script type="module" src="{{ $js.RelPermalink }}"></script>
