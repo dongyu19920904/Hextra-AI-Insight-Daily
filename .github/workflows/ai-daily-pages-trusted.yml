@@ -47,6 +47,10 @@ jobs:
           printf '%s  %s\n' 'cb077c25518c9263cd506baa2cec7016c41100b1ab4df1c93c110ff1718c98fc' "$archive" | sha256sum -c -
           tar -xzf "$archive" -C "$RUNNER_TEMP" hugo
 
+      - name: Read optional visitor counts as plain text
+        continue-on-error: true
+        run: node .github/ai-daily/visitor-counts.mjs
+
       - name: Build and check latest edition and archive
         env:
           RELEASE_DAY: ${{ steps.import.outputs.day }}
