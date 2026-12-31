@@ -219,13 +219,13 @@ test('live status: one minute, no history filler, no background polling, withdra
   const js=readFileSync(path.join(__dirname,'../assets/js/daily-quota.js'),'utf8');
   const nodes=new Map(), calls=[], timers=new Map();
   const el=k=>{
-    if (!nodes.has(k)) nodes.set(k,{querySelector:el,matches:()=>false,removeAttribute(name){delete this[name]}});
+    if (!nodes.has(k)) nodes.set(k,{querySelector:s=>el(k+' '+s),matches:()=>false,removeAttribute(name){delete this[name]}});
     return nodes.get(k);
   };
   el('.dq-tracker').href=tracker;
   let time=now, change, restore;
   const data=watch();
-  const document={hidden:false,querySelector:el,addEventListener(name,fn){if(name==='visibilitychange')change=fn}};
+  const document={hidden:false,querySelector:()=>({querySelector:el}),addEventListener(name,fn){if(name==='visibilitychange')change=fn}};
   const context={document,window:{addEventListener(name,fn){if(name==='pageshow')restore=fn}},
     Date:class extends Date{static now(){return time}},matchMedia:()=>({matches:false}),AbortController,
     setInterval(){},setTimeout(fn,ms){timers.set(fn,ms);return fn},clearTimeout(fn){timers.delete(fn)},
@@ -283,6 +283,27 @@ test('live status: one minute, no history filler, no background polling, withdra
   assert.equal(el('.dq-tracker').href,tracker);
   assert.equal(el('.dq-line').hidden,true);
   assert.ok(calls.every(u=>u===status));
+  // A following edition can have no plan/watch, but still has two current signals.
+  time=dec31;
+  Object.assign(data,lastOfYear());
+  await change();
+  assert.match(el('.dq-result').textContent,/12\/30 09:37/);
+  assert.equal(el('.dq-post b').textContent,'表态');
+  assert.match(el('.dq-extra span').textContent,/50%/);
+  assert.equal(el('.dq-odds').hidden,true);
+  assert.equal(el('.dq-estimate').hidden,false);
+  data.data.no_more_for_now=null;
+  time+=60000;
+  await change();
+  assert.equal(el('.dq-post b').textContent,'统计预测');
+  assert.equal(el('.dq-extra').hidden,true);
+  assert.equal(el('.dq-extra').href,undefined);
+  data.data.forecast=null;
+  time+=60000;
+  await change();
+  assert.equal(el('.dq-line').hidden,true);
+  assert.equal(el('.dq-estimate').hidden,true);
+  assert.equal(el('.dq-latest').hidden,false);
   time+=60000;
   context.fetch=async()=>{throw new Error('offline')};
   await change();
@@ -290,7 +311,59 @@ test('live status: one minute, no history filler, no background polling, withdra
   assert.equal(el('.dq-result').href,undefined);
   assert.equal(el('.dq-credit').href,undefined);
 });
-test('no separate weekly odds, aggregate counts, launch lookup or historical controls; credit remains reachable',()=>{
+// Reduced from the 12/31 status response. Neither a dated plan nor a watch was present.
+function lastOfYear() {
+  const id='2138086935554113935', author='thsottiaux', url='https://x.com/'+author+'/status/'+id;
+  const at='2026-12-30T01:37:03.000Z';
+  return {meta:{generated_at:'2026-12-31T02:47:39.126Z'}, data:{
+    checked_at:'2026-12-31T02:47:02.000Z', scheduled_reset:null, active_watch:null,
+    latest_reset:{...gpt().data.latest_reset,id,announced_at:at,source:{type:'x_post',author,url}},
+    no_more_for_now:{text:'Last one for a bit',author,tweet_url:url,observed_at:at},
+    forecast:{mode:'week',claim:0.5019739531679599,days:7,bound_days:7,by:'2027-01-07T02:47:39.125Z'}
+  }};
+}
+const dec31=Date.parse('2026-12-31T02:48:00Z');
+test('one reset, the distinct comment in its post and a rolling probability, even without a watch',()=>{
+  const g=lastOfYear();
+  const {latest,rows}=bulletin(null,g,dec31);
+  assert.equal(latest.url,g.data.latest_reset.source.url);
+  assert.deepEqual(rows.map(r=>r.label),['表态','统计预测']);
+  assert.match(rows[0].title,/Tibo.*短期内/);
+  assert.equal(rows[0].url,latest.url);
+  assert.equal(rows[1].url,'https://gpt-resets.com/');
+  assert.match(rows[1].title,/1月7日 11:00（北京）前重置概率约 50%/);
+  assert.match(template,/预测不是官方承诺/);
+  assert.deepEqual(notices(null,g,dec31+1800000),[]);
+  g.data.latest_reset=null;g.data.no_more_for_now=null;
+  assert.deepEqual(notices(null,g,dec31).map(x=>x.label),['统计预测']);
+});
+test('expired, inconsistent or unsupported estimates do not erase a valid comment and vice versa',()=>{
+  for(const invalid of [{claim:'50'},{claim:1.2},{claim:-0.2},{days:2},{mode:'other'},{bound_days:5},
+      {by:'2026-12-30T01:00:00Z'},{by:'2027-01-06T01:30:00Z'},{by:'not-a-timeZ'}]){
+    const g=lastOfYear();
+    Object.assign(g.data.forecast,invalid);
+    assert.deepEqual(notices(null,g,dec31).map(x=>x.label),['表态']);
+  }
+  for(const invalid of [{author:'other'},{tweet_url:a.source_url,observed_at:a.published_at},
+      {tweet_url:'https://x.com.example/thsottiaux/status/2138086935554113935'},{observed_at:'invalid'},{text:''}]){
+    const g=lastOfYear();
+    Object.assign(g.data.no_more_for_now,invalid);
+    assert.deepEqual(notices(null,g,dec31).map(x=>x.label),['统计预测']);
+  }
+});
+test('a more recent plan takes precedence over an earlier pause; a different card watch can coexist',()=>{
+  const g=watch();
+  g.data.no_more_for_now={tweet_url:a.source_url,observed_at:a.published_at,author:'thsottiaux',text:'Last one for a bit'};
+  assert.deepEqual(notices(null,g,now).map(x=>x.label),['预测']);
+  g.data.no_more_for_now=null;
+  g.data.latest_reset=null;
+  g.data.scheduled_reset={tweet_url:a.source_url,tweet_id:a.id,status:'pending',text:a.excerpt,
+    reset_type:'full',scheduled_for:'2026-12-29T12:00:00Z'};
+  assert.deepEqual(notices(null,g,now).map(x=>x.label),['预告']);
+  g.data.active_watch.reset_type='banked';
+  assert.deepEqual(notices(null,g,now).map(x=>x.label),['预告','预测']);
+});
+test('no untyped odds, aggregate counts, launch lookup or historical controls; credit remains reachable',()=>{
   const g=watch();
   g.data.forecast={by:'2027-01-05T11:31:56.690Z',claim:0.79};
   g.data.stats={total:88,avg_interval_days:5.4,longest_wait_days:67.7};

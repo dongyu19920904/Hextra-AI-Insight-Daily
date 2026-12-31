@@ -19,8 +19,9 @@
 .daily-quota .dq-head strong { display: inline-flex; align-items: center; gap: .4rem; }
 .daily-quota .dq-head a { line-height: max(1.6em, 24px); }
 .daily-quota :is(.dq-latest, .dq-line) { margin-top: .25rem; font-variant-numeric: tabular-nums; }
-.daily-quota :is(.dq-result, .dq-post) { color: var(--daily-cyber-text); font-weight: 600; text-wrap: pretty; }
-.daily-quota .dq-post b { color: var(--daily-cyber-yellow); margin-right: .25rem; }
+.daily-quota :is(.dq-result, .dq-line a) { color: var(--daily-cyber-text); font-weight: 600; text-wrap: pretty; }
+.daily-quota .dq-line a:not([hidden]) { display: block; width: fit-content; margin-top: .25rem; }
+.daily-quota .dq-line b { color: var(--daily-cyber-yellow); margin-right: .25rem; }
 .daily-quota .dq-foot { margin-top: .25rem; font-size: .8rem; }
 .daily-quota .dq-sources summary { cursor: pointer; color: var(--daily-cyber-cyan); min-height: 1.5rem; }
 .daily-quota .dq-sources[open] { flex-basis: 100%; }
@@ -32,5 +33,5 @@
   .daily-quota { padding: .6rem .7rem; font-size: .9rem; margin-top: -.5rem; }
   .daily-quota .dq-head { font-size: .83rem; }
   .daily-quota .dq-head strong { gap: .25rem; }
-  .daily-quota .dq-post span { white-space: pre-line; }
+  .daily-quota .dq-line span { white-space: pre-line; }
 }

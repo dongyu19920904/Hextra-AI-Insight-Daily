@@ -79,6 +79,32 @@ function currentReset(r, now) {
 const freshness = 30 * minute;
 const recent = (at, now) => fresh(Date.parse(at), now, freshness);
 
+// One post can announce the last reset AND say not to expect another soon.
+// Use the provider's structured signal, not a keyword search over past posts.
+function currentComment(signal, latest, now) {
+  if (!signal || typeof signal.text !== 'string' || !signal.text.trim() ||
+      !/^(thsottiaux|OpenAI|OpenAIDevs|OpenAICodex)$/i.test(signal.author) ||
+      typeof signal.observed_at !== 'string' || !signal.observed_at.endsWith('Z')) return;
+  const post = postInfo(signal.tweet_url, signal.tweet_id, signal.observed_at, now, 7 * day, signal.author);
+  if (!post || (latest && post.url !== latest.url && post.at <= latest.at)) return;
+  return {...post, label:'表态', title:post.author + '：短期内暂不再重置', until:post.at + 7 * day, source:'GPT Resets'};
+}
+
+// The rolling estimate is independent of a dated announcement or a watch.
+// Round only the statistical horizon up to the hour, as on GPT Resets.
+function weeklyForecast(f, asOf) {
+  if (f?.mode !== 'week' || f.days !== 7 || f.bound_days !== 7 ||
+      !Number.isFinite(f.claim) || f.claim < 0 || f.claim > 1 ||
+      typeof f.by !== 'string' || !f.by.endsWith('Z')) return;
+  const until = Date.parse(f.by);
+  if (!(Math.abs(until - asOf - 7 * day) < minute)) return;
+  const hour = 60 * minute;
+  const end = new Date(Math.ceil(until / hour) * hour + 8 * hour);
+  const date = (end.getUTCMonth()+1) + '月' + end.getUTCDate() + '日 ' + end.toISOString().slice(11,16);
+  return {label:'统计预测', title:date + '（北京）前重置概率约 ' + Math.round(f.claim * 100) + '%',
+    until, source:'GPT Resets', url:'https://gpt-resets.com/'};
+}
+
 // Secondary sources may supply a dated, still-open plan on a cold start.
 // Neither an old confirmation nor a vague "tomorrow" is a substitute.
 function fallback(token, feed, archive, now) {
@@ -128,17 +154,22 @@ export function bulletin(token, gpt, now, feed, archive) {
   const seen = new Set(typeof source === 'string' ? [source.split('/').pop()] : []);
   const after = Math.max(latest?.at || 0, Date.parse(data.latest_reset?.announced_at) || 0);
   const rows = [];
+  const kinds = new Set();
+  const comment = currentComment(data.no_more_for_now, latest, now);
   for (const [signal, scheduled] of [[data.scheduled_reset, true], [data.active_watch, false]]) {
     if (typeof signal?.tweet_url !== 'string') continue;
     const id = signal.tweet_url.split('/').pop();
     if (seen.has(id)) continue;
     seen.add(id);
     const row = prediction(signal, scheduled, now, after);
-    if (row) {
+    if (row && !kinds.has(signal.reset_type) && (!comment || row.at > comment.at)) {
       rows.push(row);
-      break;
+      kinds.add(signal.reset_type);
     }
   }
+  if (!rows.length && comment) rows.push(comment);
+  const odds = weeklyForecast(data.forecast, asOf);
+  if (odds) rows.push(odds);
   return {latest, rows, asOf, staleAt:Math.min(asOf, Date.parse(data.checked_at)) + freshness};
 }
 
@@ -155,19 +186,21 @@ async function readFeed(url) {
 
 function start(root) {
   const el = cls => root.querySelector('.dq-' + cls);
-  const post = el('post');
+  const slots = ['post', 'extra', 'odds'].map(el);
   let last = 0, busy = false, pollTimer, expiryTimer;
-  let latest, row, asOf, staleAt, newestSnapshot = 0, newestEvent = 0;
+  let latest, rows = [], asOf, staleAt, newestSnapshot = 0, newestEvent = 0;
   let mirrorsAt = 0, feed, archive, token;
 
   function render() {
     clearTimeout(expiryTimer);
     const now = Date.now();
-    if (now >= staleAt) latest = row = undefined;
-    if (row?.until <= now) row = undefined;
+    if (now >= staleAt) { latest = undefined; rows = []; }
+    rows = rows.filter(item => item.until > now);
+    const row = rows[0];
     const hasNews = !!(latest || row);
     el('latest').hidden = !latest;
     el('line').hidden = !row;
+    el('estimate').hidden = !rows.some(item => item.label === '统计预测' || item.label === '预测');
     el('foot').hidden = !hasNews;
     el('updated').textContent = asOf && hasNews ? '数据时间 ' + beijing(asOf) + '（北京）' : '';
     el('license').hidden = !(latest || row?.source === 'GPT Resets');
@@ -187,21 +220,25 @@ function start(root) {
       el('result').removeAttribute('href');
       el('original').removeAttribute('href');
     }
-    if (row) {
-      post.href = row.url;
-      post.querySelector('b').textContent = row.label;
-      post.querySelector('span').textContent = row.title.replace(' · 北京时间 ', ' ·\n北京时间 ');
-      if (row.source !== 'GPT Resets') {
-        el('source').href = urls[row.source];
-        el('source').textContent = row.source;
+    slots.forEach((post, i) => {
+      const item = rows[i];
+      post.hidden = !item;
+      if (item) {
+        post.href = item.url;
+        post.querySelector('b').textContent = item.label;
+        post.querySelector('span').textContent = item.title.replace(' · 北京时间 ', ' ·\n北京时间 ');
+      } else {
+        post.removeAttribute('href');
+        post.querySelector('b').textContent = post.querySelector('span').textContent = '';
       }
-    } else {
-      post.removeAttribute('href');
-      post.querySelector('b').textContent = post.querySelector('span').textContent = '';
+    });
+    if (row && row.source !== 'GPT Resets') {
+      el('source').href = urls[row.source];
+      el('source').textContent = row.source;
     }
     // Expire even when the next network request is still pending.
     if (hasNews && !document.hidden)
-      expiryTimer = setTimeout(render, Math.max(1, Math.min(staleAt, row?.until ?? Infinity) - now));
+      expiryTimer = setTimeout(render, Math.max(1, Math.min(staleAt, ...rows.map(item => item.until)) - now));
   }
 
   async function update() {
@@ -228,10 +265,11 @@ function start(root) {
         if (!next.asOf || next.asOf >= newestSnapshot) {
           if (next.asOf) newestSnapshot = next.asOf;
           if (next.latest && next.latest.at < newestEvent) {
-            latest = row = undefined;
+            latest = undefined;
+            rows = [];
           } else {
             latest = next.latest;
-            row = next.rows[0];
+            rows = next.rows;
             if (latest) newestEvent = latest.at;
           }
           asOf = next.asOf;
