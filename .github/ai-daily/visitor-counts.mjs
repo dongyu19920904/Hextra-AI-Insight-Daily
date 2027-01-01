@@ -29,13 +29,16 @@ export async function snapshot(id, request = fetch, now = Date.now) {
   });
   const stamp = Date.parse(response.headers.get('date'));
   if (response.status !== 200 || !Number.isFinite(stamp) || Math.abs(now() - stamp) > 300000) return [];
+  // The widget is a periodic export. The HTTP Date may already be the next day.
+  const generated = Date.parse(response.headers.get('last-modified'));
+  if (!Number.isFinite(generated) || generated > stamp || stamp - generated > 30 * 60000) return [];
   let size = 0, chunks = [];
   for await (const part of response.body) {
     size += part.length;
     if (size > 65536) return [];
     chunks.push(part);
   }
-  return visitorRows(Buffer.concat(chunks).toString('utf8'), stamp);
+  return visitorRows(Buffer.concat(chunks).toString('utf8'), generated);
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
@@ -47,6 +50,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
       await mkdir('data', {recursive: true});
       await writeFile('data/dailyVisitors.json', JSON.stringify({rows}), {flag: 'wx'});
     }
+    if (!rows.length) console.warn('::warning::No verified visitor counts in the daily report; footer hidden.');
     console.log('Visitor rows: ' + rows.length);
   } catch {
     console.warn('Visitor snapshot unavailable; continuing without counts.');

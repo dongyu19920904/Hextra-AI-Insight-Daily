@@ -1,5 +1,27 @@
 <link rel="preload" href="/fonts/daily/rajdhani-700-latin.woff2" as="font" type="font/woff2" crossorigin="anonymous" fetchpriority="high">
 <meta name="referrer" content="no-referrer-when-downgrade">
+
+{{- /* Collect page views only. A changed SDK must fail closed, never fall back to an unpinned link. */ -}}
+{{- if and hugo.IsProduction site.Params.la51Id -}}
+<script id="daily-visitor-collector">
+(() => {
+  if (location.origin !== 'https://news.aivora.cn' || self !== top ||
+      navigator.globalPrivacyControl || navigator.doNotTrack === '1' || window.LA) return;
+  if (document.getElementById('daily-visitor-sdk')) return;
+  const sdk = document.createElement('script');
+  sdk.id = 'daily-visitor-sdk';
+  sdk.async = true;
+  if (!('integrity' in sdk)) return;
+  const id = {{ site.Params.la51Id }};
+  sdk.integrity = 'sha384-HNReZdZVHZWs8i+ipxd+I4fvsb1z6BkdOG8K4nCWFp4/yyirvrhg4Hfo+XO6J5jC';
+  sdk.crossOrigin = 'anonymous';
+  sdk.referrerPolicy = 'strict-origin';
+  sdk.src = 'https://sdk.51.la/js-sdk-pro.min.js';
+  sdk.onload = () => window.LA?.init?.({ id, ck: id, autoTrack: false, screenRecord: false, hashMode: false });
+  document.head.appendChild(sdk);
+})();
+</script>
+{{- end -}}
 {{- $dailyImage := partial "utils/daily-image.html" . -}}
 {{- $socialImage := $dailyImage | default ("images/logo-dark.png" | absURL) -}}
 <meta name="twitter:image" content="{{ $socialImage }}">

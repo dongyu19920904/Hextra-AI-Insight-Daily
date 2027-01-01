@@ -30,7 +30,7 @@ test('fixed HTTPS, no redirect or credentials, deadline, no stale or oversized o
     assert.equal(url,'https://v6-widget.51.la/v6/'+id+'/quote.js?theme=0&f=12');
     assert.equal(opts.redirect,'error'); assert.equal(opts.credentials,'omit');
     assert.ok(opts.signal instanceof AbortSignal);
-    return new Response(text,{status,headers:{Date:new Date(date).toUTCString()}});
+    return new Response(text,{status,headers:{Date:new Date(date).toUTCString(), 'Last-Modified': new Date(date).toUTCString()}});
   };
   assert.deepEqual(await snapshot(id,make(body),()=>stamp),expected);
   assert.deepEqual(await snapshot('../',()=>assert.fail('no network')),[]);
@@ -38,19 +38,33 @@ test('fixed HTTPS, no redirect or credentials, deadline, no stale or oversized o
     assert.deepEqual(await snapshot(id,request,()=>stamp),[]);
   }
 });
+test('a new fetch does not make an old report current across Beijing midnight', async () => {
+  const {snapshot} = await api;
+  const read = generated => snapshot(id, async () => new Response(body,{headers:{
+    Date:new Date(stamp).toUTCString(), 'Last-Modified':generated
+  }}),()=>stamp);
+  assert.deepEqual(await read('Thu, 31 Dec 2026 15:55:09 GMT'),[
+    {date:'2026-12-31',uv:32,until:'23:55'}, {date:'2026-12-30',uv:231}
+  ]);
+  for(const when of ['invalid','Thu, 31 Dec 2026 15:00:00 GMT','Thu, 31 Dec 2026 16:10:00 GMT']){
+    assert.deepEqual(await read(when),[]);
+  }
+});
 test('footer: plain text only, SDK restricted to production without event or screen tracking', () => {
   const footer = fs.readFileSync('layouts/partials/custom/footer.html','utf8');
   const head = fs.readFileSync('layouts/partials/custom/head-end.html','utf8');
   assert.doesNotMatch(footer+head,/LA-DATA-WIDGET|v6-widget|quote\.js|LA_COLLECT/);
   assert.doesNotMatch(footer.split('class="daily-visitors"')[1].split('</div>')[0], /<a\b|href|onclick|script|safeHTML/);
-  const script = footer.match(/<script id="daily-visitor-collector">([\s\S]*?)<\/script>/)[1]
+  assert.doesNotMatch(footer,/daily-visitor-collector/);
+  const script = head.match(/<script id="daily-visitor-collector">([\s\S]*?)<\/script>/)[1]
     .replace('{{ site.Params.la51Id }}',JSON.stringify(id));
   const page = (origin,navigator={},framed=false,sri=true) => {
     const self={}, sdk=[], args=[];
     const context={self,top:framed?{}:self,location:{origin},navigator,window:{},
-      document:{createElement:()=>sri?{integrity:''}:{},head:{appendChild(s){sdk.push(s)}}}};
+      document:{getElementById:id=>sdk.find(s=>s.id===id),createElement:()=>sri?{integrity:''}:{},head:{appendChild(s){sdk.push(s)}}}};
     runInNewContext(script,context);
     context.window.LA={init(o){args.push({...o})}};
+    runInNewContext(script,context);
     if (sdk[0]) sdk[0].onload();
     return {sdk,args};
   };
@@ -61,6 +75,9 @@ test('footer: plain text only, SDK restricted to production without event or scr
   assert.equal(result.sdk.length,1);
   assert.match(result.sdk[0].integrity,/^sha384-[\w+/]{64}$/);
   assert.equal(result.sdk[0].src,'https://sdk.51.la/js-sdk-pro.min.js');
+  assert.equal(result.sdk[0].id,'daily-visitor-sdk');
+  assert.equal(result.sdk[0].async,true);
+  assert.equal(result.sdk[0].referrerPolicy,'strict-origin');
   assert.equal(result.sdk[0].crossOrigin,'anonymous');
   assert.deepEqual(result.args,[{id,ck:id,autoTrack:false,screenRecord:false,hashMode:false}]);
 });
