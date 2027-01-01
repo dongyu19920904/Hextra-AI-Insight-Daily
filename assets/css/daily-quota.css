@@ -13,12 +13,12 @@
   font-variant-numeric: tabular-nums;
 }
 .daily-quota [hidden] { display: none !important; }
-.daily-quota :is(.dq-head, .dq-head strong, .dq-latest, .dq-foot, .dq-sources > div) {
+.daily-quota :is(.dq-head, .dq-head strong, .dq-caption, .dq-stamp, .dq-foot, .dq-sources > div) {
   display: flex;
   align-items: center;
   gap: .5rem;
 }
-.daily-quota :is(.dq-head, .dq-foot) {
+.daily-quota :is(.dq-head, .dq-caption, .dq-foot) {
   justify-content: space-between;
   flex-wrap: wrap;
   row-gap: .25rem;
@@ -39,14 +39,14 @@
 .daily-quota .dq-line {
   display: grid;
   gap: .25rem;
-  margin-top: .8rem;
+  margin-top: .4rem;
 }
 .daily-quota .dq-line a {
   display: grid;
   grid-template-columns: 4.2rem minmax(0, 1fr) auto;
   align-items: center;
   gap: .8rem;
-  padding: .6rem .75rem;
+  padding: .45rem .25rem;
   border-radius: .55rem;
   color: var(--daily-cyber-text);
   text-wrap: balance;
@@ -60,33 +60,43 @@
   color: var(--dq-accent);
   background: var(--daily-cyber-cyan-soft);
 }
-.daily-quota .dq-post {
-  background: var(--daily-cyber-yellow-soft);
-  font-weight: 600;
-}
 .daily-quota .dq-post b {
   color: var(--daily-cyber-yellow);
   background: var(--daily-cyber-yellow-soft);
 }
-.daily-quota :is(.dq-line a, .dq-result)::after {
+.daily-quota .dq-line a::after {
   content: "↗";
   color: var(--dq-accent);
   font-weight: 500;
 }
 .daily-quota .dq-latest {
-  margin: .6rem 0 .3rem;
-  font-size: .9rem;
+  margin-top: .8rem;
+  padding: .75rem clamp(.7rem, 3cqi, 1rem);
+  border-radius: .6rem;
+  background: var(--daily-cyber-cyan-soft);
+  font-size: .875rem;
+  color: var(--daily-cyber-text-soft);
 }
-.daily-quota .dq-latest svg { flex: none; }
+.daily-quota .dq-caption strong,
+.daily-quota .dq-original { color: var(--dq-accent); }
+.daily-quota .dq-original { display: inline-block; line-height: 1.8; }
+.daily-quota .dq-verification { font-size: .8125rem; }
+.daily-quota .dq-stamp {
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0 .8rem;
+  margin: .12rem 0;
+}
 .daily-quota .dq-result {
-  display: flex;
-  flex: 1;
-  justify-content: space-between;
-  padding-inline-end: .75rem;
-  gap: .5rem;
-  align-items: center;
-  min-height: 2rem;
-  text-wrap: balance;
+  font-size: clamp(1.375rem, 4.6cqi, 1.7rem);
+  font-weight: 750;
+  line-height: 1.35;
+  color: var(--daily-cyber-text);
+  white-space: nowrap;
+}
+.daily-quota .dq-age {
+  font-size: .84rem;
+  white-space: nowrap;
 }
 .daily-quota .dq-foot {
   margin-top: .65rem;

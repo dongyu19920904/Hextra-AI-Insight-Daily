@@ -210,12 +210,20 @@ function start(root) {
     el('mirror').hidden = !row || row.source === 'GPT Resets';
     el('original').hidden = !latest;
     if (latest) {
-      const what = {full:latest.provisional ? '重置记录' : '全员已重置', partial:'部分额度重置', banked:'发放重置卡'}[latest.kind];
+      const what = {full:'最近一次全员重置', partial:'最近一次部分额度重置', banked:'最近一次发放重置卡'}[latest.kind];
+      const minutes = Math.floor((now - latest.at) / minute);
+      const age = minutes < 1 ? '刚刚' : minutes < 60 ? minutes + ' 分钟前'
+        : minutes < 1440 ? Math.floor(minutes / 60) + ' 小时前' : Math.floor(minutes / 1440) + ' 天前';
+      el('kind').textContent = 'Codex ' + what;
+      el('verification').hidden = !latest.provisional;
       el('result').href = el('tracker').href;
-      el('result').textContent = 'Codex ' + what + ' · ' + beijing(latest.at) + '（北京）';
+      el('result').textContent = beijing(latest.at);
+      el('age').textContent = '北京时间 · ' + age;
       el('original').href = latest.url;
-      el('original').textContent = latest.author + ' 原帖 ↗' + (latest.provisional ? '（暂定记录）' : '');
+      el('original').textContent = '来源：' + latest.author + ' 原帖 ↗';
     } else {
+      el('kind').textContent = el('age').textContent = '';
+      el('verification').hidden = true;
       el('result').textContent = el('original').textContent = '';
       el('result').removeAttribute('href');
       el('original').removeAttribute('href');

@@ -215,6 +215,16 @@ test('the tracker and official usage links are visible without script or data; n
   assert.doesNotMatch(head,/<a\b[^>]*(?:hidden|nofollow)/);
   assert.doesNotMatch(template,/gpt-resets\.com/i);
 });
+test('latest reset, source and verification precede forecasts in reading and tab order',()=>{
+  const order=['dq-head','dq-latest','dq-kind','dq-verification','dq-result','dq-age','dq-original','dq-line','dq-post','dq-foot'];
+  let offset=-1;
+  for(const name of order){
+    const pos=template.indexOf('class="'+name+'"');
+    assert.ok(pos>offset,name); offset=pos;
+  }
+  assert.equal(template.match(/class="dq-original"/g).length,1);
+  assert.match(template,/自动收录 · 待复核/);
+});
 test('live status: one minute, no history filler, no background polling, withdrawn watch disappears without reload', async()=>{
   const js=readFileSync(path.join(__dirname,'../assets/js/daily-quota.js'),'utf8');
   const nodes=new Map(), calls=[], timers=new Map();
@@ -241,6 +251,11 @@ test('live status: one minute, no history filler, no background polling, withdra
   assert.ok([...timers.values()].includes(60000));
   assert.equal(el('.dq-line').hidden,false);
   assert.equal(el('.dq-result').href,tracker);
+  assert.equal(el('.dq-kind').textContent,'Codex 最近一次全员重置');
+  assert.equal(el('.dq-result').textContent,'12/29 07:25');
+  assert.equal(el('.dq-age').textContent,'北京时间 · 4 小时前');
+  assert.equal(el('.dq-verification').hidden,false);
+  assert.equal(el('.dq-original').textContent,'来源：Tibo 原帖 ↗');
   assert.equal(el('.dq-credit').href,'https://gpt-resets.com/');
   assert.equal(el('.dq-post').href,b.source_url);
   time+=60000;
@@ -277,6 +292,10 @@ test('live status: one minute, no history filler, no background polling, withdra
   data.data.checked_at='2026-12-29T01:00:00Z';
   await change();
   assert.equal(el('.dq-latest').hidden,true);
+  assert.equal(el('.dq-kind').textContent,'');
+  assert.equal(el('.dq-age').textContent,'');
+  assert.equal(el('.dq-verification').hidden,true);
+  assert.equal(el('.dq-original').href,undefined);
   assert.equal(el('.dq-foot').hidden,true);
   assert.equal(el('.dq-result').href,undefined);
   assert.equal(el('.dq-credit').href,undefined);
@@ -296,6 +315,8 @@ test('live status: one minute, no history filler, no background polling, withdra
   time+=60000;
   await change();
   assert.equal(el('.dq-post b').textContent,'统计预测');
+  assert.equal(el('.dq-age').textContent,'北京时间 · 1 天前');
+  assert.equal(el('.dq-latest').hidden,false);
   assert.equal(el('.dq-extra').hidden,true);
   assert.equal(el('.dq-extra').href,undefined);
   data.data.forecast=null;
@@ -304,6 +325,16 @@ test('live status: one minute, no history filler, no background polling, withdra
   assert.equal(el('.dq-line').hidden,true);
   assert.equal(el('.dq-estimate').hidden,true);
   assert.equal(el('.dq-latest').hidden,false);
+  for (const [kind,label] of [['partial','部分额度重置'],['banked','发放重置卡']]) {
+    time+=60000;
+    const stamp=new Date(time-60000).toISOString();
+    data.data.checked_at=data.meta.generated_at=new Date(time).toISOString();
+    Object.assign(data.data.latest_reset,{id:'2138086935554113935',announced_at:stamp,verification:'confirmed',reset_type:kind});
+    await change();
+    assert.equal(el('.dq-kind').textContent,'Codex 最近一次'+label);
+    assert.equal(el('.dq-age').textContent,'北京时间 · 1 分钟前');
+    assert.equal(el('.dq-verification').hidden,true);
+  }
   time+=60000;
   context.fetch=async()=>{throw new Error('offline')};
   await change();
