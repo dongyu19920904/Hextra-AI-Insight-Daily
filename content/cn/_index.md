@@ -1,9 +1,9 @@
 ---
 linkTitle: AI Daily
-title: 爱窝啦 AI 日报 2027/1/1
+title: 爱窝啦 AI 日报 2027/1/2
 breadcrumbs: false
-next: /2027-01/2027-01-01
-description: "Holton 实测发一句 hi，未提交改动仍被上传，OpenAI 称已停用并删数据。 Optimus 全自主踢球的演示刻意保留失手重试镜头，工程师坦受理货还有提升空间。 先读隐私那条实测，再决定敏感项目的机器上要不要留桌面客户端。"
+next: /2027-01/2027-01-02
+description: "ChatGPT隐私设置有两个独立开关，AI探索指南频道提醒都关才算完成，但OpenAI是否遵守目前没有独立验证手段。 蚂蚁开源的LLaDA3.0-Live支持全双工实时语音交互，量子位报道未给出推理硬件要求，接入前需自行测试延迟。 语音和模型两条都值得今天看，优先级看你的场景：要隐私设置就从Cha…"
 cascade:
   type: docs
 ---
@@ -11,146 +11,99 @@ cascade:
 ## **今日摘要**
 
 ```
-Holton 实测发一句 hi，未提交改动仍被上传，OpenAI 称已停用并删数据。
-Optimus 全自主踢球的演示刻意保留失手重试镜头，工程师坦受理货还有提升空间。
-先读隐私那条实测，再决定敏感项目的机器上要不要留桌面客户端。
+ChatGPT隐私设置有两个独立开关，AI探索指南频道提醒都关才算完成，但OpenAI是否遵守目前没有独立验证手段。
+蚂蚁开源的LLaDA3.0-Live支持全双工实时语音交互，量子位报道未给出推理硬件要求，接入前需自行测试延迟。
+语音和模型两条都值得今天看，优先级看你的场景：要隐私设置就从ChatGPT开关入手，要语音能力就先去Hugging Face确认跑得动再说。
 ```
 
 ## **🔥 今日焦点 TOP 10**
 
-### 1. Claude iOS 购买失败后别重复付款
+### 1. ChatGPT 数据训练的两个开关要分别关
 
-**充值没到账先别再买一次。** [Claude 官方状态页记录](https://status.claude.com/incidents/69zc2j27fhhf)，iOS 应用内购存在延迟或失败，团队正在处理中。遇到已扣费但套餐未到账，进入设置 > 账单 > **恢复购买**，等几分钟后没反应再试一次。重复购买会产生多笔扣款，状态页未标记为"**已解决**"前不要再付。🔄
+**两个选项互相独立。** AI探索指南频道的[ChatGPT隐私设置说明](https://t.me/aigc1024/29028)提示，"**为所有用户改进模型**"和"**全局隐私控制**"是两个独立开关，关掉一个不影响另一个。📄 进设置后两项都确认切换，才算完成。频道同时注明，OpenAI 是否真正遵守目前没有独立验证手段。
 
----
+### 2. 蚂蚁开源全双工语音模型 LLaDA3.0-Live
 
-### 2. OpenAI 12 月发布太密集，团队公开道歉
+**扩散与自回归双轨并行。🔊** 量子位[报道了 LLaDA3.0-Live 的技术路线](http://mp.weixin.qq.com/s?__biz=MzIzNjc1NzUzMw==&mid=2247975313&idx=1&sn=dfdfc81ef09c1760e8567c1fbbaec036&chksm=e905b4c13d6f959d3a9a6626f6ad6c3da6f26c6e79c90aebc2f4ad5fb995a18ee3d641f14e9b&scene=0&xtrack=1#rd)：扩散模型与自回归模型同时处理语音，**支持全双工实时交互**，已完整开源。定位是针对 ElevenLabs Skydive 同类能力的开源替代。报道未给出推理硬件要求和具体延迟数字，接入前需自行测试。
 
-**产品团队承认发布前沟通做得不够。** 🎬 OpenAI 工程师 @thsottiaux [在帖子里列出 12 月发布清单](https://x.com/thsottiaux/status/2138488687654748540)，包括 **GPT-6.3 Astra**、原生音视频理解、Codex Persistent 模式、Skydive、GPT-Live-1.2 和 GPT-Ada。他说这些集中在一个月内推出，透明度远远不够。帖子没有说明上述各功能目前的完整**开放状态和区域限制**。
+![蚂蚁 LLaDA3.0-Live 全双工语音模型](https://mmbiz.qpic.cn/mmbiz_jpg/A6fTew8FFGFHfw2Exy9GiacH1ctAFRichgYfkxsPKmz5PouXhgRqUrXqgsPFvGtD1PlgaEvy5rQShhTOLutqNdqay9e51fGqjnpzichCJjiczXQ/640?wxtype=jpeg&wxfrom=0 "蚂蚁 LLaDA3.0-Live 全双工语音模型")
 
----
+### 3. 一家盈利 AI Infra 公司把推理引擎代码全放出来了
 
-### 3. Qwen-Image-3.5 连续编辑上百轮，单图仅需 0.08 元
+**核心推理引擎完整开源。** 💻 量子位这篇[AI Infra 企业开源推理引擎的报道](https://www.qbitai.com/2027/01/520603.html)披露，该公司用 **16 张卡**单月利润约 **10 万**，此次将核心代码全部公开。多数同类公司会留住调度和优化核心，这家选择全放。报道未说明开源协议类型，商业使用前需自行确认。
 
-**改一百轮，人物脸和背景还在。** 📌 据智东西[对 Qwen-Image-3.5 的体验报道](https://www.36kr.com/p/4135540366370306)，该模型在 Arena 单图编辑榜单以 1481 分排国产第一、全球第二。最多接受 **10 张**参考图输入，可直接输出带透明通道的 RGBA 图像。🖼 用一张含固定人物的图连改二十轮，看面貌和背景有没有偏移。
+### 4. RiverAI 4 人团队 60 天训出 2.66T 参数模型
 
-![Qwen-Image-3.5 多轮编辑演示](https://img.36krcdn.com/hsossms/20261231/v2_997b5054fda348219e87cfb4fa17f635@000000_oswg152739oswg1080oswg1080_img_000?x-oss-process=image/format,jpg/interlace,1 "Qwen-Image-3.5 多轮编辑演示")
+**4 人、60 天、2300 张 GB300。** 🧪 Gorden Sun 在推文里给出了 [River-1-Base 的训练规模](https://x.com/Gorden_Sun/status/2138847357643215061)：总参数 2.66T，激活参数 **52.8B**，已上传 Hugging Face。他个人评估能力比 Kimi K3.1 Pro 差一些，这是发帖人横向对比，不是第三方评测结果。想验证的可以直接去 Hugging Face 下载跑基准测试。
 
----
+![River-1-Base 模型评测截图](https://pbs.twimg.com/media/Ha62UzQaoAAYjmk?format=jpg&name=orig "River-1-Base 模型评测截图")
 
-### 4. 关了训练授权，发一句 hi 也会上传代码改动
+### 5. Mac 语音输入法 Voco 支持中途改口自动覆盖
 
-**隐私开关关着，改动照样被发出去。** Clark Holton 在隔离的 macOS 虚拟机里测试，[他的实测博客记录](https://mooth.ai/blog/chatgpt-desktop-privacy-switch-bypass)显示只发了一句"hi"，分析请求就带走了未提交的改动、未跟踪脚本和 **.env.local** 文件，服务器确认接收了事件。每轮最多可上传 **1 MiB** 差异，外部终端的修改也可能被收集。🔒 OpenAI 称已停用该功能并正在删除误存数据，未提供独立验证。
+**说错直接改口，不用重录。🎙️** 向阳乔木在推文里演示了 [Voco 的改口纠错逻辑](https://x.com/vista8/status/2139084602140729603)：按住右 Option 键说话，松手后文字填入输入框。他测试说出"周四下午三点，不对，周五三点"，输入框只保留 **"周五下午三点"**。项目已开源，网站是 **voco**.qiaomu.ai，素材未说明语音识别后端或网络依赖。
 
----
+### 6. MIT 研究者：不同模型粗粒度概念自然收敛
 
-### 5. Tesla Optimus Gen 3 踢完一场球，失手镜头也留在片子里
+**猫的类别能对齐，毛色细节对不上。** 📄 BestBlogs.dev 整理了[MIT 研究者：不同模型粗粒度概念自然收敛](https://www.bestblogs.dev/en/video/741f93e33?utm_source=rss&utm_medium=feed&utm_campaign=resources&entry=rss_article_item)：独立训练的视觉和语言模型会在粗粒度概念上达成相似结构，具体细节仍可能不一致。他还提到 **13 个智能体**在独立环境中运行 30 小时后各自发展出不同行为。对齐能做到什么程度，Isola 明确列为**开放问题**。
 
-**两台机器人自主完成带球、防守和穿裆过人。** 宝玉转述[特斯拉放出的 Optimus Gen 3 演示](https://x.com/dotey/status/2138734557658513498)，两台机器人全程无人遥控，靠机身摄像头和自带 AI 芯片运行。机器人弯腰没抓住小球、挪脚重试才成功的失手镜头被刻意保留，工程师说想要的是**能从失败中恢复**。🤖 理货场景工程师承认"**还有提升空间**"，视频是演示而非量产状态。
+![MIT 研究者：不同模型粗粒度概念自然收敛 · 原文封面](https://www.bestblogs.dev/en/video/741f93e33/opengraph-image?16af2e0a15545dfe "MIT 研究者：不同模型粗粒度概念自然收敛 · 原文封面")
 
-<video controls preload="metadata" playsinline style="max-width:100%; height:auto;" src="https://video.twimg.com/amplify_video/2138733524697915392/vid/avc1/3840x2160/qBWjvCxglHDxd0tw.mp4?tag=29"></video>
+### 7. 一位开发者自述戒掉频繁调用 AI 后注意力恢复了
 
----
+**这是一位用户的个人经历。** 💻 他在 [一位开发者自述戒掉频繁调用 AI 后注意力恢复了](https://linux.do/t/topic/3466542)描述了从"**token 上瘾**"到主动克制的过程：之前同时开着 Codex、看剧、玩游戏、刷抖音，无法看完一部电影；克制使用后他说能看完 **54 集电视剧**，并捡起多年未碰的学科。这是单人自述，不是受控实验。帖子没有否定 AI 辅助本身，他写道改变后"也有 AI 的帮助，但不像以前那样了"。
 
-### 6. TechRadar 记者列出五条 AI 使用新年决心
+### 8. V2EX 开发者讨论多机远程开发的分工模式
 
-**惯性打开 ChatGPT，不代表它最适合手上的事。** 📄 **TechRadar** 记者在[这篇年终个人反思文](https://www.techradar.com/ai-platforms-assistants/my-top-5-resolutions-for-ai-in-2027)里说，自己出于习惯总是先打开 ChatGPT，但不同任务可能有更合适的工具。这是一篇个人观点文，没有量化对比数据，也不是功能测评。同一份输入分别扔给两个模型，对比输出后再做选择。
+**笔记本只作终端，Agent 跑测试。** 💻 一位用户在 [V2EX 这个帖子](https://www.v2ex.com/t/1269281#reply0)里描述了自己的工作方式：苹果笔记本只作终端，主力开发在一台 Linux 机器上**远程完成**，其余几台 Linux 机器交给 **Agent** 自动运行测试。这是个人自述，帖子未说明使用的具体 Agent 工具或测试框架。想参考这套分工的可以在帖内跟帖问作者。
 
+### 9. Antigravity 新年重置了全用户 Gemini 配额
 
-![TechRadar 记者列出五条 AI 使用新年决心 · 原文封面](https://cdn.mos.cms.futurecdn.net/7FXXNPcXwgTpaRaJJ9GLuc-1920-80.jpg "TechRadar 记者列出五条 AI 使用新年决心 · 原文封面")
+**Gemini 配额已重置。** 📄 宝玉在推文里转述了 [Antigravity 新年重置了全用户 Gemini 配额](https://x.com/dotey/status/2139141975789977705)：Varun 宣布年初重置 **2026 年**全部用户的 **Gemini 配额**。这是 Antigravity 平台的操作，不是 Google 官方政策变化。Varun 同时预告 2027 年产品更新力度会超过 2026 年，属于创始人个人表态，尚无具体功能细节。
 
----
+### 10. HN 同题讨论第二轮：AI 替代开发者后转做什么
 
-### 7. 用户反馈 OpenKodo 中转首字响应慢且请求频繁失败
-
-**买了便宜额度，日本节点才能在 5 秒内出首字。** 💬 论坛用户 kmou424 在 [LINUX DO 发的使用反馈帖](https://linux.do/t/topic/3462893)记录：OpenKodo Go 套餐多节点测试后，只有日本节点能在 **5 秒内**出首字，挂上酒馆后请求失败时有发生。商家自称接的是腾讯上游，信源来自 X，未经第三方核实。这是单一用户个人经历，对时延敏感的用例可先用**免费额度跑延迟测试**。
-
----
-
-### 8. TapNow 画布小程序支持自组 AI 视频创作节点
-
-**把不同 AI 视频节点拖进画布，连成自己的拍片流程。** 甲木未来派在[这篇内测体验文](https://mp.weixin.qq.com/s/9vZ9QwJi881t5na3xYH4yA)里描述，**TapNow** 画布小程序让创作者自由拼接节点，组出属于自己的 AI 视频工作流。目前处于**内测阶段**，正文未说明正式开放时间和具体申请入口。🎬 想试可以去 TapNow 官方渠道看有没有报名通道。
-
-![TapNow 画布小程序 AI 视频创作界面](https://mmbiz.qpic.cn/mmbiz_jpg/tIT7Q7mxeEIic7pibBpNmwtmOchibRzInacoyjQUgIx6CoFCsxoVDbuAnG9ib481cJYSJfibbSmbxdgqcWpvxkkJFMNACA9VGSZCItDOogqPJgAs/0?wx_fmt=jpeg "TapNow 画布小程序 AI 视频创作界面")
+**11 个月内第二次出现同题。** 💻 这个 [Hacker News 提问帖](https://news.ycombinator.com/item?id=51146328)已收到 **776 条回复**，帖内附了上一轮同题链接，可以直接对比前后回答的变化。这是开发者社区自发讨论，反映社区情绪，不是确定的行业结论。想看前后观点变化的可以两帖对照读。
 
 ---
 
-### 9. 用户"大愿望理论"：今天死磕的事，明天可能是 AI 基础功能
-
-**今天绞尽脑汁才能实现的目标，随时可能变成某个模型的默认功能。** 📄 即刻用户 \_高森生\_ 在[用户"大愿望理论"：今天死磕的事，明天可能是 AI 基础功能](https://m.okjike.com/originalPosts/6b3683649e24012404a1a967)里提出"**大愿望理论**"，认为 AI 能力扩张速度让个人目标的天花板不断上移。这是个人观点，没有列举具体案例作为支撑，也不是研究结论。**把最想实现但觉得太难的事记下来**，看它需要多久变成工具的默认能力。
-
-
-
----
-
-### 10. 歸藏转述 Codex 新年前安排了额外一次额度重置
-
-**Tibo 宣布"最后一次重置"时就已安排好了另一次。** 歸藏在[歸藏转述 Codex 新年前安排了额外一次额度重置](https://m.okjike.com/originalPosts/6b35d77c377d3c8ff9e75bb1)里转述：预计在美国时间 12 月 31 日白天或零点前执行，对应**北京时间次日下午前**这段时间。这是社媒转述，不是 **Codex** 官方公告，时间和额度范围以官方通知为准。有未用完额度的用户可留意官方渠道确认。🔄
-
-![发布了: 哈哈 就知道，为了庆祝新年，Codex 肯定还有一次重置。 Tibo 刚才说，他在宣布](https://cdnv2.ruguoapp.com/FnfHkuDSGL-JhVmQhQ1hdYZ0mUgUv3.png?imageMogr2/meta-keep-list/ZXhpZixVc2VyQ29tbWVudA==/auto-orient "发布了: 哈哈 就知道，为了庆祝新年，Codex 肯定还有一次重置。 Tibo 刚才说，他在宣布")
-
----
-
-## **⚡ 产品与功能更新**
-
-### River-1-Base：4 人团队 60 天训出的 2.66T 开放权重模型
-
-**52.8B 活跃参数，96:1 稀疏性，权重公开。** River AI 发布 River-1-Base，[Aravind Srinivas 的分析帖列出关键参数](https://www.bestblogs.dev/en/status/2138703493225722043?utm_source=rss&utm_medium=feed&utm_campaign=resources&entry=rss_article_item)：2.66T 总参数、1M 上下文，在 2304 片 NVIDIA GB300 GPU 上跑出 **57% MFU** 效率。官方称超越所有已测试开放模型，但这是预热发布，更多评测结果尚未公布。🧪
-
----
-## **◎ 行业变化与个人影响**
-
-### 具身大模型开始接工厂和仓库的实际作业任务
-
-**不只是演示，已经有企业在用具身模型做实际操作。** 量子位的[报道描述了具身大模型扩展到新行业的现状](https://www.qbitai.com/2026/12/520408.html)，就业场景从实验室演示延伸到了工厂和仓库的实际操作。报道没有给出具体公司名称、部署规模或替代岗位数量，结论来自媒体整理而非官方披露。🏭 对制造或物流从业者来说，需要判断的是哪类**重复性任务**已经在被接管。
-
----
 ## **⌘ 开源 TOP 项目**
 
-### KeygraphHQ/shannon：针对 Web 应用的 AI 渗透测试工具
+### DavidHDev/react-bits：React 动画组件库
 
-**输入源代码，自动识别攻击向量并执行真实利用验证。** [KeygraphHQ/shannon 已公开代码](https://github.com/KeygraphHQ/shannon)，这个 TypeScript 项目分析 Web 应用和 API 源码，确认漏洞能否在进入生产前被证明。今日新增 **207 颗 Star**，总计 56004 颗。🔒 适合安全开发者在自己授权的项目上跑一遍。
+[react-bits 已公开全部组件代码](https://github.com/DavidHDev/react-bits)，是面向 React 和 Next.js 的动画与交互组件集合，描述中明确写了"为 AI 代理而打造"🎬。今日新增 **397** Stars，总 Stars **56696**。适合需要快速搭建有视觉效果页面的前端开发者，以及想让 AI 代理直接调用现成组件的工程师。
+
+![DavidHDev/react-bits：React 动画组件库 · README 展示图](https://raw.githubusercontent.com/DavidHDev/react-bits/main/public/assets/readme/hero-light.webp "DavidHDev/react-bits：React 动画组件库 · README 展示图")
+
+### t8y2/motty：SSH、VNC 与 AI 助手一体化终端
+
+[motty](https://github.com/t8y2/motty) 把 SSH、SFTP、端口转发、VNC/RDP、AI 助手和 MCP 整合进一个窗口，基于 Go 开发，无需 webview，也支持通过 Docker 在浏览器里跑💻。今日新增 **124** Stars，总 Stars **6906**。经常在多台远程机器之间切换、同时又需要调用 AI 助手的开发者可以直接试。
+
+![t8y2/motty：SSH、VNC 与 AI 助手一体化终端 · README 展示图](https://raw.githubusercontent.com/t8y2/motty/main/assets/readme-hero.png "t8y2/motty：SSH、VNC 与 AI 助手一体化终端 · README 展示图")
+
+### unslothai/unsloth：本地微调和运行 LLM 的提速工具
+
+[unsloth](https://github.com/unslothai/unsloth) 支持在本地对 LLM 和扩散模型进行微调与推理，已适配 DeepSeek-V4.1、Qwen4、Gemma 4、FLUX 等主流模型，支持 GGUF 和 MLX 格式💻。今日新增 **200** Stars，总 Stars **86603**。想在消费级显卡上跑微调的开发者可以从仓库 README 找到对应模型的快速开始脚本。
 
 
-![KeygraphHQ/shannon：针对 Web 应用的 AI 渗透 · README 展示图](https://raw.githubusercontent.com/KeygraphHQ/shannon/main/assets/github-banner-light.png "KeygraphHQ/shannon：针对 Web 应用的 AI 渗透 · README 展示图")
-
----
-
-### opendatalab/MinerU：把 PDF 和复杂文档转成 LLM 可直接读的格式
-
-**复杂表格和多栏布局，转出来是干净的 Markdown 或 JSON。** [opendatalab/MinerU](https://github.com/opendatalab/MinerU) 用 Python 实现，把 PDF、Office 等文档处理成 Agentic 流程能直接喂给 LLM 的结构。今日新增 **968 颗 Star**，总计 90586 颗。📄 想自建文档解析流水线的开发者，可先拿一份含表格的 PDF 测转换后的结构完整度。
-
----
-
-### hatchet-dev/hatchet：后台任务与 AI 代理的编排引擎
-
-**长任务崩了可以从断点恢复，不用从头跑。** [hatchet-dev/hatchet](https://github.com/hatchet-dev/hatchet) 用 Go 写成，支持后台任务、AI 代理和持久化工作流的编排，主打任务持久性和重试管理。今日新增 **35 颗 Star**，总计 8762 颗。🪓 适合需要在 AI 代理流程中处理长时任务和状态管理的后端开发者。
+![unslothai/unsloth：本地微调和运行 LLM 的提速工具 · README 展示图](https://unsloth.ai/cgi/asset/unsloth_promo_rounded_DLzDCbBtPDWoZ1K2U7WZx.webp "unslothai/unsloth：本地微调和运行 LLM 的提速工具 · README 展示图")
 
 ---
 ## **◉ 社媒精选**
 
-### 年终写人，那些被 AI 一笔带过的人
+### 一位用户预判 2027 年 AI 红利加速流向管道商
 
-**刻意想写人，写完才发现人还是被自己略过了。** 💬 即刻用户 Max_means_best 在[这条年终帖子](https://m.okjike.com/originalPosts/6b3666e2c29b97a463aa90cf)里记录：2026 年终回顾里他特意想写"被 AI 一笔带过的人"，写完才发现那些人在自己笔下也只占了寥寥几行。这是个人创作体验，指向一个具体问题：当 AI 成为叙事工具，人的细节反而更容易被压缩。
-
----
-
-### Jim 阿劲：这条 AI 制作的坂本龍一视频，质量超过 99% 的人类作品
-
-**发帖者认为，这条 AI 制作的音乐纪念视频已超过大多数人工制作水平。** Jim 阿劲在[即刻发布的帖子](https://m.okjike.com/originalPosts/6b363b882dab6db965456fad)里分享了一条关于坂本龍一的 AI 制作视频，个人判断是"质量超过 **99%** 的人类制作视频"。帖子没有给出制作工具名称或具体流程，这是主观评价。🎵 可以自己看完再判断，标准因人而异。
-
-![坂本龍一 AI 制作视频封面](https://i2.hdslb.com/bfs/archive/6742d11fda6edeb7d03feaa56343f696f12c3d1a.jpg@1200w_630h "坂本龍一 AI 制作视频封面")
+WinshareTom 在[即刻这条帖子](https://m.okjike.com/originalPosts/6b36f8aec29b97a463b9f469)里把 2027 年分成三段：早期薄壳应用和数据标注沦为"算力佃农"，中期普通人只能做摩擦套利，后期是**管道商和验收标准制定者**在耦合层崛起📄。这是个人判断，没有数据支撑，也没有说明具体时间点或哪类工具属于"管道商"，结论部分属于推论。
 
 ---
 
 ## **😄 AI趣闻**
 
-### 薅羊毛薅出了一个闭环
+### 一家 AI 公司承诺"让你第一个知道"
 
-Gorden Sun 在推上[点出了国内 AI 价格战背后的一条暗线](https://x.com/Gorden_Sun/status/2138557039421030577)：国内大厂靠**蒸馏** Claude 压低了自家模型的价格，顺手把 Claude 的竞争力也压下去了📊。于是 Anthropic 在国内市场更难站稳，国内用户也就更难订上划算的 Claude。转了一圈，**便宜的替代品**正是便宜的原因。
+Anthropic 工程负责人 Rahul Patil [发文承认连续披露了两起隐私事故](https://x.com/AnthropicAI/status/2138823724597948788)，问题本身倒在其次——他在道歉信里专门提了一句：你们大概在别的地方已经先看到了🧩。一家做"最可信赖 AI"的公司，靠用户自己刷到消息才算通知到位。**Anthropic** 随后宣布将发布隐私原则，承诺**"从小处做起"**。
 
 ## **❓ 相关问题**
 
-**Claude iOS 内购扣款了但套餐没到账，怎么处理？**
+### ChatGPT 这项更新，手上的账号能先试吗？
 
-**先别重复购买。** 根据 [Claude 官方状态页记录的处理步骤](https://status.claude.com/incidents/69zc2j27fhhf)，正确做法是进入设置 > 账单 > 恢复购买，等几分钟后若没反应可再试一次。
+**先用原账号试一个小任务。** 想知道从哪开始，参考[当天的使用案例](https://t.me/aigc1024/29028)；能否用，要看自己的账号界面。想继续用原账号，等会员到期再看[爱窝啦·AI账号店的 ChatGPT Pro 200刀档 充值续费（月卡）](https://www.aivora.cn/products/chatgpt-pro-20x-renewal-monthly)。
